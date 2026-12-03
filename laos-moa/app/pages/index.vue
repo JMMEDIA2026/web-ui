@@ -32,7 +32,7 @@ const shortcuts = computed(() => [
   { label: '환전', emoji: '/emoji/exchange.png', to: toBusinesses('exchange') },
   { label: '렌트', emoji: '/emoji/house.png', to: toBusinesses('rent') },
   { label: '마사지', emoji: '/emoji/massage.png', to: toBusinesses('massage') },
-  { label: '비자', emoji: '/emoji/visa.png', to: '/guides/visa' },
+  { label: 'VIP', emoji: '/emoji/vip.png', to: '/businesses/vip-massage' },
   // 영화관은 다른 사이트라서 새 창으로 열어요.
   { label: '영화관', emoji: '/emoji/cinema.png', to: 'https://laovod.joybox.day', external: true }
 ])
