@@ -38,7 +38,7 @@ const signupTo = computed(() => ({ path: '/signup', query: { next: route.fullPat
 
     <!-- 비회원 안내 -->
     <section v-if="needLogin" class="card mt-5 p-5 text-center" aria-labelledby="gate-title">
-      <img src="/emoji/members.png" alt="" width="64" height="64" class="mx-auto size-16">
+      <img src="/emoji/members.webp" alt="" width="64" height="64" class="mx-auto size-16">
       <h2 id="gate-title" class="mt-2 text-[1.125rem] font-extrabold text-highlighted">
         로그인하면 볼 수 있어요
       </h2>

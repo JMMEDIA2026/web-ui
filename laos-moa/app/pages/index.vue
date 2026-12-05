@@ -26,15 +26,15 @@ const toBusinesses = (category: string) => ({ path: '/businesses', query: { cate
 
 // 4열 × 2행. 구인·구직은 아직 해당 목록 기능이 없어서, 실제로 등록된 업종인 마사지로 대신했습니다.
 const shortcuts = computed(() => [
-  { label: '한식당', emoji: '/emoji/food.png', to: toBusinesses('food') },
-  { label: '마트', emoji: '/emoji/mart.png', to: toBusinesses('mart') },
-  { label: '병원·약국', emoji: '/emoji/hospital.png', to: toBusinesses('hospital') },
-  { label: '환전', emoji: '/emoji/exchange.png', to: toBusinesses('exchange') },
-  { label: '렌트', emoji: '/emoji/house.png', to: toBusinesses('rent') },
-  { label: '마사지', emoji: '/emoji/massage.png', to: toBusinesses('massage') },
-  { label: 'VIP', emoji: '/emoji/vip.png', to: '/businesses/vip-massage' },
+  { label: '한식당', emoji: '/emoji/food.webp', to: toBusinesses('food') },
+  { label: '마트', emoji: '/emoji/mart.webp', to: toBusinesses('mart') },
+  { label: '병원·약국', emoji: '/emoji/hospital.webp', to: toBusinesses('hospital') },
+  { label: '환전', emoji: '/emoji/exchange.webp', to: toBusinesses('exchange') },
+  { label: '렌트', emoji: '/emoji/house.webp', to: toBusinesses('rent') },
+  { label: '마사지', emoji: '/emoji/massage.webp', to: toBusinesses('massage') },
+  { label: 'VIP', emoji: '/emoji/vip.webp', to: '/businesses/vip-massage' },
   // 영화관은 다른 사이트라서 새 창으로 열어요.
-  { label: '영화관', emoji: '/emoji/cinema.png', to: 'https://laovod.joybox.day', external: true }
+  { label: '영화관', emoji: '/emoji/cinema.webp', to: 'https://laovod.joybox.day', external: true }
 ])
 
 // 상단 탭: 같은 사이트 안의 큰 화면으로 가는 링크입니다.

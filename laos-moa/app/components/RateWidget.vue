@@ -29,7 +29,7 @@ const updated = computed(() => {
   <section class="box3d flex flex-col gap-5 rounded-lg border border-default bg-white p-6 sm:p-7" aria-label="오늘의 환율">
     <div class="flex items-start justify-between gap-3">
       <div class="flex items-center gap-3">
-        <span class="flex size-12 items-center justify-center bg-tone-sun"><img src="/emoji/exchange.png" alt="" class="size-9"></span>
+        <span class="flex size-12 items-center justify-center bg-tone-sun"><img src="/emoji/exchange.webp" alt="" class="size-9"></span>
         <div>
           <h2 class="text-lg font-extrabold text-highlighted">
             오늘의 환율

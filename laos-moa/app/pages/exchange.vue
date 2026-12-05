@@ -44,7 +44,7 @@ const fmt = (n: number) => n.toLocaleString('ko-KR', { maximumFractionDigits: 0 
         <li v-for="b in exchangers" :key="b.slug">
           <NuxtLink :to="`/businesses/${b.slug}`" class="flex min-h-[68px] items-center gap-3 px-4 py-3 active:bg-primary/10">
             <span class="grid size-11 shrink-0 place-items-center rounded-lg bg-primary/5">
-              <img src="/emoji/exchange.png" alt="" width="32" height="32" class="size-8 object-contain" loading="lazy">
+              <img src="/emoji/exchange.webp" alt="" width="32" height="32" class="size-8 object-contain" loading="lazy">
             </span>
             <span class="min-w-0 flex-1">
               <span class="block font-bold text-highlighted">{{ b.name }}</span>

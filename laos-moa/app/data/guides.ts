@@ -70,7 +70,7 @@ export const guides: Guide[] = [
     icon: 'i-lucide-id-card',
     title: '비자·거주증',
     summary: '비자 종류와 신청 순서, 필요 서류를 정리합니다.',
-    emoji: '/emoji/visa.png',
+    emoji: '/emoji/visa.webp',
     tone: 'sky',
     cover: '/images/guides/visa.jpg',
     keyPoints: [
@@ -122,7 +122,7 @@ export const guides: Guide[] = [
     icon: 'i-lucide-bike',
     title: '운전면허·오토바이',
     summary: '면허 전환과 차량·오토바이 등록 방법을 안내합니다.',
-    emoji: '/emoji/scooter.png',
+    emoji: '/emoji/scooter.webp',
     tone: 'peach',
     cover: '/images/guides/driving.jpg',
     keyPoints: [
@@ -174,7 +174,7 @@ export const guides: Guide[] = [
     icon: 'i-lucide-smartphone',
     title: '심카드·인터넷',
     summary: '통신사별 요금과 개통 방법을 비교합니다.',
-    emoji: '/emoji/phone.png',
+    emoji: '/emoji/phone.webp',
     tone: 'lilac',
     cover: '/images/guides/telecom.jpg',
     keyPoints: [
@@ -223,7 +223,7 @@ export const guides: Guide[] = [
     icon: 'i-lucide-heart-pulse',
     title: '병원·응급',
     summary: '응급 연락처와 진료받는 방법을 안내합니다.',
-    emoji: '/emoji/pill.png',
+    emoji: '/emoji/pill.webp',
     tone: 'pink',
     cover: '/images/guides/health.jpg',
     keyPoints: [
@@ -276,7 +276,7 @@ export const guides: Guide[] = [
     icon: 'i-lucide-landmark',
     title: '대사관·영사 서비스',
     summary: '여권, 공증, 긴급 도움 요청 방법을 안내합니다.',
-    emoji: '/emoji/embassy.png',
+    emoji: '/emoji/embassy.webp',
     tone: 'mint',
     cover: '/images/guides/embassy.jpg',
     keyPoints: [
@@ -323,7 +323,7 @@ export const guides: Guide[] = [
     icon: 'i-lucide-banknote',
     title: '은행·환전·송금',
     summary: '계좌 개설과 환전, 한국 송금 방법을 정리합니다.',
-    emoji: '/emoji/money.png',
+    emoji: '/emoji/money.webp',
     tone: 'sun',
     cover: '/images/guides/banking.jpg',
     keyPoints: [
@@ -371,7 +371,7 @@ const publicGuides: Guide[] = [
     icon: 'i-lucide-luggage',
     title: '출국 전 짐싸기',
     summary: '라오스에서 구하기 어렵거나 비싼 물건, 안 가져와도 되는 물건을 정리합니다.',
-    emoji: '/emoji/packing.png',
+    emoji: '/emoji/packing.webp',
     tone: 'sky',
     cover: '/images/guides/packing.jpg',
     keyPoints: [
@@ -430,7 +430,7 @@ const publicGuides: Guide[] = [
     icon: 'i-lucide-mailbox',
     title: '우체국·EMS',
     summary: '한국과 우편·EMS를 주고받는 방법, 지방에서 물건 받는 방법을 정리합니다.',
-    emoji: '/emoji/post.png',
+    emoji: '/emoji/post.webp',
     tone: 'mint',
     cover: '/images/guides/post.jpg',
     keyPoints: [
@@ -477,7 +477,7 @@ const publicGuides: Guide[] = [
     icon: 'i-lucide-receipt',
     title: '물가·생활비',
     summary: '식비와 생필품 물가, 환율 흐름, 한국에서 가져오면 좋은 물건을 정리합니다.',
-    emoji: '/emoji/prices.png',
+    emoji: '/emoji/prices.webp',
     tone: 'peach',
     cover: '/images/guides/prices.jpg',
     keyPoints: [
@@ -523,9 +523,11 @@ const publicGuides: Guide[] = [
     icon: 'i-lucide-party-popper',
     title: '축제·명절',
     summary: '라오스의 큰 명절과 축제를 시기와 함께 소개합니다.',
-    emoji: '/emoji/festival.png',
+    emoji: '/emoji/festival.webp',
     tone: 'pink',
-    cover: '/images/guides/festival.jpg',
+    cover: '/images/places/festivals-cover.jpg',
+    coverCredit: {"author": "Darren On The Road", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lao_New_Year,_banners.jpg"},
+    gallery: [{"src": "/images/places/festivals-1.jpg", "alt": "억판사 축제를 준비하는 모습", "caption": "억판사 축제 준비", "credit": {"author": "ASITRAC", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Preparing_Ok_Phansa_festival.jpg"}}, {"src": "/images/places/festivals-2.jpg", "alt": "삐마이 행렬의 가면 춤", "caption": "삐마이 행렬의 가면 춤", "credit": {"author": "Darren On The Road", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lao_New_Year,_dancers.jpg"}}],
     keyPoints: [
       '가장 큰 명절은 4월 중순 새해 "삐마이"(물 뿌리기 축제)예요',
       '대부분 라오스 음력과 불교 달력을 따라 해마다 날짜가 달라요',
@@ -566,13 +568,15 @@ const publicGuides: Guide[] = [
           '분카오찌: 찰밥을 긴 막대에 구워 스님께 올려요.',
           '분파벳: 스님이 전생 이야기를 낭송하고 마을 사람들이 행렬을 지어 절로 가요. 절마다 날짜가 달라요.',
           '분살락과 분사랑: 돌아가신 가족의 공덕을 빌고, 마을을 지키는 영혼에게 한 해의 평안을 빌어요.',
-          '분카오깜: 12월쯤 라오스 달력이 시작되는 때로, 스님들이 수행에 들어가요.'
+          '분카오깜: 12월쯤 라오스 달력이 시작되는 때로, 스님들이 수행에 들어가요.',
+          '바시(Baci) 의식: 먼 여행을 떠나기 전, 큰 병에서 회복한 뒤, 아기가 태어났을 때 같은 중요한 일에 32개의 수호 영혼을 몸에 묶어 두는 의식이에요. 불교가 공식 종교이지만 이런 정령 신앙이 함께 섞여 있어요.'
         ]
       }
     ],
     warning: '축제 날짜는 라오스 음력과 불교 달력에 따라 해마다 바뀌어요. 이 가이드는 시기를 대략만 알려 드려요. 일정을 잡기 전에 현지 공지를 꼭 확인하세요.',
     sources: [
-      { label: '라오스 문화관광부 관광홍보국: Twelve Annual Festival Highlights (2023-09-21)', url: 'https://www.tourismlaos.org/2023/09/21/twelve-annual-festival-highlights-that-showcase-the-rich-heritage-of-laos/' }
+      { label: '라오스 문화관광부 관광홍보국: Twelve Annual Festival Highlights (2023-09-21)', url: 'https://www.tourismlaos.org/2023/09/21/twelve-annual-festival-highlights-that-showcase-the-rich-heritage-of-laos/' },
+      { label: '위키보야지 "Laos" (CC BY-SA 4.0)의 문화 항목을 번역·요약했어요. 같은 조건(CC BY-SA 4.0)으로 이용할 수 있어요', url: 'https://en.wikivoyage.org/wiki/Laos' }
     ],
     checkedOn: CHECKED_PUBLIC
   }
@@ -588,7 +592,7 @@ const cityGuides: Guide[] = [
     "icon": "i-lucide-landmark",
     "title": "비엔티안 여행 정보",
     "summary": "수도 비엔티안의 볼거리, 교통, 날씨, 안전 정보를 정리합니다.",
-    "emoji": "/emoji/vientiane.png",
+    "emoji": "/emoji/vientiane.webp",
     "tone": "sky",
     "cover": "/images/places/vientiane-cover.jpg",
     "coverCredit": {
@@ -691,7 +695,7 @@ const cityGuides: Guide[] = [
     "icon": "i-lucide-castle",
     "title": "루앙프라방 여행 정보",
     "summary": "유네스코 세계유산 도시 루앙프라방의 볼거리, 가는 방법, 먹거리, 주의사항을 정리합니다.",
-    "emoji": "/emoji/luang-prabang.png",
+    "emoji": "/emoji/luang-prabang.webp",
     "tone": "peach",
     "cover": "/images/places/luang-prabang-cover.jpg",
     "coverCredit": {
@@ -793,7 +797,7 @@ const cityGuides: Guide[] = [
     "icon": "i-lucide-mountain",
     "title": "방비엥 여행 정보",
     "summary": "석회암 산과 강의 마을 방비엥의 즐길 거리, 가는 방법, 반드시 알아야 할 안전 정보를 정리합니다.",
-    "emoji": "/emoji/vang-vieng.png",
+    "emoji": "/emoji/vang-vieng.webp",
     "tone": "mint",
     "cover": "/images/places/vang-vieng-cover.jpg",
     "coverCredit": {
@@ -883,7 +887,7 @@ const cityGuides: Guide[] = [
         "title": "안전 정보 (꼭 읽어 주세요)",
         "items": [
           "방비엥은 야외 활동과 술, 약물이 겹쳐서 동남아에서 가장 위험한 여행지 중 하나로 꼽힌다는 평이 있어요.",
-          "자료에는 2024년 11월 한 숙소에서 공업용 알코올(메탄올) 중독으로 투숙객 5명이 숨지고 여럿이 입원했다는 내용이 있어요. 출처가 불분명한 증류주나 양동이 칵테일, 밀봉이 의심스러운 술은 피하세요.",
+          "2024년 11월 방비엥에서 공업용 알코올(메탄올) 중독으로 여러 명의 여행자가 숨지고 다수가 입원한 사고가 있었어요. 자료에 따라 사망자를 5~6명으로 적고 있어요. 출처가 불분명한 증류주나 양동이 칵테일, 밀봉이 의심스러운 술은 피하세요.",
           "메뉴에 \"happy\", \"special\" 같은 말이 붙은 음식과 음료에는 마리화나나 환각 버섯이 들어 있을 수 있어요. 사복 경찰이 단속해 큰 벌금을 물리는 사례도 있다고 해요.",
           "시내 중심 거리에도 덮개 없는 보도 구멍이 있어요. 밤에는 특히 발밑을 조심하세요.",
           "시내 병원은 기본적인 치료만 가능해요. 큰 부상이나 병은 비엔티안이나 태국으로 가는 것이 좋아요."
@@ -901,5 +905,122 @@ const cityGuides: Guide[] = [
   }
 ]
 
-// 여행자 유입을 위해 도시 가이드를 목록 맨 앞에 둡니다.
-guides.unshift(...cityGuides)
+
+// 라오스 음식 가이드: 위키보야지(CC BY-SA 4.0) 번역·요약, 위키미디어 커먼즈 사진
+const foodGuide: Guide = {
+  "slug": "laos-food",
+  "icon": "i-lucide-soup",
+  "title": "라오스 음식 가이드",
+  "summary": "찰밥, 라프, 땀막훙부터 비어라오·라오 커피, 식사 예절과 주의할 점까지 정리합니다.",
+  "emoji": "/emoji/laos-food.webp",
+  "tone": "peach",
+  "cover": "/images/places/laos-food-cover.jpg",
+  "coverCredit": {
+    "author": "Jpatokal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LaoFood_StickyRicePapayaSalad.JPG"
+  },
+  "gallery": [
+    {
+      "src": "/images/places/laos-food-1.jpg",
+      "alt": "라프(다진 고기 허브 샐러드)",
+      "caption": "라프: 다진 고기와 허브 샐러드",
+      "credit": {
+        "author": "Jpatokal",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:LaoFood_LarbNeua.JPG"
+      }
+    },
+    {
+      "src": "/images/places/laos-food-2.jpg",
+      "alt": "탁자 위의 비어라오 맥주",
+      "caption": "비어라오",
+      "credit": {
+        "author": "Grayswoodsurrey",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beerlao.JPG"
+      }
+    }
+  ],
+  "keyPoints": [
+    "주식은 찰밥(카오니아오)이고, 오른손으로 뭉쳐서 먹어요",
+    "국민 음식은 라프(다진 고기 허브 샐러드), 땀막훙(파파야 샐러드)은 태국보다 짜고 진해요",
+    "수돗물은 마시지 말고, 라오라오(쌀 증류주)는 밀봉된 공장 제품만 드세요"
+  ],
+  "sections": [
+    {
+      "emoji": "🍚",
+      "title": "기본 식사",
+      "items": [
+        "라오스 음식은 태국 북동부(이산) 음식과 비슷해요. 맵고, 단맛보다 쓴맛이 많고, 신선한 허브와 생채소를 많이 써요. 곁들이는 생채소가 매운맛을 식혀 줘요.",
+        "주식은 찰밥(카오니아오)이에요. 작은 대나무 바구니(팁카오)에 담겨 나오고, 오른손으로 조금 떼어 납작하게 뭉친 뒤 소스에 찍거나 반찬을 싸서 먹어요. 왼손은 쓰지 않아요.",
+        "찰밥은 문화적으로도 중요해요. 스님께 올리는 기본 공양이고, 라오 사람들은 스스로를 \"찰밥의 자식들\"이라고 부르기도 해요."
+      ]
+    },
+    {
+      "emoji": "🥗",
+      "title": "꼭 먹어 볼 대표 음식",
+      "items": [
+        "라프(Laap): 라오스의 국민 음식이에요. 다진 고기나 생선에 허브, 향신료, 라임즙, 고추를 섞은 \"샐러드\"예요. 태국식과 달리 날고기로 만든 것도 있어요. 처음이라면 익힌 것으로 고르세요.",
+        "땀막훙: 매운 그린 파파야 샐러드예요. 태국의 솜땀과 비슷하지만, 발효한 게와 진한 생선 소스(빠댁)로 맛을 내서 더 강하고 짠 편이에요.",
+        "핑까이(매운 구이 닭), 목빠(바나나 잎에 싸서 찐 생선)도 인기 있는 요리예요.",
+        "소시지: 사이우아는 돼지고기, 찰밥, 허브로 만든 구이 소시지로 맥주 안주로 좋아요. 사이꼭과 냄은 날돼지고기를 발효해서 신맛이 강하니 도전하는 분만 드세요.",
+        "디저트: 카놈꼭(코코넛 밀크, 타피오카, 쌀가루로 만든 작은 푸딩), 쌍카야 마유(커스터드를 채워 찐 호박), 망고 찰밥이 있어요."
+      ]
+    },
+    {
+      "emoji": "🥖",
+      "title": "아침과 간식",
+      "items": [
+        "카오찌빠떼: 파테를 넣은 프랑스식 바게트로 아침에 많이 먹어요.",
+        "퍼(foe): 쌀국수예요. 가는 면(베트남 퍼)과 넓적한 면(태국의 꾸어이띠여우) 둘 다 이렇게 불러요.",
+        "아침 시장에는 국수와 속을 채운 바게트 같은 가벼운 음식이 많아요."
+      ]
+    },
+    {
+      "emoji": "🌙",
+      "title": "어디서 먹을까",
+      "items": [
+        "비엔티안과 루앙프라방에는 서양식 레스토랑과 빵집이 많아요. 프랑스 음식이 특히 잘 자리 잡았고, 중국 투자가 늘면서 본격적인 중식당도 많아졌어요.",
+        "규모가 있는 도시에는 해 질 무렵부터 22시쯤까지 야시장이 열려요. 꼬치와 맥주를 싸게 즐길 수 있지만, 위생이 좋지 않은 곳도 있으니 잘 보고 고르세요.",
+        "채식이나 식이 제한이 있다면 어려운 나라예요. 생선·새우 소스가 거의 어디에나 들어가고, 스님도 보통 고기를 먹어요. 유제품은 전통 요리에 쓰지 않아 피하기 쉬워요."
+      ]
+    },
+    {
+      "emoji": "🍺",
+      "title": "마실 것",
+      "items": [
+        "비어라오: 라오스산 재스민 쌀로 만든 국민 맥주예요. 큰 병(640ml)은 식당에서 1~2달러 안팎(자료 기준)이고, 라이트, 다크, 화이트, IPA까지 종류가 늘었어요.",
+        "라오라오(쌀 증류주): 750ml 한 병이 0.3달러도 안 될 만큼 싸지만 품질이 들쭉날쭉해요. 2024년 방비엥에서 메탄올 중독 사고가 있었어요. 공장에서 만든 밀봉 제품만 드세요.",
+        "라오 커피: 남부 볼라벤 고원에서 키우고 품질이 높다고 평가받아요. 싸구려 인스턴트가 나오지 않게 \"카페 퉁\"을 달라고 하세요. 저렴한 가게에서는 설탕과 연유가 기본으로 들어가요. 블랙은 \"카페 담\", 우유 커피는 \"카페 놈\"이라고 해요.",
+        "코코넛 주스와 편의점 두유도 맛있고 값이 싸요.",
+        "수돗물은 어디서도 마실 수 없어요. 생수는 싸게 살 수 있고(5,000~6,000낍, 자료 기준), 사원이나 호텔의 정수 항아리 물은 안전하지만 먼저 물어보고 드세요.",
+        "전국적으로 통행 제한이 있어서 술집은 23시쯤 문을 닫아요."
+      ]
+    },
+    {
+      "emoji": "🙏",
+      "title": "식사와 생활 예절",
+      "items": [
+        "사원이나 개인 집에 들어갈 때는 긴바지와 소매 있는 옷을 입고 신발을 벗으세요.",
+        "발바닥을 다른 사람에게 보이는 것은 아주 무례해요. 사람의 머리는 만지지 마세요.",
+        "술이 싸도 길에서 취한 모습은 체면을 잃는 일로 여겨요.",
+        "일이 느리고 약속대로 되지 않는 경우가 많아요. 화를 내면 모두가 체면을 잃어요. 웃으며 침착하게 기다리는 편이 빨라요."
+      ]
+    }
+  ],
+  "warning": "날것으로 먹는 라프, 길거리 음식, 출처를 모르는 술은 배탈이나 중독 위험이 있으니 조심하세요. 가격과 영업 규칙은 시기마다 달라요.",
+  "sources": [
+    {
+      "label": "위키보야지 \"Laos\" (CC BY-SA 4.0)의 음식·음료·예절 항목을 번역·요약한 글이에요. 같은 조건(CC BY-SA 4.0)으로 이용할 수 있어요",
+      "url": "https://en.wikivoyage.org/wiki/Laos"
+    }
+  ],
+  "checkedOn": "2026-12-05"
+}
+
+// 여행자 유입을 위해 도시 가이드와 음식 가이드를 목록 맨 앞에 둡니다.
+guides.unshift(...cityGuides, foodGuide)
