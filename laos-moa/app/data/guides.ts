@@ -18,6 +18,21 @@ export interface GuideSource {
   url: string
 }
 
+/** 사진 출처 (위키미디어 커먼즈 등). 화면 맨 아래 출처 구역에 작가·라이선스를 표시합니다. */
+export interface PhotoCredit {
+  author: string
+  license: string
+  licenseUrl: string
+  sourceUrl: string
+}
+
+export interface GuidePhoto {
+  src: string
+  alt: string
+  caption?: string
+  credit: PhotoCredit
+}
+
 export interface Guide {
   slug: string
   title: string
@@ -28,6 +43,10 @@ export interface Guide {
   icon: string
   /** 큰 대표 이미지 */
   cover: string
+  /** 대표 이미지가 사진이면 그 출처 */
+  coverCredit?: PhotoCredit
+  /** 본문 사이에 보여 줄 사진들 */
+  gallery?: GuidePhoto[]
   /** 한눈에 보기: 가장 중요한 3가지 */
   keyPoints: string[]
   sections: GuideSection[]
@@ -560,3 +579,327 @@ const publicGuides: Guide[] = [
 ]
 
 guides.push(...publicGuides)
+
+// ── 위키보야지(CC BY-SA 4.0) 번역·요약 + 위키미디어 커먼즈 사진: 도시별 여행 가이드 ──
+// 글은 같은 조건(CC BY-SA 4.0)으로 이용할 수 있고, 사진은 사진마다 작가와 라이선스를 화면에 표시합니다.
+const cityGuides: Guide[] = [
+  {
+    "slug": "vientiane",
+    "icon": "i-lucide-landmark",
+    "title": "비엔티안 여행 정보",
+    "summary": "수도 비엔티안의 볼거리, 교통, 날씨, 안전 정보를 정리합니다.",
+    "emoji": "/emoji/vientiane.png",
+    "tone": "sky",
+    "cover": "/images/places/vientiane-cover.jpg",
+    "coverCredit": {
+      "author": "Kenichiro Yamada.V",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Patuxai1.jpg"
+    },
+    "gallery": [
+      {
+        "src": "/images/places/vientiane-1.jpg",
+        "alt": "탓루앙 경내의 나가 조각",
+        "caption": "탓루앙 경내의 나가(뱀신) 조각",
+        "credit": {
+          "author": "Jakub Hałun",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:20171118_Pha_That_Luang_Vientiane_3184_DxO.jpg"
+        }
+      },
+      {
+        "src": "/images/places/vientiane-2.jpg",
+        "alt": "부다 파크의 거대한 석상들",
+        "caption": "부다 파크의 석상들",
+        "credit": {
+          "author": "Christophe95",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buddha_Park_01.jpg"
+        }
+      }
+    ],
+    "keyPoints": [
+      "메콩강변에서 맥주 한 잔 하며 노을을 보는 것이 비엔티안의 대표 즐길 거리예요",
+      "11~2월이 건기라 여행하기 가장 좋고, 3~5월에는 40℃까지 올라요",
+      "걸어서 다니기 쉽지만 보도 구멍과 가방 날치기는 조심하세요"
+    ],
+    "sections": [
+      {
+        "emoji": "🏙️",
+        "title": "도시 한눈에",
+        "items": [
+          "비엔티안은 메콩강 북동쪽 기슭을 따라 길게 이어진 라오스의 수도예요. 2020년 조사 기준 인구가 약 75만 명으로, 2000년 이후 두 배 넘게 늘었어요.",
+          "강변과 나란히 파응움로, 셋타티랏로, 삼센타이로가 이어지고, 관청·호텔·식당은 대부분 찬타불리 구역에 모여 있어요.",
+          "옛 프랑스풍 건물과 금빛 사원, 새로 지은 건물이 섞여 있어요. 사원은 루앙프라방이 더 볼만하다는 평이 있어서, 보통 이틀 안팎이면 충분하다고 해요."
+        ]
+      },
+      {
+        "emoji": "🛕",
+        "title": "가볼 만한 곳",
+        "items": [
+          "탓루앙(Pha That Luang): 라오스의 상징이자 가장 중요한 종교 건축물이에요. 3층으로 된 금빛 탑이고, 자료에는 매일 08:00~17:00 운영이라고 적혀 있어요.",
+          "빠뚜싸이(Patuxai): 란쌍로 끝에 있는 승리의 문이에요.",
+          "부다 파크(Xieng Khuan): 시내에서 약 24km 떨어진 공원으로, 커다란 불교·힌두 석상이 모여 있어요. 입장료는 15,000낍(자료 기준)이고, 시내버스 14번이 간다고 안내돼요.",
+          "코프(COPE) 방문자 센터: 전쟁 때 남은 불발탄 피해와 재활 치료를 소개하는 곳이에요. 무료이고 모든 연령이 볼 수 있어요.",
+          "일부 사원은 5,000낍 안팎의 입장료를 받고 08:00~16:00(점심시간 휴무)에 열어요. 입장료가 없는 곳은 작은 시주를 하면 좋아해요."
+        ]
+      },
+      {
+        "emoji": "🚕",
+        "title": "교통",
+        "items": [
+          "시내에서는 툭툭과 점보를 많이 써요. 타기 전에 요금을 먼저 정하세요. 짧은 거리는 1인 10,000낍 안팎이 적당하다고 하지만, 강변 식당 앞에서는 30,000~50,000낍을 부르기도 해요. 몇 블록만 걸어 나가면 훨씬 싸져요.",
+          "와타이 공항은 시내에서 서쪽으로 약 3km예요. 국제선과 국내선이 같은 건물의 다른 구역을 써요. 온라인 체크인 탑승권은 인정되지 않는다는 안내(2024년 12월)가 있어서, 공항 카운터에서 체크인해야 해요. 출국할 때는 출국 신고서도 써야 해요.",
+          "기차역이 두 곳이고 15km 떨어져 있어요. 둘 다 도심에서 멀고 서로 철도로 이어져 있지 않으니, 탈 기차가 어느 역에서 출발하는지 꼭 확인하세요.",
+          "장거리 버스는 여행사에서 표를 사면 터미널까지 가는 차편이 포함돼요. 방비엥행 버스는 탈랏사오 터미널에서 35,000낍(자료 기준)이고 붐벼요."
+        ]
+      },
+      {
+        "emoji": "🛍️",
+        "title": "먹고 사고 통신하기",
+        "items": [
+          "식당 종류가 다양해요. 현지 음식뿐 아니라 중식, 채식 식당도 많아요.",
+          "탈랏사오(아침 시장)는 1층에 직물과 전자제품, 2층에 의류와 금은방이 있어요. 전자제품과 브랜드 상품은 가품이 많다는 경고가 있고, 흥정으로 10~33% 정도 깎을 수 있다고 해요.",
+          "공항 환전소 환율이 생각보다 좋은 편이라고 해요.",
+          "유심은 공항과 시내에서 살 수 있어요. 2025년 초 기준 5G는 코프 센터 주변 약 1km²에서만 되는데, 폰이 약한 5G에 붙어 불편하면 4G 전용으로 바꿔 보세요."
+        ]
+      },
+      {
+        "emoji": "🌦️",
+        "title": "날씨",
+        "items": [
+          "건기(11~2월): 낮 30℃ 안팎, 밤 20℃ 안팎에 비가 드물어 가장 좋지만 사람도 가장 많아요.",
+          "더운 시기(3~5월): 최고 40℃까지 오르고 습도가 높아 체감은 훨씬 더워요.",
+          "우기(5~10월): 30℃ 안팎이고 7~8월에는 소나기가 잦아요. 해에 따라 메콩강이 넘치기도 해요."
+        ]
+      }
+    ],
+    "warning": "가방 날치기가 늘고 있어요. 카페 앞 의자나 자전거 바구니에 가방을 두지 마세요. 소매치기를 당하면 바로 크게 소리치세요. 라오스에는 외국인이 배우자가 아닌 라오스 국민과 성관계를 맺는 것을 금지하는 법이 있다고 안내돼요. 벌금과 추방, 구금 등 처벌을 받을 수 있으니 조심하세요.",
+    "sources": [
+      {
+        "label": "위키보야지 \"Vientiane\" (CC BY-SA 4.0)를 번역·요약한 글이에요. 같은 조건(CC BY-SA 4.0)으로 이용할 수 있어요",
+        "url": "https://en.wikivoyage.org/wiki/Vientiane"
+      }
+    ],
+    "checkedOn": "2026-12-05"
+  },
+  {
+    "slug": "luang-prabang",
+    "icon": "i-lucide-castle",
+    "title": "루앙프라방 여행 정보",
+    "summary": "유네스코 세계유산 도시 루앙프라방의 볼거리, 가는 방법, 먹거리, 주의사항을 정리합니다.",
+    "emoji": "/emoji/luang-prabang.png",
+    "tone": "peach",
+    "cover": "/images/places/luang-prabang-cover.jpg",
+    "coverCredit": {
+      "author": "Jakub Hałun",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20171111_Luang_Prabang_1466_DxO.jpg"
+    },
+    "gallery": [
+      {
+        "src": "/images/places/luang-prabang-1.jpg",
+        "alt": "꽝시 폭포의 에메랄드빛 물",
+        "caption": "꽝시 폭포",
+        "credit": {
+          "author": "Balon Greyjoy",
+          "license": "Public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/File:20191212_Kuang_Si_Falls_cascading_falls-1.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:20191212_Kuang_Si_Falls_cascading_falls-1.jpg"
+        }
+      },
+      {
+        "src": "/images/places/luang-prabang-2.jpg",
+        "alt": "하우 파방 사원",
+        "caption": "하우 파방(Haw Pha Bang) 사원",
+        "credit": {
+          "author": "Jakub Hałun",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:20171111_Haw_Pha_Bang_Temple_Luang_Prabang_1329_DxO.jpg"
+        }
+      }
+    ],
+    "keyPoints": [
+      "유네스코 세계유산 도시예요. 구시가가 길이 1.5km, 폭 500m라 걸어서 다닐 수 있어요",
+      "가장 큰 볼거리는 도시 남쪽 29km의 꽝시 폭포와 푸시 언덕이에요",
+      "새벽 탁발은 조용히 거리를 두고 보는 것이 예절이에요"
+    ],
+    "sections": [
+      {
+        "emoji": "🏯",
+        "title": "도시 한눈에",
+        "items": [
+          "루앙프라방은 라오스의 옛 수도예요. 전통 목조 가옥과 프랑스풍 건물, 금빛 지붕의 사원이 어우러져 있고, 두 강이 도시를 거의 감싸고 있어요.",
+          "유네스코가 관광객이 몰리는 압력을 관리하는 데 깊이 관여하고 있어요. 큰길의 식당은 고급 여행자 위주이고, 더 현지다운 가게는 메콩강변에서 찾을 수 있어요.",
+          "2월 말~4월에는 화전 농업 연기로 하늘이 뿌옇고 눈과 목이 불편할 수 있어요."
+        ]
+      },
+      {
+        "emoji": "🛕",
+        "title": "볼거리",
+        "items": [
+          "푸시 언덕: 걸어서만 오를 수 있고, 올라가면 도시와 강이 한눈에 보여요.",
+          "왕궁 박물관(하우캄): 08:00~11:30, 13:30~16:00에 열어요. 사진·영상 촬영과 가방, 신발은 들고 들어갈 수 없고 보관함이 있어요.",
+          "탁발(새벽 공양): 매일 05:00~06:00에 스님들이 거리에서 쌀 공양을 받아요. 일부 상인이 오래되거나 상한 음식을 팔아 스님들이 아픈 적도 있다고 해요. 참여하려면 음식을 직접 준비하고, 사진을 마구 찍거나 가까이 서서 플래시를 터뜨리지 말고 멀리서 조용히 지켜보세요.",
+          "꽝시 폭포: 시내에서 남쪽으로 29km, 차로 약 45분이에요. 석회암 계단을 따라 물이 흘러내리고, 물색은 우윳빛 푸른색에서 짙은 청록색까지 다양해요. 폭우 뒤에는 갈색이 되기도 해요. 수영할 수 있는 웅덩이가 세 곳 있어요."
+        ]
+      },
+      {
+        "emoji": "🚆",
+        "title": "가는 방법",
+        "items": [
+          "기차: 가장 빠르고 편한 방법이에요. 역은 구시가에서 동쪽으로 12km 떨어져 있고, 비엔티안에서 약 2시간이 걸려요. 시내 표 판매소는 표 한 장당 20,000낍의 수수료가 있고, 역에서 시내까지 공용 버스는 40,000낍(고정, 자료 기준)이에요.",
+          "공항: 시내에서 북쪽으로 4km예요. 택시는 1~2명 기준 정액 80,000낍(2022년 12월 기준)이라는 안내가 있고, 도착장에 ATM이 있어요.",
+          "버스: 터미널이 두 곳이에요. 여행사나 호텔에서 사면 터미널 창구보다 최대 100,000낍 비쌀 수 있어요. 방비엥까지는 6~7시간 걸리고 길이 매우 구불구불해서 기차를 권해요.",
+          "슬로보트(메콩강): 시속 20~30km로 천천히 가요. 선착장이 시내에서 멀어서 공유 툭툭(40,000낍, 2024년 12월 기준)을 타야 해요."
+        ]
+      },
+      {
+        "emoji": "🚲",
+        "title": "시내 이동",
+        "items": [
+          "구시가는 걸어서 충분하고, 평지라 자전거도 좋아요(하루 약 60,000낍 안내). 다만 차가 늘어서 위험할 때가 있어요.",
+          "툭툭은 요금을 먼저 흥정하고, 로카(Loca) 호출 앱도 쓸 수 있어요.",
+          "꽝시 폭포까지는 그린 버스(편도 45,000낍, 왕복 90,000낍, 2025년 10월 기준)가 편해요."
+        ]
+      },
+      {
+        "emoji": "🍜",
+        "title": "먹거리",
+        "items": [
+          "큰길과 강변에 식당이 늘어서 있고, 시장 노점에서는 바게트, 크레페, 팬케이크를 값싸게 먹을 수 있어요.",
+          "맥주 라오는 큰 병 45,000낍, 작은 병 35,000낍 안팎이에요. 가게마다 음식 값 차이가 크니 먼저 가격을 물어보세요.",
+          "카이팬: 메콩강 김을 말려 참깨와 고추로 맛을 낸 간식이에요. 날것이 아니라 기름에 살짝 튀겨 먹어야 맛있어요.",
+          "어람: 허브와 향신료(사칸)를 넣은 순한 돼지고기 스튜로, 얼얼한 향이 특징이에요. 라오식 튀김 스프링롤도 추천받아요."
+        ]
+      }
+    ],
+    "warning": "스쿠터 사고가 관광객 사이에서 많아요. 운전 경험이 없다면 빌리지 마세요. 자동변속 오토바이는 가파른 언덕에서 멈출 수 있어요. 심한 병이나 부상은 방콕에서 치료받는 것이 낫다는 안내가 있어요.",
+    "sources": [
+      {
+        "label": "위키보야지 \"Luang Prabang\" (CC BY-SA 4.0)를 번역·요약한 글이에요. 같은 조건(CC BY-SA 4.0)으로 이용할 수 있어요",
+        "url": "https://en.wikivoyage.org/wiki/Luang_Prabang"
+      }
+    ],
+    "checkedOn": "2026-12-05"
+  },
+  {
+    "slug": "vang-vieng",
+    "icon": "i-lucide-mountain",
+    "title": "방비엥 여행 정보",
+    "summary": "석회암 산과 강의 마을 방비엥의 즐길 거리, 가는 방법, 반드시 알아야 할 안전 정보를 정리합니다.",
+    "emoji": "/emoji/vang-vieng.png",
+    "tone": "mint",
+    "cover": "/images/places/vang-vieng-cover.jpg",
+    "coverCredit": {
+      "author": "James Shannon",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Nam_song_river_vang_vieng.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nam_song_river_vang_vieng.jpg"
+    },
+    "gallery": [
+      {
+        "src": "/images/places/vang-vieng-1.jpg",
+        "alt": "남쏭강의 붉은 철교와 산",
+        "caption": "남쏭강의 붉은 철교",
+        "credit": {
+          "author": "Basile Morin",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_metal_bridge_over_the_Nam_Song_River_front_view_in_Vang_Vieng_Laos.jpg"
+        }
+      },
+      {
+        "src": "/images/places/vang-vieng-2.jpg",
+        "alt": "해 질 무렵의 방비엥 마을",
+        "caption": "해 질 무렵의 방비엥",
+        "credit": {
+          "author": "Shenzybaby",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vang_Vieng_skyline_at_dusk_2026_06_07.jpg"
+        }
+      }
+    ],
+    "keyPoints": [
+      "석회암 산과 강, 동굴이 있는 \"라오스의 액티비티 수도\"예요",
+      "우기(5~10월)에는 강이 탁하고 빨라서 결막염 위험이 커져요. 대신 푸르고 한적해요",
+      "술·약물과 물놀이를 함께 하는 것이 가장 위험해요. 공업용 알코올 중독 사고가 있었어요"
+    ],
+    "sections": [
+      {
+        "emoji": "⛰️",
+        "title": "도시 소개",
+        "items": [
+          "방비엥은 라오스 중부의 강변 마을이에요. 예전에는 비엔티안과 루앙프라방 사이의 정거장에 가까웠지만, 지금은 그 자체로 목적지가 됐어요.",
+          "2014년 이후 튜빙과 술 중심에서 동굴 탐험, 카약, 짚라인, 열기구, 패러모터, 폭포와 블루라군 수영 같은 활동으로 넓어졌어요. 시내 곳곳에 투어 회사가 있어요.",
+          "밤에는 시끌벅적한 곳도 있어요. 조용히 쉬고 싶다면 숙소를 시내 중심 바깥으로 고르는 편이 좋아요."
+        ]
+      },
+      {
+        "emoji": "🌿",
+        "title": "가볼 만한 곳과 할 거리",
+        "items": [
+          "탐푸캄(블루라군): 시내에서 서쪽으로 약 7km예요. 샘물이 고인 맑은 웅덩이에서 수영하고 로프 스윙을 탈 수 있어요. 입장료는 10,000낍(2025년 2월 갱신 기준)이에요. 가짜 블루라군을 내세우는 곳이 있으니 큰길을 따라가세요.",
+          "동굴: 다리를 건너 약 1.5km 걸으면 파뎅 동굴과 링 동굴이 있어요. 입구에서 입장료와 손전등, 안내 요금을 따로 받으니 미리 가격을 확인하세요.",
+          "오토바이 계곡 투어: 서쪽 계곡을 하루 50km 정도 도는 코스가 인기예요. 곳마다 입장료가 3만 낍 안팎이라 전부 가기보다 가고 싶은 곳만 고르세요. 한적한 라군도 있고 인공 풀장처럼 사람이 붐비는 곳도 있어요.",
+          "튜빙: 12~14시쯤 가면 이른 시간보다 낫다고 해요. 강 수위가 높은 우기에는 특히 조심하세요."
+        ]
+      },
+      {
+        "emoji": "🚆",
+        "title": "가는 방법",
+        "items": [
+          "비엔티안에서는 버스로 약 3시간 걸려요(탈랏사오 터미널 35,000낍, 자료 기준). 루앙프라방으로 갈 때는 도로 상태가 좋지 않아 기차를 권해요.",
+          "비엔티안에서 방비엥까지 카약과 차량을 섞은 투어도 있지만 대부분 시간이 도로에서 지나가요.",
+          "베트남 하노이로 가는 버스는 예상보다 훨씬 오래 걸리고 힘들다고 알려져 있어요."
+        ]
+      },
+      {
+        "emoji": "🍽️",
+        "title": "먹고 쉬기",
+        "items": [
+          "라오, 태국, 서양, 한국, 중국, 인도 음식이 모두 있어요. 한식과 라오식 바비큐를 함께 하는 식당도 있어요.",
+          "푸드코트에서는 값싸게 먹을 수 있고, 맥주 라오 큰 병은 3만 낍 안팎에 파는 곳도 있어요.",
+          "숙소는 2인실이 10달러부터예요. 결제하기 전에 방과 화장실을 먼저 보세요. 강 위 섬의 방갈로는 접근하는 다리가 줄어 대부분 문을 닫았어요.",
+          "길거리 간식은 더운 날 오래 놓아둬서 배탈이 날 수 있으니 조심하세요."
+        ]
+      },
+      {
+        "emoji": "💰",
+        "title": "돈과 환전",
+        "items": [
+          "투어 가격은 낍·달러·바트로 표시하고, 식당과 숙소는 대부분 낍으로 받아요.",
+          "ATM은 카드가 잘 안 되거나 현금이 자주 떨어져요. 가장 큰 건물의 BCEL 은행 ATM이 안전한 편이고, 2층에서 환전도 할 수 있어요."
+        ]
+      },
+      {
+        "emoji": "⚠️",
+        "title": "안전 정보 (꼭 읽어 주세요)",
+        "items": [
+          "방비엥은 야외 활동과 술, 약물이 겹쳐서 동남아에서 가장 위험한 여행지 중 하나로 꼽힌다는 평이 있어요.",
+          "자료에는 2024년 11월 한 숙소에서 공업용 알코올(메탄올) 중독으로 투숙객 5명이 숨지고 여럿이 입원했다는 내용이 있어요. 출처가 불분명한 증류주나 양동이 칵테일, 밀봉이 의심스러운 술은 피하세요.",
+          "메뉴에 \"happy\", \"special\" 같은 말이 붙은 음식과 음료에는 마리화나나 환각 버섯이 들어 있을 수 있어요. 사복 경찰이 단속해 큰 벌금을 물리는 사례도 있다고 해요.",
+          "시내 중심 거리에도 덮개 없는 보도 구멍이 있어요. 밤에는 특히 발밑을 조심하세요.",
+          "시내 병원은 기본적인 치료만 가능해요. 큰 부상이나 병은 비엔티안이나 태국으로 가는 것이 좋아요."
+        ]
+      }
+    ],
+    "warning": "술은 밀봉된 병 제품만 드세요. 술을 마신 뒤에는 튜빙, 수영, 오토바이를 하지 마세요. 우기에는 강물 때문에 결막염에 걸릴 수 있어요.",
+    "sources": [
+      {
+        "label": "위키보야지 \"Vang Vieng\" (CC BY-SA 4.0)를 번역·요약한 글이에요. 같은 조건(CC BY-SA 4.0)으로 이용할 수 있어요",
+        "url": "https://en.wikivoyage.org/wiki/Vang_Vieng"
+      }
+    ],
+    "checkedOn": "2026-12-05"
+  }
+]
+
+// 여행자 유입을 위해 도시 가이드를 목록 맨 앞에 둡니다.
+guides.unshift(...cityGuides)

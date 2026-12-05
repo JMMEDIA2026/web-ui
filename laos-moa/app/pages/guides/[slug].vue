@@ -17,6 +17,11 @@ if (!guide) {
 const relatedCategory: Record<string, string> = { health: 'hospital', banking: 'exchange' }
 const related = relatedCategory[guide.slug]
 
+// 사진 출처: 대표 사진과 본문 사진의 작가·라이선스를 중복 없이 모읍니다.
+const photoCredits = [guide.coverCredit, ...(guide.gallery ?? []).map(p => p.credit)]
+  .filter((c): c is NonNullable<typeof c> => !!c)
+  .filter((c, i, all) => all.findIndex(x => x.sourceUrl === c.sourceUrl) === i)
+
 const checked = new Date(`${guide.checkedOn}T00:00:00+07:00`).toLocaleDateString('ko-KR', { timeZone: 'Asia/Vientiane', year: 'numeric', month: 'long', day: 'numeric' })
 
 function back() {
@@ -74,6 +79,14 @@ useSeoMeta({
             {{ k }}
           </li>
         </ul>
+      </section>
+
+      <!-- 사진 (사진 출처는 맨 아래 출처 구역에 모아 보여 줘요) -->
+      <section v-if="guide.gallery?.length" class="mt-3 grid grid-cols-2 gap-2" aria-label="사진">
+        <figure v-for="p in guide.gallery" :key="p.src" class="m-0 overflow-hidden rounded-lg border border-default bg-muted">
+          <img :src="p.src" :alt="p.alt" width="640" height="360" class="aspect-video w-full object-cover" loading="lazy">
+          <figcaption v-if="p.caption" class="px-2.5 py-1.5 text-[0.8125rem] leading-snug text-muted">{{ p.caption }}</figcaption>
+        </figure>
       </section>
 
       <!-- 본문 -->
@@ -135,6 +148,18 @@ useSeoMeta({
             <a :href="s.url" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center underline underline-offset-2">{{ s.label }}</a>
           </li>
         </ul>
+        <template v-if="photoCredits.length">
+          <h3 class="mt-2 text-[0.875rem] font-bold text-highlighted">
+            사진
+          </h3>
+          <ul class="text-[0.8125rem] leading-relaxed text-muted">
+            <li v-for="c in photoCredits" :key="c.sourceUrl">
+              <a :href="c.sourceUrl" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center underline underline-offset-2">{{ c.author }}</a>,
+              <a :href="c.licenseUrl" target="_blank" rel="noopener" class="ms-1 inline-flex min-h-11 items-center underline underline-offset-2">{{ c.license }}</a>
+              <span class="ms-1">(위키미디어 커먼즈, 크기를 줄여 사용)</span>
+            </li>
+          </ul>
+        </template>
         <p class="text-[0.8125rem] leading-relaxed text-muted">
           <span aria-hidden="true">🗓️ </span>{{ checked }}에 확인했어요. 제도와 요금은 바뀔 수 있어요.
         </p>

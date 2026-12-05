@@ -300,6 +300,7 @@
 - `GET /guides/{slug}` — 가이드 본문: `keyPoints, sections[{emoji,title,items}], warning, contacts, sources, checkedOn`
 - `GET /rates` — 기준 환율 `{ updatedAt, base: "USD", rates: { USD_KRW, USD_LAK, KRW_LAK } }`. 국제 기준 환율이라 참고용이에요.
 - 가이드 내용은 공식 자료와 공공데이터를 정리한 것이니, 다른 사이트에 보여 줄 때 **`sources`(출처)와 `checkedOn`(확인일)을 함께 표시**하세요.
+- 도시 가이드(`vientiane`, `luang-prabang`, `vang-vieng`)에는 사진(`coverCredit`, `gallery[]`)이 있고, 사진마다 `credit`(작가·라이선스·원본 주소)이 들어 있어요. **사진을 쓸 때는 작가와 라이선스를 반드시 표시**하세요. 글은 위키보야지를 번역·요약한 것이라 **CC BY-SA 4.0**(출처 표시, 같은 조건으로 공개)이 적용돼요.
 
 ---
 

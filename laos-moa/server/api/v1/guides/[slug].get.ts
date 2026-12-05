@@ -14,6 +14,8 @@ export default defineEventHandler(async (event) => {
       title: g.title,
       summary: g.summary,
       coverUrl: `${SITE}${g.cover}`,
+      coverCredit: g.coverCredit ?? null,
+      gallery: (g.gallery ?? []).map(p => ({ ...p, src: `${SITE}${p.src}` })),
       iconUrl: `${SITE}${g.emoji}`,
       keyPoints: g.keyPoints,
       sections: g.sections,

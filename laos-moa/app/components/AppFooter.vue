@@ -5,6 +5,8 @@ const credits = [
   { label: '환율 ExchangeRate-API (참고용)', url: 'https://www.exchangerate-api.com' },
   { label: '생활정보 공공데이터포털', url: 'https://www.data.go.kr' },
   { label: '축제 정보 라오스 문화관광부', url: 'https://www.tourismlaos.org' },
+  { label: '여행 정보 위키보야지 (CC BY-SA 4.0)', url: 'https://en.wikivoyage.org' },
+  { label: '사진 위키미디어 커먼즈', url: 'https://commons.wikimedia.org' },
   { label: '3D 아이콘 Microsoft Fluent Emoji (MIT)', url: 'https://github.com/microsoft/fluentui-emoji' },
   { label: 'SNS 로고 Simple Icons (CC0)', url: 'https://simpleicons.org' }
 ]
