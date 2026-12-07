@@ -73,6 +73,7 @@ export const guides: Guide[] = [
     emoji: '/emoji/visa.webp',
     tone: 'sky',
     cover: '/images/guides/visa.jpg',
+    gallery: [{"src": "/images/places/visa-1.webp", "alt": "치앙센 국경의 라오스 출입국 심사장", "caption": "국경 출입국 심사장", "credit": {"author": "Slleong", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chiang_Saen_Checkpoint_Laos_Crossing_1.jpg"}}],
     keyPoints: [
       '한국 여권은 관광 목적이면 30일까지 비자 없이 머물 수 있어요',
       '여권 유효기간이 6개월 이상 남아 있어야 해요',
@@ -125,6 +126,7 @@ export const guides: Guide[] = [
     emoji: '/emoji/scooter.webp',
     tone: 'peach',
     cover: '/images/guides/driving.jpg',
+    gallery: [{"src": "/images/places/driving-1.webp", "alt": "비엔티안 탓루앙 앞의 뚝뚝(툭툭)", "caption": "비엔티안의 뚝뚝", "credit": {"author": "Christophe95", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tuk-tuks_in_Vientiane.jpg"}}],
     keyPoints: [
       '한국 운전면허증만으로는 라오스에서 운전할 수 없어요',
       '한국에서 발급받은 국제운전면허증이 필요해요',
@@ -226,6 +228,7 @@ export const guides: Guide[] = [
     emoji: '/emoji/pill.webp',
     tone: 'pink',
     cover: '/images/guides/health.jpg',
+    gallery: [{"src": "/images/places/health-1.webp", "alt": "비엔티안 마호솟 병원 입구", "caption": "비엔티안 마호솟 병원", "credit": {"author": "Torbenbrinker", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:VientianeHospital.jpg"}}],
     keyPoints: [
       '경찰 191 · 소방 190 · 구급 195',
       '큰 병이나 사고는 태국 병원으로 가는 경우가 많아요',
@@ -279,6 +282,7 @@ export const guides: Guide[] = [
     emoji: '/emoji/embassy.webp',
     tone: 'mint',
     cover: '/images/guides/embassy.jpg',
+    gallery: [{"src": "/images/places/embassy-1.webp", "alt": "비엔티안 대사관 거리의 외국 공관 담장", "caption": "비엔티안의 외국 공관", "credit": {"author": "Portmoresby", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:German_Embassy_at_R%C3%A9publique_D%C3%A9mocratique_Populaire_Lao.JPG"}}],
     keyPoints: [
       '대사관은 비엔티안 시사타낙 구 왓낙 마을에 있어요',
       '평일 오전 8시 30분부터 오후 5시까지 (점심시간 제외)',
@@ -326,6 +330,7 @@ export const guides: Guide[] = [
     emoji: '/emoji/money.webp',
     tone: 'sun',
     cover: '/images/guides/banking.jpg',
+    gallery: [{"src": "/images/places/banking-1.webp", "alt": "비엔티안의 라오스 중앙은행 건물", "caption": "라오스 중앙은행", "credit": {"author": "Spencer", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bank_of_the_Lao_PDR.jpg"}}, {"src": "/images/places/banking-2.webp", "alt": "라오스 개발은행 ATM 부스", "caption": "시내의 ATM", "credit": {"author": "GuillaumeG", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lao_Development_Bank_-_ATM.JPG"}}],
     keyPoints: [
       '환전은 은행 창구나 허가된 환전소에서만 하세요',
       '길거리 환전은 불법이라 문제가 생길 수 있어요',
@@ -433,6 +438,7 @@ const publicGuides: Guide[] = [
     emoji: '/emoji/post.webp',
     tone: 'mint',
     cover: '/images/guides/post.jpg',
+    gallery: [{"src": "/images/places/post-1.webp", "alt": "라오스 우정공사(EMS) 건물", "caption": "라오스 우정공사(EMS)", "credit": {"author": "Christophe95", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entreprise_des_Postes_Lao.jpg"}}],
     keyPoints: [
       '우체국에서 엽서·편지·등기·EMS를 해외로 보낼 수 있어요',
       '한국에서 라오스로 EMS는 보통 3~4일 걸려요',
@@ -480,6 +486,7 @@ const publicGuides: Guide[] = [
     emoji: '/emoji/prices.webp',
     tone: 'peach',
     cover: '/images/guides/prices.jpg',
+    gallery: [{"src": "/images/places/prices-1.webp", "alt": "비엔티안 시장에서 짐을 나르는 모습", "caption": "비엔티안 재래시장", "credit": {"author": "Pierre André Leclercq", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Talat_Khuadin_Market_Ventiane_Laos.jpg"}}, {"src": "/images/places/prices-2.webp", "alt": "메콩강변에서 채소를 파는 노점", "caption": "메콩강변 노점 시장", "credit": {"author": "Christophe95", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Market_along_the_Mekong_in_Vientiane.jpg"}}],
     keyPoints: [
       '쌀국수·볶음밥은 보통 2만~3만 킵이고 2천 원이 채 안 돼요',
       '쌀·채소·과일은 싸고, 수입 공산품은 비싸요',
@@ -527,7 +534,7 @@ const publicGuides: Guide[] = [
     tone: 'pink',
     cover: '/images/places/festivals-cover.jpg',
     coverCredit: {"author": "Darren On The Road", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lao_New_Year,_banners.jpg"},
-    gallery: [{"src": "/images/places/festivals-1.jpg", "alt": "억판사 축제를 준비하는 모습", "caption": "억판사 축제 준비", "credit": {"author": "ASITRAC", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Preparing_Ok_Phansa_festival.jpg"}}, {"src": "/images/places/festivals-2.jpg", "alt": "삐마이 행렬의 가면 춤", "caption": "삐마이 행렬의 가면 춤", "credit": {"author": "Darren On The Road", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lao_New_Year,_dancers.jpg"}}],
+    gallery: [{"src": "/images/places/festivals-1.webp", "alt": "억판사 축제를 준비하는 모습", "caption": "억판사 축제 준비", "credit": {"author": "ASITRAC", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Preparing_Ok_Phansa_festival.jpg"}}, {"src": "/images/places/festivals-2.webp", "alt": "삐마이 행렬의 가면 춤", "caption": "삐마이 행렬의 가면 춤", "credit": {"author": "Darren On The Road", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lao_New_Year,_dancers.jpg"}}],
     keyPoints: [
       '가장 큰 명절은 4월 중순 새해 "삐마이"(물 뿌리기 축제)예요',
       '대부분 라오스 음력과 불교 달력을 따라 해마다 날짜가 달라요',
@@ -603,7 +610,7 @@ const cityGuides: Guide[] = [
     },
     "gallery": [
       {
-        "src": "/images/places/vientiane-1.jpg",
+        "src": "/images/places/vientiane-1.webp",
         "alt": "탓루앙 경내의 나가 조각",
         "caption": "탓루앙 경내의 나가(뱀신) 조각",
         "credit": {
@@ -614,7 +621,7 @@ const cityGuides: Guide[] = [
         }
       },
       {
-        "src": "/images/places/vientiane-2.jpg",
+        "src": "/images/places/vientiane-2.webp",
         "alt": "부다 파크의 거대한 석상들",
         "caption": "부다 파크의 석상들",
         "credit": {
@@ -706,7 +713,7 @@ const cityGuides: Guide[] = [
     },
     "gallery": [
       {
-        "src": "/images/places/luang-prabang-1.jpg",
+        "src": "/images/places/luang-prabang-1.webp",
         "alt": "꽝시 폭포의 에메랄드빛 물",
         "caption": "꽝시 폭포",
         "credit": {
@@ -717,7 +724,7 @@ const cityGuides: Guide[] = [
         }
       },
       {
-        "src": "/images/places/luang-prabang-2.jpg",
+        "src": "/images/places/luang-prabang-2.webp",
         "alt": "하우 파방 사원",
         "caption": "하우 파방(Haw Pha Bang) 사원",
         "credit": {
@@ -808,7 +815,7 @@ const cityGuides: Guide[] = [
     },
     "gallery": [
       {
-        "src": "/images/places/vang-vieng-1.jpg",
+        "src": "/images/places/vang-vieng-1.webp",
         "alt": "남쏭강의 붉은 철교와 산",
         "caption": "남쏭강의 붉은 철교",
         "credit": {
@@ -819,7 +826,7 @@ const cityGuides: Guide[] = [
         }
       },
       {
-        "src": "/images/places/vang-vieng-2.jpg",
+        "src": "/images/places/vang-vieng-2.webp",
         "alt": "해 질 무렵의 방비엥 마을",
         "caption": "해 질 무렵의 방비엥",
         "credit": {
@@ -923,7 +930,7 @@ const foodGuide: Guide = {
   },
   "gallery": [
     {
-      "src": "/images/places/laos-food-1.jpg",
+      "src": "/images/places/laos-food-1.webp",
       "alt": "라프(다진 고기 허브 샐러드)",
       "caption": "라프: 다진 고기와 허브 샐러드",
       "credit": {
@@ -934,7 +941,7 @@ const foodGuide: Guide = {
       }
     },
     {
-      "src": "/images/places/laos-food-2.jpg",
+      "src": "/images/places/laos-food-2.webp",
       "alt": "탁자 위의 비어라오 맥주",
       "caption": "비어라오",
       "credit": {
@@ -1040,7 +1047,7 @@ const southGuide: Guide = {
   },
   "gallery": [
     {
-      "src": "/images/places/pakse-south-1.jpg",
+      "src": "/images/places/pakse-south-1.webp",
       "alt": "팍세 시내와 산",
       "caption": "팍세 전경",
       "credit": {
@@ -1051,7 +1058,7 @@ const southGuide: Guide = {
       }
     },
     {
-      "src": "/images/places/pakse-south-2.jpg",
+      "src": "/images/places/pakse-south-2.webp",
       "alt": "볼라벤 고원의 탓판 폭포",
       "caption": "볼라벤 고원의 탓판 폭포",
       "credit": {
@@ -1062,7 +1069,7 @@ const southGuide: Guide = {
       }
     },
     {
-      "src": "/images/places/pakse-south-3.jpg",
+      "src": "/images/places/pakse-south-3.webp",
       "alt": "돈뎃의 메콩강 저녁 풍경",
       "caption": "시판돈 돈뎃의 메콩강",
       "credit": {
@@ -1073,7 +1080,7 @@ const southGuide: Guide = {
       }
     },
     {
-      "src": "/images/places/pakse-south-4.jpg",
+      "src": "/images/places/pakse-south-4.webp",
       "alt": "콘파펭 폭포",
       "caption": "콘파펭 폭포",
       "credit": {
