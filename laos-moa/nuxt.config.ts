@@ -90,7 +90,9 @@ export default defineNuxtConfig({
         // 예약·문의·협력업체 데이터를 저장하는 Cloudflare D1 데이터베이스
         d1_databases: [
           { binding: 'DB', database_name: 'laos-moa', database_id: 'a3f6d5fd-2a9f-4d7f-b4bf-2338df5f580f' }
-        ]
+        ],
+        // 사진 저장소(Cloudflare R2). Worker 번들 크기 한도를 피하려고 사진은 여기에 둡니다.
+        r2_buckets: [{ binding: 'PHOTOS', bucket_name: 'laja-photos' }]
       }
     }
   },

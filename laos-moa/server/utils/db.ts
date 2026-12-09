@@ -16,8 +16,21 @@ export interface D1Database {
   prepare(sql: string): D1PreparedStatement
 }
 
+// Cloudflare R2 최소 타입 (사진 읽기에 필요한 부분만 정의)
+export interface R2ObjectBody {
+  body: ReadableStream
+  httpEtag: string
+  size: number
+  httpMetadata?: { contentType?: string }
+}
+export interface R2Bucket {
+  get(key: string): Promise<R2ObjectBody | null>
+}
+
 interface CfEnv {
   DB?: D1Database
+  /** 사진 저장소(Cloudflare R2). public/ 대신 이곳에서 /images/** 를 내려줍니다. */
+  PHOTOS?: R2Bucket
   SESSION_SECRET?: string
   /** Slack 알림 주소(Incoming Webhook). Worker 비밀 값으로 저장합니다. */
   INQUIRY_WEBHOOK_URL?: string

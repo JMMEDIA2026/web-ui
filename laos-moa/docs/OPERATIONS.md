@@ -37,3 +37,13 @@ npx wrangler d1 export laos-moa --remote --output=laos-moa-backup.sql
 1. `docs/PROJECT.md`의 규칙 확인(운영 배포는 요청받았을 때만)
 2. DB 변경(`db/migrations`)이 있으면 **배포 전에** 운영 DB에 먼저 적용(추가만 하는 변경인지 확인)
 3. 배포 후 홈·업체·가이드·로그인 화면과 외부 API(키 없이 401)가 열리는지 확인
+
+## 4. 사진 저장소 (Cloudflare R2)
+
+가이드·업종·홈 타일 사진(`/images/**`)은 Worker 번들 한도(무료 3MB)를 피하려고 R2 버킷 `laja-photos`에서 내려받아요.
+
+- 원본은 저장소의 `photos/images/` 에 있어요. 사진을 추가·교체하면 R2에도 올려야 반영돼요.
+- 올리기: `CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... ./scripts/upload-photos.sh` (로컬 확인용은 `--local`)
+- Worker가 `PHOTOS` 바인딩(R2)에서 읽어 `/images/**` 로 응답해요(`server/routes/images/[...path].get.ts`). 주소는 그대로예요.
+- 이모지·아이콘·로고는 `public/` 에 두고 번들에 포함해요(작아서 R2가 필요 없어요).
+- 새 사진은 R2에 먼저 올린 뒤 배포하세요. 올리지 않고 배포하면 사진이 404로 보여요.

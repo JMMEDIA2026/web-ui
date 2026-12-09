@@ -136,6 +136,7 @@ shared/utils     contact.ts (연락 방법 규칙: 화면과 서버가 같이 �
 server/api       공개·회원·관리자·협력업체 API
 server/utils     인증, 회원 등급, 업체 변환, 커뮤니티 도우미
 db               schema.sql, migrations/
-public           아이콘, 이모지, 가이드·업종 대표 이미지, 로고
+public           아이콘, 이모지, 로고 (Worker 번들에 포함)
+photos/images    가이드·업종·홈 타일 사진 원본 (Cloudflare R2 `laja-photos` 버킷에 올려서 /images/** 로 제공)
 docs             이 문서, 사업 구상서(business-plan.md)
 ```
