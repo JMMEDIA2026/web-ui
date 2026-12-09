@@ -11,6 +11,10 @@ const TYPES: Record<string, string> = {
 }
 
 export default defineEventHandler(async (event) => {
+  // 사진 주소는 읽기 전용이에요. GET 과 HEAD(링크 미리보기 확인용)만 받습니다.
+  if (event.method !== 'GET' && event.method !== 'HEAD') {
+    throw createError({ statusCode: 405, statusMessage: 'Method Not Allowed' })
+  }
   const raw = getRouterParam(event, 'path') || ''
   // 경로 이탈(.., 빈 칸, 역슬래시)을 막고, 사진 확장자만 허용합니다.
   if (!/^[A-Za-z0-9._\-/]+$/.test(raw) || raw.includes('..') || raw.startsWith('/')) {
