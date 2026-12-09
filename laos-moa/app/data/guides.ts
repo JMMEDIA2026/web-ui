@@ -1634,4 +1634,160 @@ const savannakhetGuide: Guide = {
   "checkedOn": "2026-12-09"
 }
 
-guides.unshift(...cityGuides, southGuide, xiengGuide, thakhekGuide, savannakhetGuide, foodGuide)
+// 시판돈(4000개 섬) 가이드: 위키보야지(CC BY-SA 4.0) 번역·요약, 위키미디어 커먼즈 사진
+const siPhanDonGuide: Guide = {
+  "slug": "si-phan-don",
+  "icon": "i-lucide-sailboat",
+  "title": "시판돈(4000개 섬) 여행 정보",
+  "summary": "메콩강 위 섬 마을 돈뎃·돈콘·돈콩에 가는 법, 다니는 법, 폭포와 숙소·식사 정보를 정리합니다.",
+  "emoji": "/emoji/si-phan-don.webp",
+  "tone": "mint",
+  "cover": "/images/places/si-phan-don-cover.jpg",
+  "coverCredit": {
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Li_Phi_Falls.jpg"
+  },
+  "gallery": [
+    {
+      "src": "/images/places/si-phan-don-1.webp",
+      "alt": "메콩강변의 돈콘 마을 집들",
+      "caption": "돈콘의 메콩강변 마을",
+      "credit": {
+        "author": "Dominic Nelson",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Don_Khon_-_houses_along_the_Mekong_-_Aug_2024.jpg"
+      }
+    },
+    {
+      "src": "/images/places/si-phan-don-2.webp",
+      "alt": "돈콘의 옛 기관차 위에 올라선 염소들",
+      "caption": "돈콘의 옛 기관차",
+      "credit": {
+        "author": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Historic_locomotive_hosting_goats_in_Don_Khon,_Si_Phan_Don,_Laos.jpg"
+      }
+    },
+    {
+      "src": "/images/places/si-phan-don-3.webp",
+      "alt": "모래톱에 정박한 나룻배들",
+      "caption": "돈콘 메콩강변의 나룻배",
+      "credit": {
+        "author": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Landscape_of_Don_Khon_with_pirogues_and_children.jpg"
+      }
+    },
+    {
+      "src": "/images/places/si-phan-don-4.webp",
+      "alt": "돈콘의 프랑스식 건물",
+      "caption": "돈콘의 프랑스 식민지 시절 건물",
+      "credit": {
+        "author": "Adam Jones",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Don_Khon_Island_-_Laos_-_French_Architecture.JPG"
+      }
+    }
+  ],
+  "keyPoints": [
+    "시판돈은 \"4000개 섬\"이라는 뜻이지만 실제로는 수백 개예요. 강물이 불어나는 우기에는 절반이 물에 잠겨요",
+    "돈뎃은 배낭여행자 섬, 돈콘은 더 조용하고 프랑스 식민지 때 유적이 남은 섬, 돈콩은 가장 크고 현지 생활을 보기 좋은 섬이에요",
+    "섬 안에서는 걷거나 자전거로 다니고, 본토 반 나까상이 ATM과 물건을 마련할 마지막 기회예요"
+  ],
+  "sections": [
+    {
+      "emoji": "🏝️",
+      "title": "어떤 섬들일까요",
+      "items": [
+        "\"시판돈\"은 \"4000개 섬\"이라는 뜻이지만 실제로는 수백 개이고, 메콩강이 불어나는 시기에는 절반이 물에 잠겨요.",
+        "돈뎃: 가장 대표적인 여행자 섬이에요. 배낭여행자용 시설이 가장 많아요.",
+        "돈콘: 돈뎃보다 조금 더 싸고 조용해요. 프랑스 식민지 시절의 흔적이 남아 있어요.",
+        "돈콩: 가장 큰 섬이에요. 관광지는 아니지만 메콩강변의 라오스 생활을 보기에 좋아요.",
+        "돈솜: 두 번째로 큰 섬이에요. 마찬가지로 관광지는 아니에요."
+      ]
+    },
+    {
+      "emoji": "🚌",
+      "title": "가는 방법",
+      "items": [
+        "라오스 남부에서: 13번 국도를 따라 캄보디아 국경 쪽으로 가는 버스를 타고(예: 팍세 출발) 반 나까상에서 내려요. 그곳 선착장에서 배로 돈콩·돈뎃으로 건너가요.",
+        "팍세에서 반 나까상까지 점보(툭툭)는 70,000낍, 반 나까상에서 돈뎃까지 배는 여럿이 타면 1인 20,000낍, 혼자면 40,000낍이에요(자료 기준). 팍세에서 미니버스와 배를 합친 표는 65,000낍이라고 안내돼요.",
+        "숙소나 자전거 대여점이 버스와 배를 묶은 표를 팔기도 해요. 숙소 픽업 포함으로 팍세에서 돈콘까지 190,000낍이라는 안내도 있어요(자료상 2026년 11월).",
+        "캄보디아에서: 끄라체(15달러)나 스퉁트렝(12달러)에서 밴을 타면 돈뎃·돈콩까지 가는 배 값이 포함돼요. 일부 숙소가 50달러에 표를 팔려 하니 주의하세요.",
+        "프놈펜에서 오는 아침 버스는 약 7시간 걸리고, 국경에서 직원이 여권과 비자비를 걷어 대신 처리해줘요. 비자비는 대개 30~35달러이고 나라마다 더 낼 수도 있어요.",
+        "국경은 숲속의 길목일 뿐이라 이동편이 거의 없어요. 시판돈까지 한 번에 가는 표를 사는 것이 좋아요.",
+        "반 나까상에서 배를 탈 때 여행사가 뱃삯으로 5,000낍만 주기도 해요. 실제 뱃삯은 1인 20,000낍이에요(자료상 2023년)."
+      ]
+    },
+    {
+      "emoji": "🚲",
+      "title": "섬에서 다니는 법",
+      "items": [
+        "대부분 사람 힘으로 다녀요. 섬이 작아서 걸어 다닐 수 있고, 먼 곳은 자전거가 편해요. 자전거는 어디서나 빌릴 수 있고 하루 약 1.5달러예요.",
+        "오토바이(100cc)는 24시간 90,000낍에 빌려 주는 사람이 있다고 해요(자료상 2012년, 여권 맡김). 돈뎃의 길은 울퉁불퉁하고 진흙이 많은 곳이 있어서 자전거든 오토바이든 조심해야 해요.",
+        "아주 귀찮다면 현지인에게 작은 값을 주고 오토바이 뒤에 타고 갈 수도 있어요."
+      ]
+    },
+    {
+      "emoji": "💦",
+      "title": "볼거리와 할 거리",
+      "items": [
+        "돈콘의 리피 폭포: 걸어서 갈 수 있고 입장료가 있어요.",
+        "콘파펭 폭포: 동남아시아에서 가장 큰 폭포라고 해요. 입장료 30,000낍이고 본토 반 나까상에서 툭툭으로 가요.",
+        "보트 투어는 5달러부터 있고, 가고 싶은 곳이 있으면 뱃사공에게 직접 말해도 돼요.",
+        "자전거로 두 섬을 돌면서 논, 소, 닭, 오리, 돼지, 물소 같은 시골 풍경과 사원을 볼 수 있어요. 사원에서는 신발을 벗어요.",
+        "라오스의 마지막 강돌고래는 2022년에 죽었어요. 국경 너머 캄보디아 끄라체에 작은 무리가 남아 있어요.",
+        "돈뎃 북쪽 선착장 해변에서 캔들·기타·북 파티를 하는 사람들이 있는데, 당국과 주민, 다른 여행자들이 귀찮아하는 행동이에요. 일몰 파티는 숙소에 물어보세요."
+      ]
+    },
+    {
+      "emoji": "🍜",
+      "title": "먹고 마시고 쉬기",
+      "items": [
+        "식당은 라오 음식과 여행자 메뉴(바나나 팬케이크, 갈릭 브레드, 팟타이)가 기본이에요. 한 끼에 3달러를 넘기기 어려워요.",
+        "라오 음식을 드세요. 전부 손으로 만들고, 말하지 않으면 맵게 나와요. 서양식은 품질이 떨어져요.",
+        "맥주라오는 큰 병 15,000낍, 과일 쉐이크는 30,000낍 정도예요(자료상 2026년 11월). 서쪽 끝은 숙소가 적어서 일몰이 좋아요.",
+        "돈뎃도 라오스 대부분처럼 밤 11시쯤 문을 닫고, 한 곳 정도만 한 시간 더 열어요.",
+        "숙소는 강가 방갈로가 대부분이고 모기장, 더블 침대, 베란다가 있어요. 화장실과 샤워실은 공용인 곳이 많고 정전이 가끔 있어요. 온수와 에어컨이 있는 고급 방갈로는 값이 훨씬 비싸요.",
+        "돈콘은 숙소 선택지가 돈뎃보다 적지만 더 조용하고 현지다운 분위기예요. 두 섬을 잇는 다리를 건너면 서비스 시설이 모인 거리가 있어요."
+      ]
+    },
+    {
+      "emoji": "🧳",
+      "title": "준비물과 떠날 때",
+      "items": [
+        "장 볼 곳은 팍세나 반 나까상이에요. 반 나까상이 ATM을 쓰고 빠뜨린 물건을 살 마지막 기회예요. 섬에는 선크림 같은 기본품과 돈뎃의 작은 시장이 있어요.",
+        "캄보디아로 갈 때: 모든 섬에서 버스표를 살 수 있어요. 가격이 비싸 보이는 것은 캄보디아가 라오스보다 물가가 높기 때문이에요. 팍세에서 프놈펜까지 국제 버스는 약 14달러(자료 기준)예요.",
+        "국경에서는 현금으로 라오스 쪽 \"스탬프 비용\" 1달러, 캄보디아 쪽 비자 약 32달러와 처리비 1달러, 건강 검사 2달러 등을 요구해요. 사진을 깜빡하면 2달러를 더 내요.",
+        "스퉁트렝 쪽은 아침에 배가 있어요. 표에 배삯까지 포함됐는지 확인하세요. 국경까지만 가는 표는 사지 마세요. 거기서 차 구하기가 매우 어려워요.",
+        "시판돈에서 팍세·챔파삭으로 가는 표는 섬에서 팔고, 매일 11시에 출발하며 버스와 배 포함 60,000낍이에요(자료 기준).",
+        "배는 11시 출발이라고 해도 보통 11시 30분쯤이나 배가 찰 때 떠나요. 여유 있게 움직이세요."
+      ]
+    },
+    {
+      "emoji": "⚠️",
+      "title": "알아 둘 점",
+      "items": [
+        "돈뎃에서는 대마초와 환각 버섯 같은 것이 팔리고 강변 식당 일부가 묵인한다고 해요. 하지만 라오스에서 마약은 불법이에요. 어디서나 허용된다고 생각하지 마세요.",
+        "2018년에 중국이 2050년까지 최대 90억 달러를 투자하는 99㎢ 규모의 특별경제구역 계획이 발표됐어요. 2025년 기준으로 약속한 시설은 거의 지어지지 않았고 공사가 멈춘 듯 보인다고 해요.",
+        "배삯, 버스표, 비자비는 자주 바뀌고 안내마다 연도가 달라요. 갈 때 숙소에서 다시 확인하세요."
+      ]
+    }
+  ],
+  "warning": "금액과 시간은 위키보야지 자료(연도 표기)를 옮긴 것이라 지금과 다를 수 있어요. 마약 관련 안내는 여행자 후기일 뿐이고, 라오스에서는 불법이에요.",
+  "sources": [
+    {
+      "label": "위키보야지 \"Si Phan Don\" (CC BY-SA 4.0)를 번역·요약한 글이에요. 같은 조건(CC BY-SA 4.0)으로 이용할 수 있어요",
+      "url": "https://en.wikivoyage.org/wiki/Si_Phan_Don"
+    }
+  ],
+  "checkedOn": "2026-12-09"
+}
+
+guides.unshift(...cityGuides, southGuide, siPhanDonGuide, xiengGuide, thakhekGuide, savannakhetGuide, foodGuide)
