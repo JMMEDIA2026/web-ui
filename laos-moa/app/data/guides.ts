@@ -2719,6 +2719,16 @@ const laosMapGuide: Guide = {
           "note": "북부 교통의 요충지"
         },
         {
+          "slug": "pak-beng",
+          "label": "팍벵",
+          "note": "슬로보트 이틀 코스의 하룻밤 기착지"
+        },
+        {
+          "slug": "huay-xai-bokeo",
+          "label": "후아이싸이(보케오)",
+          "note": "태국 치앙콩과 이어지는 국경 도시"
+        },
+        {
           "slug": "phongsali-muang-khua",
           "label": "퐁살리·무앙쿠아",
           "note": "라오스 최북단과 남우강 환승지"
@@ -2870,4 +2880,292 @@ const laosMapGuide: Guide = {
   "checkedOn": "2026-12-11"
 }
 
-guides.unshift(...cityGuides, laosMapGuide, southGuide, siPhanDonGuide, xiengGuide, northGuide, nongKhiawGuide, luangNamthaGuide, muangSingGuide, oudomxayGuide, phongsaliGuide, thakhekGuide, savannakhetGuide, foodGuide)
+// 팍벵 가이드: 위키보야지(CC BY-SA 4.0) 번역·요약, 위키미디어 커먼즈 사진
+const pakBengGuide: Guide = {
+  "slug": "pak-beng",
+  "icon": "i-lucide-ship",
+  "title": "팍벵(슬로보트 중간 기착지) 여행 정보",
+  "summary": "후아이싸이와 루앙프라방을 잇는 메콩 슬로보트의 하룻밤 기착지 팍벵의 배편, 요금, 사기 주의점, 잠자리 정보를 정리합니다.",
+  "emoji": "/emoji/pak-beng.webp",
+  "tone": "sky",
+  "cover": "/images/places/pak-beng-cover.jpg",
+  "coverCredit": {
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:20171110_slow_boat_dock_in_Pak_Beng_Laos_0633_DxO.jpg"
+  },
+  "gallery": [
+    {
+      "src": "/images/places/pak-beng-1.webp",
+      "alt": "팍벵 선착장에 정박한 슬로보트와 메콩강",
+      "caption": "팍벵 선착장의 배",
+      "credit": {
+        "author": "Grossbildjaeger",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mekong_Rivertaxis_Pakbeng_Laos.jpg"
+      }
+    },
+    {
+      "src": "/images/places/pak-beng-2.webp",
+      "alt": "팍벵 마을 중심 거리",
+      "caption": "팍벵의 중심 거리",
+      "credit": {
+        "author": "Ondřej Žváček",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pak_Beng.jpg"
+      }
+    },
+    {
+      "src": "/images/places/pak-beng-3.webp",
+      "alt": "팍벵에서 본 메콩강 위 노을",
+      "caption": "팍벵의 해 질 녘",
+      "credit": {
+        "author": "Gzzz",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_in_Pak_Beng_Laos.jpg"
+      }
+    },
+    {
+      "src": "/images/places/pak-beng-4.webp",
+      "alt": "팍벵 선착장 근처의 오래된 트럭",
+      "caption": "선착장 근처의 옛 트럭",
+      "credit": {
+        "author": "Jakub Hałun",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20171110_old_truck_Pak_Beng_0630_DxO.jpg"
+      }
+    }
+  ],
+  "keyPoints": [
+    "팍벵은 후아이싸이~루앙프라방 슬로보트(이틀 코스)가 하룻밤 쉬어 가는 작은 메콩강 마을이에요. 볼거리보다 잠자리와 노을이 전부예요",
+    "배 표는 후아이싸이에서 팍벵 구간만 사고, 다음 구간은 팍벵에서 사세요. 구간마다 배와 선원이 달라서 첫 구간에 표를 빼앗기면 다시 사야 해요",
+    "마을은 밤 10시쯤이면 대부분 문을 닫아요. 도착 후 숙소부터 잡고, 아침 시장에서 배 안에서 먹을 간식을 미리 사 두세요"
+  ],
+  "sections": [
+    {
+      "emoji": "🏞️",
+      "title": "어떤 곳일까요",
+      "items": [
+        "우돔싸이주에 있는 작은 마을로, 후아이싸이와 루앙프라방의 딱 중간쯤 메콩강 절벽 위에 얹혀 있어요.",
+        "슬로보트로 이틀에 나눠 가는 여행자가 거의 다 하룻밤 머물러서 게스트하우스와 식당이 이들에게 맞춰져 있어요.",
+        "아주 조용해요. 24시간 전기가 들어오지만 밤 10시쯤이면 마을 대부분이 문을 닫아요(자료 기준).",
+        "좋은 잠자리와 메콩강을 따라 지는 노을이 팍벵이 주는 거의 전부예요."
+      ]
+    },
+    {
+      "emoji": "⛴️",
+      "title": "슬로보트 타는 법",
+      "items": [
+        "선착장은 2번 도로 끝, 메콩강가에 있어요. 슬로보트는 양방향 모두 아침에 떠나요. 사람이 차면 출발하는 방식이라 보통 9시쯤 떠난다고 보면 돼요.",
+        "배는 길고 좁고 엔진 소리가 커요. 가족이 운영하는 배라 뒤쪽에 매점과 화장실이 있고, 더 뒤는 선원 가족의 사적 공간이에요. 일찍 타서 엔진에서 먼 자리를 잡으세요.",
+        "상류 후아이싸이행: 아침 8시 30분쯤 출발해 약 9시간 걸려 17시 30분~18시에 도착해요. 그날 안에 태국 국경을 넘기엔 늦어요(자료 기준).",
+        "하류 루앙프라방행: 아침 9시쯤 출발해 약 8시간, 16시쯤 루앙프라방 시내에서 10km 상류의 선착장에 닿아요. 시내까지 툭툭은 약 20,000낍이에요(자료 기준).",
+        "요금은 구간마다 약 200,000낍이에요. 팍벵~후아이싸이, 팍벵~루앙프라방 모두 같다고 나와요(2024년 12월 자료 기준). 팍벵에서는 출발 직전 배 안에서 표를 팔아요.",
+        "배 시각은 중간에 마을 사람을 태우고 내려 주느라 자주 바뀌어요. 라오스 교통은 기사 마음이 움직일 때 가는 걸 감안하고 느긋하게 계세요."
+      ]
+    },
+    {
+      "emoji": "⚠️",
+      "title": "표 사기 조심하세요",
+      "items": [
+        "후아이싸이에서 루앙프라방까지 한 번에 끊은 표는 위험해요. 구간마다 다른 배, 다른 선원이 운행해요.",
+        "첫 구간에서 표를 검사한다며 가져가려 하면 절대 맡기지 마세요. 다음 날 다른 배에서 \"그건 우리와 상관없다\"며 표를 다시 사라고 하는 일이 있어요.",
+        "그래서 후아이싸이에서는 팍벵까지만 끊고, 다음 구간은 팍벵에서 끊는 쪽이 낫다고 해요. 이틀 치를 미리 예약할 필요는 없어요.",
+        "선착장 비탈이 가팔라서 짐을 들어 주겠다는 사람이 많아요. 받아들이면 팁을 얼마 줄지 미리 정하세요."
+      ]
+    },
+    {
+      "emoji": "🚤",
+      "title": "스피드보트와 버스",
+      "items": [
+        "스피드보트는 가벼운 카누에 강한 엔진을 단 배예요. 헬멧과 구명조끼를 줘야 정상이에요. 가방은 방수로 싸고 비옷을 입으세요. 물보라가 바늘처럼 따갑고 그늘이 없어서 자외선 차단제도 필요해요.",
+        "우기에는 후아이싸이까지 4시간까지 줄기도 해요. 하지만 몹시 시끄럽고 흔들리는 데다 위험하다고 평가하는 자료도 있어서 편안한 이동을 원하면 슬로보트가 낫다고 해요.",
+        "버스터미널은 시내 중심에서 북쪽으로 약 2km 떨어져 있어요(자료상 2018년 7월). 우돔싸이행 픽업은 7시쯤 마을 북쪽 끝 2번 도로에서 출발하고, 무앙싸이행 버스는 9시쯤이에요.",
+        "국경 근처 무앙응언에서 오는 버스는 12시에 출발해 1시간 30분 걸리고 30,000낍이에요(자료 기준). 길이 험하고 오래 걸리는 편이라 슬로보트를 더 많이 써요."
+      ]
+    },
+    {
+      "emoji": "🛏️",
+      "title": "묵고 걷고 먹기",
+      "items": [
+        "거리가 몇 개뿐이라 걸어서 다녀요. 게스트하우스는 선착장에서 올라오는 큰길 첫 50m에 대부분 몰려 있어요.",
+        "볼거리는 많지 않아요. 메콩강과 시골 풍경이 전부이고, 사원 두 곳(왓 콕꼬, 왓 신종쨍)은 사원을 즐겨 보는 분에게나 어울려요.",
+        "숙소를 잡고, 저녁을 먹고, 푹 자는 게 사실상의 일정이에요. 식당은 하룻밤을 보내기에 부족하지 않을 만큼 있어요.",
+        "마을 가이드와 함께 산악 부족 마을에서 하룻밤 묵는 트레킹, 코끼리를 태우지 않는 보호소 방문이 있다고 소개돼요. 가기 전에 최근 후기와 운영 여부를 꼭 확인하세요.",
+        "쇼핑할 곳은 거의 없어요. 하루 종일 배를 탈 계획이면 아침에 큰길 시장 노점에서 간식을 사 두세요."
+      ]
+    }
+  ],
+  "warning": "요금과 출발 시각은 위키보야지 자료(연도 표기)를 옮긴 것이에요. 배 시각과 가격은 계절과 수위에 따라 자주 바뀌니 현지에서 다시 확인하세요.",
+  "sources": [
+    {
+      "label": "위키보야지 \"Pak Beng\" (CC BY-SA 4.0)를 번역·요약한 글이에요. 같은 조건(CC BY-SA 4.0)으로 이용할 수 있어요",
+      "url": "https://en.wikivoyage.org/wiki/Pak_Beng"
+    }
+  ],
+  "checkedOn": "2026-12-11"
+}
+
+// 후아이싸이(보케오) 가이드: 위키보야지(CC BY-SA 4.0) 번역·요약, 위키미디어 커먼즈 사진
+const huayXaiGuide: Guide = {
+  "slug": "huay-xai-bokeo",
+  "icon": "i-lucide-landmark",
+  "title": "후아이싸이(보케오)·태국 국경 여행 정보",
+  "summary": "태국 치앙콩에서 다리를 건너 닿는 국경 도시 후아이싸이의 국경 통과, 슬로보트, 버스, 볼거리와 바가지·사기 주의점을 정리합니다.",
+  "emoji": "/emoji/huay-xai-bokeo.webp",
+  "tone": "mint",
+  "cover": "/images/places/huay-xai-bokeo-cover.jpg",
+  "coverCredit": {
+    "author": "Prince Roy",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Houayxay_Customs_Checkpoint,_Bokeo_Province.jpg"
+  },
+  "gallery": [
+    {
+      "src": "/images/places/huay-xai-bokeo-1.webp",
+      "alt": "후아이싸이의 프랑스 식민지 시대 요새 망루",
+      "caption": "프랑스 식민지 시대 요새의 망루",
+      "credit": {
+        "author": "Gonzo Gooner",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:French_colonial_fort_at_Huay_Xai_-_panoramio.jpg"
+      }
+    },
+    {
+      "src": "/images/places/huay-xai-bokeo-2.webp",
+      "alt": "태국 치앙콩 쪽 강둑에서 본 후아이싸이 마을",
+      "caption": "치앙콩에서 본 후아이싸이",
+      "credit": {
+        "author": "Gerd Eichmann",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Houay_Xay-04-Ansicht_von_Chiang_Khong-gje.jpg"
+      }
+    },
+    {
+      "src": "/images/places/huay-xai-bokeo-3.webp",
+      "alt": "후아이싸이 시내 큰길",
+      "caption": "후아이싸이 큰길",
+      "credit": {
+        "author": "Alexander Blecher, blecher.info, all 452 pictures, overview",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ban_Houayxay.JPG"
+      }
+    },
+    {
+      "src": "/images/places/huay-xai-bokeo-4.webp",
+      "alt": "메콩강 위로 지는 해",
+      "caption": "메콩강의 해 질 녘",
+      "credit": {
+        "author": "Tomasz Dunn",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Houayxay,_Bokeo_Province.jpg"
+      }
+    }
+  ],
+  "keyPoints": [
+    "후아이싸이는 메콩강 건너 태국 치앙콩과 맞닿은 국경 도시예요. 대부분의 여행자가 지나가는 환승지이고, 슬로보트와 북부 버스의 출발점이에요",
+    "국경은 6~22시지만 다리를 건너는 셔틀버스는 8~18시만 다녀요. 늦으면 어느 쪽에서든 하룻밤 묶일 수 있으니 시간을 넉넉히 잡으세요",
+    "루앙프라방행 표를 파는 호객꾼은 \"버스가 매진\"이라며 두 배 가까운 값을 받기도 해요. 일정이 하루 이상이면 직접 터미널에서 표를 사는 게 훨씬 싸요"
+  ],
+  "sections": [
+    {
+      "emoji": "🏞️",
+      "title": "어떤 곳일까요",
+      "items": [
+        "보케오주의 주도로, 메콩강 둑에 있는 작은 도시예요. 강 건너편이 태국 치앙콩이에요.",
+        "볼거리는 많지 않지만 라오스 생활에 적응하기 좋은 곳이에요. 강둑에 앉아 비어라오를 마시며 지나가는 배와 여행자들을 구경하는 게 정석이에요.",
+        "프랑스 식민지 시대 요새, 아침 시장, 허브 사우나가 있고, 보케오 자연보호구역 체험 프로그램의 출발점도 이곳이에요."
+      ]
+    },
+    {
+      "emoji": "🛂",
+      "title": "태국에서 국경 넘기",
+      "items": [
+        "제4 우정의 다리가 국경이에요. 국경은 6~22시에 열지만 다리를 오가는 버스는 8~18시만 운행해서 발이 묶일 수 있어요(자료상 2017년 5월).",
+        "치앙라이에서는 현지 빨간 버스로 치앙콩 시내까지 90밧, 국경까지 바로 가면 140밧이에요(2024년 12월 자료 기준). 치앙콩 시내에서 태국 쪽 검문소까지 툭툭은 1인 50밧이에요(2022년 12월).",
+        "태국 출국 심사를 마치면 셔틀버스로 다리를 건너요. 8~18시에 20밧이고, 주말과 16시 이후는 25밧, 18시 이후는 40밧이에요. 사람이 어느 정도 차야 출발해서 최대 한 시간까지 기다릴 수 있어요. 걸어서나 자전거로는 건널 수 없어요.",
+        "라오스 쪽에서는 입국 신고서를 쓰고, 여권과 여권 사진 1장을 내요. 사진이 없으면 여권 사진을 스캔해 주는데 80밧이에요(자료 기준). 국적별 비자 조건은 비자 가이드에서 먼저 확인하세요.",
+        "도착 비자는 대부분 국적이 30일짜리를 받을 수 있고, 2022년 요금은 40달러였어요. 주말과 16시 이후에는 공식 \"초과근무 수수료\" 10,000낍(약 1달러)이 붙어요.",
+        "그 밖에도 여권을 돌려주며 50~100밧을 따로 요구하는 일이 2024년 12월에도 있다고 해요. 공식 요금이 아니라는 점은 알아 두세요.",
+        "국경에서 시내까지는 걸으면 약 10km라고 해요(자료마다 거리가 달라요). 썽태우(라오스에서는 툭툭이라 불러요)가 1인 50,000낍 또는 100밧쯤이에요. 최소 요금이 400밧이라 늦게 도착하면 혼자 내거나 합승해야 해요(2022년 11월).",
+        "반대로 시내에서 치앙콩으로 갈 때는 2024년 2월에 1인 탑승 기준 200밧(130,000낍)이었어요. 아침 일찍은 오가는 사람이 많아 툭툭이 많지만 10시 이후에는 걸어서 찾아야 할 수 있어요. 다리 셔틀은 평일에 25밧(15,000낍)이에요."
+      ]
+    },
+    {
+      "emoji": "🚌",
+      "title": "다른 곳에서 오는 방법",
+      "items": [
+        "버스터미널은 두 곳이에요. 께우참파(보케오) 터미널은 시내에서 남쪽으로 약 5km이고 전통적인 장거리 터미널이에요. 펫알룬 터미널은 그보다 더 남쪽이고 중국·태국행 국제 버스(PLS)가 서요.",
+        "루앙남타에서는 198km, 5~6시간 걸리고 점심 휴식이 한 번 있어요. 09:30 출발 버스가 14:30쯤 도착하고 요금은 60,000낍이었어요(2016년 9월 자료).",
+        "무앙싸이(우돔싸이)에서 330km에 85,000낍, 비엔티안에서 900km에 230,000낍이에요. 중국 징홍행 150,000낍 버스도 있어요(자료 기준).",
+        "치앙라이에서 후아이싸이까지 직행 국제 버스(PLS)는 하루 네 번 있고 요금은 220밧이에요. 10시와 16시 30분 출발은 치앙라이 제2 버스터미널에서 떠나요.",
+        "비엔티안에서 육로를 가면 자료가 \"귀신 나올 것 같은 길\"이라 부르는 한적한 도로를 지나요. 밤에는 건물도 불빛도 없어요.",
+        "공항은 2022년 3월부터 활주로 공사로 문을 닫았어요. 지금은 운항이 없어요(자료 기준).",
+        "철도: 라오스-중국 철도의 나뜨이역에서 공식 미니밴이 후아이싸이 방향으로 가요. 요금은 200,000낍(2024년 2월)이고, 좌석이 좁고 길이 거칠어요. 마지막 줄은 피하세요. 탈 때 기사에게도 행선지를 확인하세요."
+      ]
+    },
+    {
+      "emoji": "⚠️",
+      "title": "표 사기와 터미널 가기",
+      "items": [
+        "후아이싸이에 도착하면 호객꾼이 다음 행선지를 물어요. 루앙프라방이라고 하면 \"VIP 버스만 남았다\"며 예약을 재촉해요.",
+        "그렇게 사면 실제 요금의 거의 두 배를 내요. 터미널에서야 진짜 요금이 찍힌 표를 받는 걸 보고 후회하는 경우가 많아요.",
+        "하루 이상 머물 거라면 터미널까지 툭툭(약 10,000낍)을 타고 가서 떠날 날의 표를 직접 사세요. 100,000~150,000낍을 아낄 수 있고, 툭툭비를 내도 남아요(자료 기준).",
+        "시내에서 터미널 가는 툭툭은 보통 10,000낍, 국경이나 게스트하우스까지는 10,000~25,000낍이에요."
+      ]
+    },
+    {
+      "emoji": "⛴️",
+      "title": "슬로보트와 전세선",
+      "items": [
+        "슬로보트 선착장은 시내에서 북쪽으로 1km이고, 화물 트럭을 싣는 바지선도 같은 곳에 서요. 상류 방향은 너무 오래 걸려서 대부분 후아이싸이에서 출발만 하는 용도예요.",
+        "배는 원래 11시에 떠났는데 2024년 12월부터 9시로 앞당겨졌어요. 그래서 치앙라이 첫 버스를 타도 배를 못 타고, 하룻밤 묵게 돼요(자료 기준).",
+        "후아이싸이~팍벵은 200,000낍, 루앙프라방까지는 400,000낍이에요(2024년 12월 자료 기준). 두 구간은 다른 배·다른 선원이 운행해요. 전 구간 표를 샀다면 첫 구간에서 표를 맡기지 마세요. 팍벵 가이드의 \"표 사기\"도 읽어 보세요.",
+        "상류(루앙남타) 정기선은 없어요. 전세선은 약 1,500,000낍이나 6,000밧인데, 6~10명이 탈 수 있어요. 건기 말에는 수위가 낮아 정원이 줄어요.",
+        "스피드보트는 6시간 만에 루앙프라방까지 가지만 자료가 \"뼈가 흔들리고 귀가 아프고 위험할 수 있다\"고 경고해요. 선착장은 시내 남쪽 5km에 있어요.",
+        "예전 건너편 배편은 태국·라오스 국민만 쓸 수 있어요. 외국인은 다리를 이용하세요."
+      ]
+    },
+    {
+      "emoji": "🏰",
+      "title": "볼거리와 할 거리",
+      "items": [
+        "시내는 큰길을 걸어 다닐 수 있어요. 먼 곳은 오토바이 택시를 타요. 중국 아침 시장까지 편도 10,000낍쯤이에요(자료 기준).",
+        "카르노 요새: 메콩을 내려다보는 언덕 위에 있는 프랑스 식민지 시대 요새예요. 일부 복원됐지만 많이 낡았어요. 탑 하나는 올라가서 메콩강을 볼 수 있다고 하지만, 2018년 자료에는 덤불 때문에 접근이 어려웠다고 해요.",
+        "국경 근처 큰길 언덕 위 사원 탑에서 보는 전망도 좋아요.",
+        "아침 시장: 시내 남쪽 반 므앙깨우 동네에 있어요. 이른 아침이 가장 좋아요. 길이 헷갈리니 가는 길에 물어보세요.",
+        "허브 사우나: 사우나 25,000낍, 마사지 80,000낍이에요(2022년 11월 자료).",
+        "깁본 익스피리언스: 보케오 자연보호구역의 검은볏긴팔원숭이를 지키는 숲 보존 프로젝트예요. 기금을 모으려고 방문객을 받고, 자료는 이게 보호구역에 들어가는 유일한 방법이라고 소개해요. 예약 방법과 요금은 운영처의 최신 안내를 확인하세요."
+      ]
+    },
+    {
+      "emoji": "🎰",
+      "title": "황금 삼각지대 특별경제구역",
+      "items": [
+        "후아이싸이와 미얀마 타치렉 사이 중간쯤 메콩 강변에 있어요. 지금 보케오주 경제를 이 구역이 좌우해요.",
+        "2007년 중국계 킹스로만스 그룹이 1만 헥타르를 99년 임대했고, 그중 3,000헥타르가 면세 구역이에요. 도박이 불법인 중국에서 2시간 거리라서 중국 손님을 겨냥한 카지노와 호텔이 지어졌어요.",
+        "여행자가 일부러 갈 곳은 아니에요. 가더라도 안전과 법 문제는 현지 최신 정보를 먼저 확인하세요."
+      ]
+    }
+  ],
+  "warning": "요금과 출발 시각은 위키보야지 자료(연도 표기)를 옮긴 것이라 지금과 다를 수 있어요. 국경 통과 요금과 비공식 수수료, 배 시각은 자주 바뀌니 현지에서 다시 확인하세요.",
+  "sources": [
+    {
+      "label": "위키보야지 \"Huay Xai\" (CC BY-SA 4.0)를 번역·요약한 글이에요. 같은 조건(CC BY-SA 4.0)으로 이용할 수 있어요",
+      "url": "https://en.wikivoyage.org/wiki/Huay_Xai"
+    }
+  ],
+  "checkedOn": "2026-12-11"
+}
+
+guides.unshift(...cityGuides, laosMapGuide, southGuide, siPhanDonGuide, xiengGuide, northGuide, nongKhiawGuide, luangNamthaGuide, muangSingGuide, oudomxayGuide, huayXaiGuide, pakBengGuide, phongsaliGuide, thakhekGuide, savannakhetGuide, foodGuide)
