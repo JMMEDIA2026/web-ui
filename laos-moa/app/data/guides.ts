@@ -2628,4 +2628,246 @@ const phongsaliGuide: Guide = {
   "checkedOn": "2026-12-11"
 }
 
-guides.unshift(...cityGuides, southGuide, siPhanDonGuide, xiengGuide, northGuide, nongKhiawGuide, luangNamthaGuide, muangSingGuide, oudomxayGuide, phongsaliGuide, thakhekGuide, savannakhetGuide, foodGuide)
+// 라오스 지역별 가이드 지도(허브): 기존 가이드로 바로 가는 목차
+const laosMapGuide: Guide = {
+  "slug": "laos-map",
+  "icon": "i-lucide-map",
+  "title": "라오스 지역별 가이드 지도",
+  "summary": "북부·중부·남부로 나눠 지역별 가이드로 바로 가고, 지역 사이를 잇는 이동 정보를 한 곳에서 찾습니다.",
+  "emoji": "/emoji/laos-map.webp",
+  "tone": "sky",
+  "cover": "/images/places/pakse-south-cover.jpg",
+  "coverCredit": {
+    "author": "Alexkom000",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024-11-15_View_from_Vat_Phou_1.jpg"
+  },
+  "gallery": [
+    {
+      "src": "/images/places/nong-khiaw-cover.jpg",
+      "alt": "남우강과 농키아우 마을 전경",
+      "caption": "북부 · 농키아우",
+      "credit": {
+        "author": "Ekrem Canli",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nong_Khiaw_pano(1).jpg"
+      }
+    },
+    {
+      "src": "/images/places/xieng-khouang-cover.jpg",
+      "alt": "씨엥쿠앙 항아리 평원",
+      "caption": "중부 · 씨엥쿠앙",
+      "credit": {
+        "author": "François Bianco",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plain_of_jars_(12847458614).jpg"
+      }
+    },
+    {
+      "src": "/images/places/si-phan-don-cover.jpg",
+      "alt": "리피 폭포",
+      "caption": "남부 · 시판돈",
+      "credit": {
+        "author": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Li_Phi_Falls.jpg"
+      }
+    }
+  ],
+  "keyPoints": [
+    "라오스는 남북으로 길어서 지역을 나눠 보면 일정 짜기가 쉬워요. 북부는 산과 소수민족 마을, 중부는 수도와 동굴·유적, 남부는 메콩강과 폭포예요",
+    "아래 지역별 목록에서 가이드를 눌러 자세한 가는 방법, 요금, 주의사항을 볼 수 있어요",
+    "금액과 시간은 가이드마다 \"자료 기준\"과 연도를 적어 두었어요. 출발 전에 현지에서 다시 확인하세요"
+  ],
+  "linkGroups": [
+    {
+      "emoji": "⛰️",
+      "title": "북부 라오스",
+      "items": [
+        {
+          "slug": "north-laos",
+          "label": "북부 라오스 한눈에 보기",
+          "note": "도시 사이 이동 경로와 요금을 한 번에"
+        },
+        {
+          "slug": "luang-prabang",
+          "label": "루앙프라방",
+          "note": "유네스코 세계유산 도시"
+        },
+        {
+          "slug": "nong-khiaw",
+          "label": "농키아우·무앙응오이",
+          "note": "남우강변 전망대와 동굴"
+        },
+        {
+          "slug": "luang-namtha",
+          "label": "루앙남타",
+          "note": "소수민족 마을 트레킹 거점"
+        },
+        {
+          "slug": "muang-sing",
+          "label": "므앙싱",
+          "note": "북서쪽 국경 마을과 아침 시장"
+        },
+        {
+          "slug": "oudomxay",
+          "label": "우돔싸이(무앙싸이)",
+          "note": "북부 교통의 요충지"
+        },
+        {
+          "slug": "phongsali-muang-khua",
+          "label": "퐁살리·무앙쿠아",
+          "note": "라오스 최북단과 남우강 환승지"
+        }
+      ]
+    },
+    {
+      "emoji": "🏙️",
+      "title": "중부 라오스",
+      "items": [
+        {
+          "slug": "vientiane",
+          "label": "비엔티안",
+          "note": "수도, 공항과 행정의 중심"
+        },
+        {
+          "slug": "vang-vieng",
+          "label": "방비엥",
+          "note": "석회암 산과 강의 마을"
+        },
+        {
+          "slug": "xieng-khouang",
+          "label": "씨엥쿠앙·항아리 평원",
+          "note": "폰사반 거점, 불발탄 안전 정보"
+        },
+        {
+          "slug": "thakhek",
+          "label": "타켁·콩로 동굴 루프",
+          "note": "메콩강변 소도시와 오토바이 루프"
+        },
+        {
+          "slug": "savannakhet",
+          "label": "사바나켓",
+          "note": "프랑스풍 거리와 공룡 박물관"
+        }
+      ]
+    },
+    {
+      "emoji": "🏝️",
+      "title": "남부 라오스",
+      "items": [
+        {
+          "slug": "pakse-south",
+          "label": "팍세·남부",
+          "note": "볼라벤 고원, 왓푸 거점"
+        },
+        {
+          "slug": "si-phan-don",
+          "label": "시판돈(4000개 섬)",
+          "note": "돈뎃·돈콘 메콩강 섬 마을"
+        }
+      ]
+    },
+    {
+      "emoji": "📋",
+      "title": "생활·행정 가이드",
+      "items": [
+        {
+          "slug": "visa",
+          "label": "비자·거주증"
+        },
+        {
+          "slug": "driving",
+          "label": "운전면허·오토바이"
+        },
+        {
+          "slug": "telecom",
+          "label": "심카드·인터넷"
+        },
+        {
+          "slug": "health",
+          "label": "병원·응급"
+        },
+        {
+          "slug": "embassy",
+          "label": "대사관·영사 서비스"
+        },
+        {
+          "slug": "banking",
+          "label": "은행·환전·송금"
+        },
+        {
+          "slug": "post",
+          "label": "우체국·EMS"
+        },
+        {
+          "slug": "prices",
+          "label": "물가·생활비"
+        },
+        {
+          "slug": "packing",
+          "label": "출국 전 짐싸기"
+        }
+      ]
+    },
+    {
+      "emoji": "🍜",
+      "title": "음식·문화",
+      "items": [
+        {
+          "slug": "laos-food",
+          "label": "라오스 음식 가이드"
+        },
+        {
+          "slug": "festivals",
+          "label": "축제·명절"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "emoji": "🧭",
+      "title": "지역 나누는 법",
+      "items": [
+        "북부: 루앙프라방, 농키아우, 루앙남타, 므앙싱, 우돔싸이, 퐁살리·무앙쿠아예요. 산, 강, 소수민족 마을, 트레킹이 중심이에요.",
+        "중부: 비엔티안, 방비엥, 씨엥쿠앙, 타켁, 사바나켓이에요. 수도와 교통 거점, 석회암 동굴과 유적을 만날 수 있어요.",
+        "남부: 팍세와 시판돈이에요. 메콩강 폭포와 섬 마을, 볼라벤 고원, 유네스코 세계유산 왓푸로 가는 길목이에요."
+      ]
+    },
+    {
+      "emoji": "🚆",
+      "title": "지역 사이 이동 연결",
+      "items": [
+        "북부의 교통 요충지는 우돔싸이예요. 루앙남타, 농키아우, 루앙프라방, 무앙쿠아·퐁살리 방면 길이 여기서 갈라져요(북부 라오스 한눈에 보기 참고).",
+        "철도: 고속철도가 비엔티안에서 방비엥, 루앙프라방, 우돔싸이를 거쳐 일부는 루앙남타와 중국 국경 보텐까지 이어져요(위키보야지 자료 기준).",
+        "버스: 루앙남타에서 비엔티안행 버스가 매일 있고 180,000낍이에요(자료 기준). 중부와 남부는 팍세 북쪽 터미널에서 비엔티안·타켁·사바나켓 방면 버스가 출발해요.",
+        "팍세에서 시판돈 방면은 남쪽 터미널에서 타고, 반 나까상에서 배로 돈뎃·돈콘으로 건너가요.",
+        "타켁과 사바나켓은 메콩강변 도시로 남부와 중부 사이에 있어요. 각 가이드에서 가는 방법을 확인하세요."
+      ]
+    },
+    {
+      "emoji": "🌦️",
+      "title": "일정 짜기 전에",
+      "items": [
+        "우기(5~10월)에는 북부 산길이 막히거나 일부 구간 이동이 어려울 수 있어요. 11~2월은 서늘하고 건조해요.",
+        "현금과 ATM: 작은 마을에는 ATM이 없거나 현금이 안 나올 수 있어요. 큰 도시에서 미리 뽑아 두세요.",
+        "처음 오신다면 비자·거주증, 은행·환전, 심카드·인터넷 가이드를 먼저 보세요."
+      ]
+    }
+  ],
+  "warning": "이 가이드는 길 안내용 목차예요. 금액, 시간표, 도로 사정은 가이드마다 \"자료 기준\"으로 적었고 자주 바뀌니 현지에서 다시 확인하세요.",
+  "sources": [
+    {
+      "label": "각 지역 가이드의 출처를 따라가 주세요. 철도·버스 정보는 위키보야지 \"Muang Xay\", \"Luang Namtha\", \"Pakse\" (CC BY-SA 4.0)를 번역·요약한 글이에요",
+      "url": "https://en.wikivoyage.org/wiki/Laos"
+    }
+  ],
+  "checkedOn": "2026-12-11"
+}
+
+guides.unshift(...cityGuides, laosMapGuide, southGuide, siPhanDonGuide, xiengGuide, northGuide, nongKhiawGuide, luangNamthaGuide, muangSingGuide, oudomxayGuide, phongsaliGuide, thakhekGuide, savannakhetGuide, foodGuide)
