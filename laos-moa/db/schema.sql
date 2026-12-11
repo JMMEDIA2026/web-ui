@@ -195,3 +195,17 @@ CREATE TABLE IF NOT EXISTS password_resets (
   created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_password_resets_member ON password_resets (member_id, used, expires_at);
+
+-- AI 호출 기록 (db/migrations/010-ai-logs.sql 과 같은 내용)
+CREATE TABLE IF NOT EXISTS ai_logs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  feature TEXT NOT NULL,
+  model TEXT NOT NULL DEFAULT '',
+  ok INTEGER NOT NULL DEFAULT 0,
+  ms INTEGER NOT NULL DEFAULT 0,
+  in_chars INTEGER NOT NULL DEFAULT 0,
+  out_chars INTEGER NOT NULL DEFAULT 0,
+  error TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_ai_logs_created ON ai_logs (created_at);

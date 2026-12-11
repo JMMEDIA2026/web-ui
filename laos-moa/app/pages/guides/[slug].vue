@@ -81,6 +81,9 @@ useSeoMeta({
         </ul>
       </section>
 
+      <!-- AI에게 물어보기 (관리자가 켠 경우에만 보임) -->
+      <GuideAsk :slug="guide.slug" />
+
       <!-- 사진 (사진 출처는 맨 아래 출처 구역에 모아 보여 줘요) -->
       <section v-if="guide.gallery?.length" class="mt-3 grid grid-cols-2 gap-2" aria-label="사진">
         <figure v-for="p in guide.gallery" :key="p.src" class="m-0 overflow-hidden rounded-lg border border-default bg-muted">

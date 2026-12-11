@@ -47,3 +47,14 @@ npx wrangler d1 export laos-moa --remote --output=laos-moa-backup.sql
 - Worker가 `PHOTOS` 바인딩(R2)에서 읽어 `/images/**` 로 응답해요(`server/routes/images/[...path].get.ts`). 주소는 그대로예요.
 - 이모지·아이콘·로고는 `public/` 에 두고 번들에 포함해요(작아서 R2가 필요 없어요).
 - 새 사진은 R2에 먼저 올린 뒤 배포하세요. 올리지 않고 배포하면 사진이 404로 보여요.
+
+## 5. AI 기능 (관리자 > AI)
+
+가이드의 "AI에게 물어보기"와 관리자 글쓰기 도우미는 OpenAI 호환 외부 AI(`POST {주소}/chat/completions`)를 불러요.
+
+- 설정(켜기/끄기, 주소, 모델, 시간 제한, 하루·1명당 한도)은 관리자 화면 `/admin/ai` 에서 바꿔요. 값은 `settings` 테이블의 `ai_config` 키(JSON)에 저장돼요. 저장된 값이 없으면 `server/utils/ai.ts` 의 `DEFAULT_AI_CONFIG` 를 써요.
+- 질문·답변 내용은 저장하지 않아요. 호출 결과(기능·모델·성공 여부·응답 시간·글자 수)만 `ai_logs` 에 30일 보관해요. 테이블은 `db/migrations/010-ai-logs.sql` 이에요(**배포 전에 운영 DB에 먼저 적용**).
+- 외부 서비스로 질문이 나가요. 방문자 질문은 이메일·전화번호처럼 보이는 글자를 가린 뒤 보내고, 가이드 화면과 개인정보 안내에 그 사실을 적어 뒀어요. 가이드 자료는 서버가 `slug` 로 직접 만들어 붙여요(방문자가 자료를 바꿀 수 없어요).
+- 방문자 한도: 1명(IP)당 시간당 `perIpHourly`회(기본 8), 전체 24시간 `dailyLimit`회(기본 300). 넘으면 안내 문구와 함께 429로 답해요.
+- 서비스가 느리거나 멈추면 `/admin/ai` 에서 "AI 기능 전체"를 끄세요. 가이드의 AI 카드가 바로 사라져요.
+- 더 안정적인 공식 API(예: Anthropic, OpenAI)로 바꾸려면 OpenAI 호환 주소를 쓰는 서비스를 고르고 주소·모델만 바꾸면 돼요. 키가 필요한 서비스는 헤더 지원을 추가해야 하고, 키는 Worker 비밀 값으로만 저장하세요.
