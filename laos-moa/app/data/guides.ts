@@ -2108,4 +2108,509 @@ const luangNamthaGuide: Guide = {
   "checkedOn": "2026-12-11"
 }
 
-guides.unshift(...cityGuides, southGuide, siPhanDonGuide, xiengGuide, nongKhiawGuide, luangNamthaGuide, thakhekGuide, savannakhetGuide, foodGuide)
+// 북부 라오스 한눈에 보기 가이드: 위키보야지(CC BY-SA 4.0) 번역·요약, 위키미디어 커먼즈 사진
+const northGuide: Guide = {
+  "slug": "north-laos",
+  "icon": "i-lucide-compass",
+  "title": "북부 라오스 한눈에 보기",
+  "summary": "루앙프라방에서 농키아우, 루앙남타, 므앙싱, 우돔싸이, 퐁살리까지 이어지는 북부 이동 경로와 도시별 특징을 한 번에 정리합니다.",
+  "emoji": "/emoji/north-laos.webp",
+  "tone": "peach",
+  "cover": "/images/places/nong-khiaw-cover.jpg",
+  "coverCredit": {
+    "author": "Ekrem Canli",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nong_Khiaw_pano(1).jpg"
+  },
+  "gallery": [
+    {
+      "src": "/images/places/luang-namtha-cover.jpg",
+      "alt": "루앙남타의 시골 풍경",
+      "caption": "루앙남타",
+      "credit": {
+        "author": "Jpatokal",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:LuangNamtha_Countryside.JPG"
+      }
+    },
+    {
+      "src": "/images/places/oudomxay-cover.jpg",
+      "alt": "우돔싸이의 구름바다",
+      "caption": "우돔싸이주의 구름바다",
+      "credit": {
+        "author": "Luisah",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sea_of_Clouds_Ody.JPG"
+      }
+    },
+    {
+      "src": "/images/places/phongsali-muang-khua-cover.jpg",
+      "alt": "산에서 본 퐁살리 시가지",
+      "caption": "퐁살리",
+      "credit": {
+        "author": "Stefan Auth",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phongsali1.jpg"
+      }
+    },
+    {
+      "src": "/images/places/nong-khiaw-1.webp",
+      "alt": "산 위에서 내려다본 농키아우 마을",
+      "caption": "농키아우",
+      "credit": {
+        "author": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Nong_Khiaw_2.jpg"
+      }
+    }
+  ],
+  "keyPoints": [
+    "북부는 우돔싸이(무앙싸이)가 교통의 요충지예요. 루앙남타, 농키아우, 퐁살리 쪽 길이 여기서 갈라져요",
+    "농키아우는 산 전망대와 남우강, 루앙남타·므앙싱은 소수민족 마을 트레킹, 무앙쿠아·퐁살리는 가장 외딴 북쪽 끝이에요",
+    "도로와 배 시간은 우기(5~10월)와 댐 공사 때문에 자주 바뀌니 출발 전에 꼭 다시 확인하세요"
+  ],
+  "sections": [
+    {
+      "emoji": "🧭",
+      "title": "도시별 특징",
+      "items": [
+        "농키아우: 석회암 산에 둘러싸인 남우강변 마을이에요. 전망대 하이킹, 파톡 동굴, 100개 폭포 트레킹이 대표예요. 무앙응오이느아로 가는 배의 출발점이기도 해요.",
+        "루앙남타: 남하 국립보호구역과 소수민족 마을 트레킹의 거점이에요. 중국과 태국(후아이싸이) 방면으로 이어지는 길목이에요.",
+        "므앙싱: 루앙남타에서 북서쪽으로 약 60km, 미얀마·중국 국경 쪽이에요. 아카족·타이르족 마을과 이른 아침 시장이 볼만해요.",
+        "우돔싸이(무앙싸이): 북부에서 가장 큰 도시이자 교통 요충지예요. 쿠무족 마을 홈스테이, 촘옹 동굴, 남깟 폭포가 있어요.",
+        "무앙쿠아·퐁살리: 남우강 북쪽, 가장 외딴 지역이에요. 무앙쿠아는 환승지로 많이 쓰이고 퐁살리는 라오스 최북단 도시예요."
+      ]
+    },
+    {
+      "emoji": "🚌",
+      "title": "주요 구간 이동 정리",
+      "items": [
+        "루앙프라방 → 농키아우: 버스·미니밴으로 3~4시간, 50,000~70,000낍이에요. 배편은 댐 때문에 없어졌어요.",
+        "농키아우 → 무앙응오이느아: 배로 1시간쯤, 25,000낍이에요(10시 30분, 14시 30분).",
+        "농키아우 → 우돔싸이: 3시간쯤, 150,000낍이에요(자료상 2025년 2월). 농키아우 → 루앙남타는 매일 있고 200,000낍이에요(같은 자료).",
+        "루앙프라방 → 우돔싸이: 하루 3번, 약 6시간, 120,000낍이에요.",
+        "우돔싸이 ↔ 루앙남타: 4시간 안팎, 80,000낍이에요.",
+        "루앙남타 ↔ 므앙싱: 2시간 안팎, 80,000낍이에요.",
+        "루앙남타 → 루앙프라방: 8~12시간, 100,000~130,000낍이에요. 도로가 안 좋고 우기에는 산사태 위험이 있어요.",
+        "우돔싸이 → 무앙쿠아: 버스 35,000낍이에요. 우기에는 길이 막힐 수 있어요.",
+        "무앙쿠아 → 무앙응오이느아·농키아우: 오전 9시 30분 배(댐 구간은 송태우로 우회)예요.",
+        "분느아 → 퐁살리: 버스로 1시간 조금 넘게, 15,000낍이에요.",
+        "모든 요금은 자료 기준이고 연도가 다르니 대략적인 기준으로만 보세요."
+      ]
+    },
+    {
+      "emoji": "🗺️",
+      "title": "경로 예시와 준비",
+      "items": [
+        "경로 예시(위 교통편을 이어 붙인 것이에요): 루앙프라방 → 농키아우 → (무앙응오이느아) → 우돔싸이 → 루앙남타 → 므앙싱 순으로 돌면 같은 길을 되돌아오지 않아요.",
+        "국경: 루앙남타에서 중국(보텐~멍라 쪽)과 태국(후아이싸이 쪽)으로 나갈 수 있고, 무앙쿠아에서는 베트남 디엔비엔푸 쪽 국경으로 이어져요.",
+        "시간 여유를 두세요. 북부 버스는 시간표대로 가지 않고 자리가 차면 떠나요. 표는 미리 사 두세요.",
+        "현금을 넉넉히 준비하세요. 작은 마을에는 ATM이 없거나 현금이 안 나오는 경우가 있어요. 농키아우와 우돔싸이에서 미리 뽑아 두면 좋아요."
+      ]
+    },
+    {
+      "emoji": "🌦️",
+      "title": "계절과 준비물",
+      "items": [
+        "우기는 5~10월이에요. 이 시기에는 도로가 무너지거나 막힐 수 있고 일부 구간 이동이 어려워요.",
+        "11~2월은 서늘하고 건조해요. 산악 지역은 밤에 5도까지 내려가니 따뜻한 옷이 필요해요.",
+        "3~4월은 가장 덥고 40도에 가까워질 수 있어요.",
+        "트레킹은 업체마다 가격과 장비가 달라요. 여러 곳을 비교하고, 요금이 현지 가이드와 마을에 공평하게 돌아가는지 확인하세요."
+      ]
+    }
+  ],
+  "warning": "금액과 시간은 위키보야지 자료(연도 표기)를 모아 옮긴 것이라 지금과 다를 수 있어요. 자세한 내용은 각 지역 가이드를 보고, 출발 전에 현지에서 다시 확인하세요.",
+  "sources": [
+    {
+      "label": "위키보야지 \"Nong Khiaw\" (CC BY-SA 4.0)를 번역·요약한 글이에요. 같은 조건(CC BY-SA 4.0)으로 이용할 수 있어요",
+      "url": "https://en.wikivoyage.org/wiki/Nong_Khiaw"
+    },
+    {
+      "label": "위키보야지 \"Luang Namtha\" (CC BY-SA 4.0)를 번역·요약한 글이에요. 같은 조건(CC BY-SA 4.0)으로 이용할 수 있어요",
+      "url": "https://en.wikivoyage.org/wiki/Luang_Namtha"
+    },
+    {
+      "label": "위키보야지 \"Muang Sing\" (CC BY-SA 4.0)를 번역·요약한 글이에요. 같은 조건(CC BY-SA 4.0)으로 이용할 수 있어요",
+      "url": "https://en.wikivoyage.org/wiki/Muang_Sing"
+    },
+    {
+      "label": "위키보야지 \"Muang Xay\" (CC BY-SA 4.0)를 번역·요약한 글이에요. 같은 조건(CC BY-SA 4.0)으로 이용할 수 있어요",
+      "url": "https://en.wikivoyage.org/wiki/Muang_Xay"
+    },
+    {
+      "label": "위키보야지 \"Muang Khua\" (CC BY-SA 4.0)를 번역·요약한 글이에요. 같은 조건(CC BY-SA 4.0)으로 이용할 수 있어요",
+      "url": "https://en.wikivoyage.org/wiki/Muang_Khua"
+    },
+    {
+      "label": "위키보야지 \"Phongsali\" (CC BY-SA 4.0)를 번역·요약한 글이에요. 같은 조건(CC BY-SA 4.0)으로 이용할 수 있어요",
+      "url": "https://en.wikivoyage.org/wiki/Phongsali"
+    }
+  ],
+  "checkedOn": "2026-12-11"
+}
+
+// 우돔싸이 가이드: 위키보야지(CC BY-SA 4.0) 번역·요약, 위키미디어 커먼즈 사진
+const oudomxayGuide: Guide = {
+  "slug": "oudomxay",
+  "icon": "i-lucide-train-front",
+  "title": "우돔싸이(무앙싸이) 여행 정보",
+  "summary": "북부 라오스 교통의 요충지 우돔싸이의 가는 방법, 볼거리, 쿠무족 마을과 동굴, 먹고 자는 정보를 정리합니다.",
+  "emoji": "/emoji/oudomxay.webp",
+  "tone": "sun",
+  "cover": "/images/places/oudomxay-cover.jpg",
+  "coverCredit": {
+    "author": "Luisah",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sea_of_Clouds_Ody.JPG"
+  },
+  "gallery": [
+    {
+      "src": "/images/places/oudomxay-1.webp",
+      "alt": "우돔싸이 시내 거리",
+      "caption": "우돔싸이 거리",
+      "credit": {
+        "author": "Luisah",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oudomxay.JPG"
+      }
+    },
+    {
+      "src": "/images/places/oudomxay-2.webp",
+      "alt": "우돔싸이주 산골 마을의 오두막",
+      "caption": "우돔싸이주의 마을",
+      "credit": {
+        "author": "Vinko Rajic",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laos_village_-_panoramio_(3).jpg"
+      }
+    }
+  ],
+  "keyPoints": [
+    "우돔싸이(무앙싸이)는 중국과 베트남을 잇는 길목에 있는 북부 라오스에서 가장 큰 도시예요. 육로로 다니면 한 번쯤 지나가게 돼요",
+    "새 버스터미널은 시내에서 남쪽으로 약 6km 떨어져 있어요. 툭툭 요금과 이동 시간을 미리 생각해 두세요",
+    "쿠무족 마을 홈스테이, 촘옹 동굴, 남깟 폭포 같은 자연 코스는 지방 관광안내소를 통해 가는 게 편해요"
+  ],
+  "sections": [
+    {
+      "emoji": "🏙️",
+      "title": "어떤 곳일까요",
+      "items": [
+        "여러 민족이 모여 사는 우돔싸이주의 중심 도시예요. 남꼬강 유역에 있고 산에 둘러싸여 있어요.",
+        "중국과 베트남을 잇는 중요한 교차로라서 번화가에서 중국의 영향이 느껴져요.",
+        "투어는 관광안내소가 사실상 맡고 있어요. 무료 시내 지도는 버스터미널이나 관광안내소에서 받을 수 있어요."
+      ]
+    },
+    {
+      "emoji": "🚌",
+      "title": "가는 방법",
+      "items": [
+        "비행기: 비엔티안에서 우돔싸이 공항(ODY)까지 라오 항공이 주 3회 있어요(1시간, 정상 요금 98달러, 자료 기준).",
+        "새 버스터미널은 시내에서 남쪽으로 약 6km예요. 옛 터미널은 폐쇄됐어요. 새 터미널에서 시내까지 툭툭은 50,000낍, 걸으면 약 1시간이에요(자료 기준).",
+        "루앙남타에서는 4시간 안팎에 80,000낍이에요. 우돔싸이 출발은 8시 30분, 11시 30분, 15시예요(자료 기준).",
+        "농키아우에서는 3시간 안팎에 150,000낍이에요. 농키아우 출발 11시, 우돔싸이 새 터미널 출발 10시예요(자료상 2025년 2월).",
+        "루앙프라방에서는 하루 3번, 약 6시간에 120,000낍이에요. 쿤밍에서는 침대 버스로 최대 15시간에 350,000낍, 하노이에서는 22시간쯤 걸려요(자료 기준).",
+        "이 밖에 비엔티안, 퐁살리, 팍벵, 무앙쿠아, 보케오에서도 매일 버스가 와요. 중국행 국제 버스도 있어요.",
+        "철도: 고속철도가 비엔티안과 루앙프라방을 거쳐 우돔싸이까지 이어지고, 일부는 루앙남타와 중국 국경 보텐까지 가요. 우돔싸이역은 시내 중심에서 서쪽으로 3km예요. 국경을 넘는 열차는 우돔싸이에 서지 않아서 보텐에서 타야 해요(자료상 2023년 4월)."
+      ]
+    },
+    {
+      "emoji": "🛕",
+      "title": "시내 볼거리",
+      "items": [
+        "시내는 걸어서 다닐 수 있어요.",
+        "우돔싸이 박물관: 볼거리는 많지 않지만 푸세베이 산 위에서 보는 전망이 좋아요. 해가 낮은 이른 아침에 가면 도시가 깨어나는 모습이 보여요.",
+        "푸탓 사리탑: 박물관 계단 맞은편의 비슷한 계단을 올라가면 높이 18m의 탑이 있어요. 14세기에 지역 사람들이 모여 종교 축제를 열 수 있게 지은 곳이에요. 프랑스 지배 때는 군 주둔지가 됐고, 베트남 전쟁(1차 인도차이나 전쟁) 때 부서져 벽돌만 남았다가 1994년에 복원을 시작해 1997년에 끝났어요.",
+        "라오 적십자 마사지: 푸탓 사리탑 아래 도로에 있고 14~20시에 열어요. 1시간 마사지 40,000낍, 사우나 15,000낍이에요(자료 기준)."
+      ]
+    },
+    {
+      "emoji": "🌲",
+      "title": "자연과 마을",
+      "items": [
+        "반 촘옹: 쿠무족 약 500명이 사는 아름다운 마을이에요. 논으로 둘러싸이고 산에 갇혀 있어서 현대 영향이 적어요. 전기와 휴대폰 신호가 없고, 대신 전통 마을 생활을 볼 수 있어요. 많은 주민이 전통 쿠무 옷을 입어요.",
+        "촘옹 동굴: 우돔싸이에서 45km, 반 촘옹에서 걸어서 50분이에요. 2006년에 발견된 북부 라오스에서 가장 큰 동굴로, 16km가 넘는 자연 터널에 반짝이는 석순과 종유석이 있고 천장 높이가 최대 50m예요.",
+        "남힝 마을에서 촘옹까지 16km를 5시간쯤 걷는 힘든 하이킹도 있어요. 우돔싸이 터미널 근처 정류장에서 남힝까지 약 35,000낍이에요(자료 기준). 어느 쪽이든 마을 사람들에게 길을 물어보세요.",
+        "남깟 폭포와 숲: 얼음처럼 찬 물에서 수영할 수 있고 라오스에서 가장 덜 훼손된 숲으로 꼽혀요. 오토바이로 \"남깟\" 표지판을 따라가면 되고, 지금은 민간이 관리하는 보호구역이라 자기 차량으로는 못 들어가요. 표를 사서 안내에 따라 들어가세요.",
+        "하이킹: 지방 관광청이 쿠무 가정집(게스트하우스가 아닌)에서 자는 하이킹을 운영해요. 쿠무족은 다른 소수민족보다 덜 화려하지만 외국인 방문을 반기는 친절한 사람들이에요."
+      ]
+    },
+    {
+      "emoji": "🛍️",
+      "title": "시장과 먹거리",
+      "items": [
+        "시장: 틴 시장, 논멩다 시장, 푸카우 시장 등 신선식품 시장이 세 곳 있어요. 매일 열고 토·일 오후가 특히 활기차요. 소수민족별 산물과 우돔싸이에만 있는 식재료·산림 산물이 많아요.",
+        "룩싸이 시장은 관광안내소 맞은편이고 옷과 신발 코너가 있어요. 중국 상점이 모인 구역은 늦은 밤까지 열어요.",
+        "대부분의 현지 식당은 밤 9시에 닫아요. 야시장(저녁 시장)에는 구이와 전골 같은 라오·아시아 음식이 있고, 중국 식당도 늦게까지 열어요.",
+        "은행은 BCEL, JDB, 인도차이나 은행 등이 시내에 있어요(자료상 2025년 2월)."
+      ]
+    },
+    {
+      "emoji": "🛏️",
+      "title": "자기와 알아 둘 점",
+      "items": [
+        "게스트하우스가 많아요. 개인 방 평균가는 300,000낍 안팎이라는 안내가 있어요(자료상 2025년 10월). 일부 숙소는 선풍기 150,000낍, 에어컨 200,000낍이었고, 오래된 자료의 6만~8만낍대 요금은 지금과 다를 수 있어요.",
+        "관광안내소는 시내 중간 다리 근처에 있고 평일 8~17시에 열어요. 무료 와이파이가 있고 자전거와 오토바이도 빌려줘요.",
+        "다음 목적지로 가는 버스: 루앙프라방, 농키아우, 팍벵, 무앙라, 퐁살리, 비엔티안행 버스가 있어요. 표는 한 시간 전에 사세요.",
+        "쿤밍행 국제 버스는 11시 30분쯤 출발해 국경까지 3시간, 출입국 심사 후 11시간이 더 걸려요. 요금은 350,000낍이에요(자료 기준)."
+      ]
+    }
+  ],
+  "warning": "금액과 시간은 위키보야지 자료(연도 표기)를 옮긴 것이라 지금과 다를 수 있어요. 버스·열차 시각과 숙소 요금은 자주 바뀌니 현지에서 다시 확인하세요.",
+  "sources": [
+    {
+      "label": "위키보야지 \"Muang Xay\" (CC BY-SA 4.0)를 번역·요약한 글이에요. 같은 조건(CC BY-SA 4.0)으로 이용할 수 있어요",
+      "url": "https://en.wikivoyage.org/wiki/Muang_Xay"
+    }
+  ],
+  "checkedOn": "2026-12-11"
+}
+
+// 므앙싱 가이드: 위키보야지(CC BY-SA 4.0) 번역·요약, 위키미디어 커먼즈 사진
+const muangSingGuide: Guide = {
+  "slug": "muang-sing",
+  "icon": "i-lucide-tent",
+  "title": "므앙싱 여행 정보",
+  "summary": "소수민족 마을과 아침 시장으로 유명한 북서부 국경 마을 므앙싱의 가는 방법, 볼거리, 날씨와 숙소 정보를 정리합니다.",
+  "emoji": "/emoji/muang-sing.webp",
+  "tone": "mint",
+  "cover": "/images/places/muang-sing-cover.jpg",
+  "coverCredit": {
+    "author": "Matt Honan",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muang_Sing,_Laos10.jpg"
+  },
+  "gallery": [
+    {
+      "src": "/images/places/muang-sing-1.webp",
+      "alt": "므앙싱의 사원 건물",
+      "caption": "므앙싱의 사원",
+      "credit": {
+        "author": "Ruben i",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muang_Sing,_Laos11.jpg"
+      }
+    },
+    {
+      "src": "/images/places/muang-sing-2.webp",
+      "alt": "므앙싱의 시내 거리",
+      "caption": "므앙싱 거리",
+      "credit": {
+        "author": "Gerd Eichmann",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muang_Sing-06-Krankenstation-gje.jpg"
+      }
+    }
+  ],
+  "keyPoints": [
+    "므앙싱은 루앙남타에서 북서쪽으로 약 60km 떨어진 작은 마을로, 미얀마와 중국 윈난성에 맞닿아 있어요",
+    "아카족과 타이르족이 중심이고, 이른 아침 시장(7~8시)이 가장 볼만해요",
+    "자전거나 가이드와 함께 8~10개 마을을 도는 하루 코스가 인기예요"
+  ],
+  "sections": [
+    {
+      "emoji": "🏔️",
+      "title": "어떤 곳일까요",
+      "items": [
+        "라오스 북서쪽 끝 마을이에요. 고도 540~2,094m의 산악 지형이고 전통적으로 숲과 화전 농업이 많은 곳이에요.",
+        "인구는 약 23,500명이고 95개 마을에 흩어져 살아요. 아카족이 절반쯤, 타이르족이 30%쯤이에요. 타이르족 마을은 북부 므앙싱 계곡에서 가장 오래된 마을들에 속해요.",
+        "타이담, 몽, 미엔, 롤로족이 장을 보러 오는 교역 중심지이기도 해요.",
+        "날씨: 우기는 5~10월이에요. 11~2월은 서늘하고 건조해서 밤에는 5도까지 내려가니 아침저녁에 따뜻한 옷이 필요해요. 3~4월이 가장 덥고 40도에 가까워져요. 평균 기온은 25도예요."
+      ]
+    },
+    {
+      "emoji": "🚌",
+      "title": "가는 방법과 다니는 법",
+      "items": [
+        "루앙남타에서 미니버스가 하루 여러 번 시내 버스터미널에서 출발해요. 2시간이 안 걸리고 80,000낍이에요. 대부분 포장된 풍경 좋은 길이에요(자료 기준).",
+        "오토바이로는 루앙남타에서 약 2시간이에요.",
+        "므앙싱에서 후아이싸이, 씨엥콕, 무앙롱 방면으로 가는 작은 버스나 송태우가 있어요.",
+        "시내 대중교통은 없어요. 아침 시장에서 툭툭을 쉽게 잡을 수 있고, 자전거는 시내에서 빌릴 수 있어요. 가이드가 필요하면 현지 가이드가 페이스북 등에서 홍보하기도 해요."
+      ]
+    },
+    {
+      "emoji": "🏘️",
+      "title": "마을과 시장",
+      "items": [
+        "소수민족 마을: 현지 업체의 가이드 투어나 자전거로 하루 동안 므앙싱 주변을 돌 수 있어요. 투어로는 8~10개 마을을 방문해 여러 민족의 시골 생활을 배워요. 중국 국경이 시내에서 10km쯤이라 자전거로 다녀오기 좋아요. 국경을 넘을 수는 없지만 풍경이 아름다워요.",
+        "므앙싱 시장: 마을의 중심이고 지역 전체에서 사람들이 신선식품과 중국산 생필품을 사러 와요. 7~8시가 가장 좋아요. 여러 민족 상인이 채소, 과일, 고기를 팔고, 타이르 여성들이 유명한 국수를 만들어요. 타이담·타이르 등 민족의 수공예품도 볼 수 있어요.",
+        "시장 옆 버스터미널 거리에 슈퍼마켓이 있고, 중국 국경에서 온 오토바이와 군화 같은 싼 물건이 보여요."
+      ]
+    },
+    {
+      "emoji": "🛕",
+      "title": "박물관, 사원, 자연",
+      "items": [
+        "므앙싱 박물관: 월~금 9~11시 30분, 13시 30분~15시 30분. 20세기 초 이 지역을 다스린 \"작은 왕자\" 파냐 세콩의 옛 저택이고 2005년에 복원됐어요. 문화와 역사를 알아보는 출발점으로 좋아요.",
+        "사원: 마을에는 사원이 27곳이 넘고, 가장 오래된 곳은 왓 씨엥차이(왓 루앙)예요. 가장 중요한 사원은 박물관 옆이에요. 왓 남깨우는 큰 승려 숙소가 있고 아름다워요.",
+        "탓 씨엥뚱(씨엥뚱 사리탑): 시내에서 루앙남타 방향으로 5.5km, 언덕 위에 있어요. 므앙싱에서 가장 중요한 탑으로 부처의 목젖이 들어 있다고 전해져요. 지은 때는 알려져 있지 않아요.",
+        "남깨우 폭포: 탓 씨엥뚱에서 약 2km의 여러 단 폭포예요. 므앙싱 에코가이드 서비스나 아카 체험과 함께 갈 수 있어요.",
+        "파유엥 폭포: 남하 국립보호구역 안, 므앙싱에서 루앙남타 쪽으로 17km 지점이에요. 강을 따라 20분쯤 걸으면 있고 수영하기 좋아요.",
+        "씨엥캥 산지와 메콩강 상류: 아직 많이 알려지지 않은 산, 폭포, 동굴이 있는 지역이고 므앙싱에서 몇 시간 거리예요. 접근이 어렵고 현지 가이드가 꼭 필요해요. 라오스에서 메콩강이 가장 북쪽에 닿는 곳이 이 근처예요."
+      ]
+    },
+    {
+      "emoji": "🛏️",
+      "title": "먹고 자기",
+      "items": [
+        "숙소는 8만낍대 객실부터 15만낍대 방갈로, 25만낍대 에어컨 호텔까지 있어요(자료 기준). 전통 양식으로 지은 에코 롯지도 있어요.",
+        "문을 닫은 게스트하우스가 꽤 있다는 안내도 있으니, 도착 전에 가능하면 확인하세요.",
+        "다음 목적지는 씨엥콕, 무앙롱, 루앙남타, 후아이싸이예요."
+      ]
+    }
+  ],
+  "warning": "금액과 시간은 위키보야지 자료(연도 표기)를 옮긴 것이라 지금과 다를 수 있어요. 국경 지역이라 출입 가능한 길과 규정이 바뀔 수 있으니 현지에서 확인하세요.",
+  "sources": [
+    {
+      "label": "위키보야지 \"Muang Sing\" (CC BY-SA 4.0)를 번역·요약한 글이에요. 같은 조건(CC BY-SA 4.0)으로 이용할 수 있어요",
+      "url": "https://en.wikivoyage.org/wiki/Muang_Sing"
+    }
+  ],
+  "checkedOn": "2026-12-11"
+}
+
+// 퐁살리·무앙쿠아 가이드: 위키보야지(CC BY-SA 4.0) 번역·요약, 위키미디어 커먼즈 사진
+const phongsaliGuide: Guide = {
+  "slug": "phongsali-muang-khua",
+  "icon": "i-lucide-mountain-snow",
+  "title": "퐁살리·무앙쿠아 여행 정보",
+  "summary": "라오스 최북단 퐁살리와 남우강의 중간 기착지 무앙쿠아로 가는 길, 배편과 교통, 기본 정보를 정리합니다.",
+  "emoji": "/emoji/phongsali-muang-khua.webp",
+  "tone": "sky",
+  "cover": "/images/places/phongsali-muang-khua-cover.jpg",
+  "coverCredit": {
+    "author": "Stefan Auth",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phongsali1.jpg"
+  },
+  "gallery": [
+    {
+      "src": "/images/places/phongsali-muang-khua-1.webp",
+      "alt": "퐁살리 시가지 지붕들",
+      "caption": "퐁살리 시가지",
+      "credit": {
+        "author": "Christian Pirkl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phongsali_001.jpg"
+      }
+    },
+    {
+      "src": "/images/places/phongsali-muang-khua-2.webp",
+      "alt": "해 질 녘 퐁살리의 거리",
+      "caption": "퐁살리의 해 질 녘",
+      "credit": {
+        "author": "GuillaumeG",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phongali_Street.JPG"
+      }
+    },
+    {
+      "src": "/images/places/phongsali-muang-khua-3.webp",
+      "alt": "무앙쿠아의 남팍강 현수교",
+      "caption": "무앙쿠아의 현수교",
+      "credit": {
+        "author": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suspension_bridge_over_the_Nam_Phak.jpg"
+      }
+    },
+    {
+      "src": "/images/places/phongsali-muang-khua-4.webp",
+      "alt": "무앙쿠아 선착장의 배",
+      "caption": "무앙쿠아의 배",
+      "credit": {
+        "author": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boat_in_Muang_Khua.jpg"
+      }
+    }
+  ],
+  "keyPoints": [
+    "퐁살리는 북부 라오스에서 규모가 큰 도시 중 하나예요. 관광 시설이 빠르게 늘고 있어서 가이드북 정보는 금방 낡아요",
+    "무앙쿠아는 남우강 위 환승 도시로, 퐁살리와 무앙응오이느아 사이 중간쯤에 있어요",
+    "남우강 댐이 생겨서 무앙쿠아~퐁살리 구간 배는 더 이상 다니지 않고, 댐 주변은 송태우로 우회해요"
+  ],
+  "sections": [
+    {
+      "emoji": "🏔️",
+      "title": "퐁살리",
+      "items": [
+        "북부 라오스의 비교적 큰 도시예요. 관광 시설과 기반 시설이 빠르게 만들어지고 있어서 가이드북 정보는 금방 낡아요.",
+        "관광안내소는 표지가 잘 돼 있고 직원이 친절하며 영어를 잘해요. 근무 시간이 짧지만, 안내판의 번호로 전화하면 직원이 게스트하우스까지 와서 도와준다고 해요.",
+        "숙소는 게스트하우스와 호텔이 여럿 있지만 영어를 하는 직원은 거의 없어요. 아주 기본적인 2인실은 1박 50,000낍부터예요(자료 기준)."
+      ]
+    },
+    {
+      "emoji": "🚌",
+      "title": "퐁살리 가는 방법",
+      "items": [
+        "자가 이동 수단이 없다면 현지 버스가 퐁살리로 직접 들어가는 유일한 방법이에요. 가장 가까운 도시는 서쪽으로 약 40km 떨어진 분느아(분누아)예요.",
+        "분느아에서는 주로 오후에 하루 여러 번 버스가 있고, 1시간 조금 넘게 걸리며 15,000낍이에요(자료 기준).",
+        "퐁살리 버스터미널은 시내에서 약 2km 떨어져 있어요. 버스가 도착하면 툭툭이 기다리고 1인 8,000낍이에요(자료 기준).",
+        "배: 하트사 쪽에서 남우강 배를 타고 올 수도 있었지만, 2017년 7월 댐이 생겨 무앙쿠아에서 오는 강 교통은 끊겼어요.",
+        "우돔싸이(무앙싸이)에서 퐁살리까지 가는 버스가 있어요."
+      ]
+    },
+    {
+      "emoji": "🛶",
+      "title": "무앙쿠아",
+      "items": [
+        "퐁살리주에 있는 작은 마을이에요. 대부분 환승지로 쓰지만 나름의 매력이 있어요. 퐁살리와 무앙응오이느아의 중간쯤에 있어요.",
+        "남우강이 북에서 남으로 흐르고, 도로가 동서로 이어져요. 서쪽은 교통 요지 우돔싸이, 동쪽은 베트남 디엔비엔푸 근처의 최북단 국경 검문소로 이어져요.",
+        "디엔비엔푸에서는 아침 일찍 버스가 있고 세관 포함 약 5시간이 걸려요. 하노이에서는 침대 버스로 약 20시간, 950,000동이에요(자료상 2026년). 우기(5~10월)에는 우돔싸이~무앙쿠아 도로가 어려워지고 일부는 통행이 불가능할 수 있어요.",
+        "우돔싸이에서 오는 버스는 시내에서 서쪽으로 2km 떨어진 곳에 서요. 버스 35,000낍에 시내까지 합승 툭툭 5,000낍이에요(자료 기준).",
+        "마을은 걸어서 다닐 수 있어요. 낡은 현수교에서 강과 고기잡이하는 사람들을 볼 수 있어요."
+      ]
+    },
+    {
+      "emoji": "⛴️",
+      "title": "배편",
+      "items": [
+        "무앙쿠아는 퐁살리와 무앙응오이느아의 중간쯤이고, 거기서 루앙프라방 방면으로 이어져요.",
+        "무앙응오이느아·농키아우행 배는 오전 9시 30분에 선착장에서 출발해요. 표는 출발 30분 전에 선착장에서 살 수 있어요. 무앙응오이느아까지 100,000낍이에요(자료상 2018년).",
+        "남우3 댐 때문에 배를 갈아타야 해요. 댐 주변은 송태우로 이동하고, 송태우 요금은 표 값에 포함돼요(자료상 2018년 6월).",
+        "여행사와 호텔에서 파는 표는 선착장 값보다 조금 비쌀 수 있어요.",
+        "라오스에서는 대중교통도 대부분 개인이 운영해요. 손님이 적으면 안 가기도 해서, 혼자 가면 다음 배나 버스에 사람이 모일 때까지 기다릴 수 있어요."
+      ]
+    },
+    {
+      "emoji": "🏧",
+      "title": "돈과 먹을 곳",
+      "items": [
+        "무앙쿠아에는 ATM이 두 대 있어요(자료상 2013년). 달러와 바트를 환전할 수 있는 곳이 두 군데 있고, 은행은 15시 30분에 닫고 주말에는 열지 않을 수 있어요.",
+        "시장은 관광안내소 맞은편 곡선 지붕 건물에 있어요. 생필품, 옷, 음식 가게가 있어요.",
+        "식당: 큰 교차로에 있는 식당의 아이스크림이 현지 사람들에게 인기예요. 선착장 가는 길에 식당이 세 곳 있고 음료 7,000~15,000낍, 식사 25,000~35,000낍 정도예요(자료상 2018년).",
+        "무앙쿠아 트레킹: 1~4일 소수민족 마을 트레킹 상품이 있어요. 게스트하우스나 큰 교차로 식당에서 안내를 받을 수 있어요(자료상 2018년)."
+      ]
+    }
+  ],
+  "warning": "금액과 시간은 위키보야지 자료(연도 표기)를 옮긴 것이라 지금과 다를 수 있어요. 퐁살리 항목은 자료가 짧아서 간단한 안내만 실었어요. 도로와 배편은 우기에 자주 바뀌니 현지에서 확인하세요.",
+  "sources": [
+    {
+      "label": "위키보야지 \"Phongsali\" (CC BY-SA 4.0)를 번역·요약한 글이에요. 같은 조건(CC BY-SA 4.0)으로 이용할 수 있어요",
+      "url": "https://en.wikivoyage.org/wiki/Phongsali"
+    },
+    {
+      "label": "위키보야지 \"Muang Khua\" (CC BY-SA 4.0)를 번역·요약한 글이에요. 같은 조건(CC BY-SA 4.0)으로 이용할 수 있어요",
+      "url": "https://en.wikivoyage.org/wiki/Muang_Khua"
+    }
+  ],
+  "checkedOn": "2026-12-11"
+}
+
+guides.unshift(...cityGuides, southGuide, siPhanDonGuide, xiengGuide, northGuide, nongKhiawGuide, luangNamthaGuide, muangSingGuide, oudomxayGuide, phongsaliGuide, thakhekGuide, savannakhetGuide, foodGuide)
