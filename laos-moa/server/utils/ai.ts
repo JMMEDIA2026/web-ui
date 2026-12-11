@@ -6,11 +6,12 @@ import type { D1Database } from './db'
 // - 설정은 settings 테이블의 'ai_config' 키(JSON)에 저장하고 관리자 화면(/admin/ai)에서 바꿉니다.
 // - 질문·답변 내용은 저장하지 않고, 호출 결과만 ai_logs 에 남깁니다.
 
-export const AI_FEATURES = ['guide_qa', 'admin_write'] as const
+export const AI_FEATURES = ['guide_qa', 'admin_write', 'translate'] as const
 export type AiFeature = (typeof AI_FEATURES)[number]
 export const AI_FEATURE_LABELS: Record<AiFeature | 'test', string> = {
   guide_qa: '가이드 AI 질문(방문자)',
   admin_write: '글쓰기 도우미(관리자)',
+  translate: '커뮤니티 번역(방문자)',
   test: '연결 시험'
 }
 
@@ -35,7 +36,7 @@ export const DEFAULT_AI_CONFIG: AiConfig = {
   timeoutSec: 45,
   dailyLimit: 300,
   perIpHourly: 8,
-  features: { guide_qa: true, admin_write: true }
+  features: { guide_qa: true, admin_write: true, translate: true }
 }
 
 const CONFIG_KEY = 'ai_config'
@@ -71,7 +72,8 @@ export function normalizeAiConfig(raw: unknown): AiConfig {
     perIpHourly: clamp(r.perIpHourly, 1, 60, DEFAULT_AI_CONFIG.perIpHourly),
     features: {
       guide_qa: typeof f.guide_qa === 'boolean' ? f.guide_qa : DEFAULT_AI_CONFIG.features.guide_qa,
-      admin_write: typeof f.admin_write === 'boolean' ? f.admin_write : DEFAULT_AI_CONFIG.features.admin_write
+      admin_write: typeof f.admin_write === 'boolean' ? f.admin_write : DEFAULT_AI_CONFIG.features.admin_write,
+      translate: typeof f.translate === 'boolean' ? f.translate : DEFAULT_AI_CONFIG.features.translate
     }
   }
 }
@@ -134,7 +136,7 @@ export function scrubPii(text: string): string {
     .replace(/\+?\d[\d\s\-().]{7,}\d/g, '[번호]')
 }
 
-export async function aiChat(config: AiConfig, messages: ChatMessage[]): Promise<string> {
+export async function aiChat(config: AiConfig, messages: ChatMessage[], maxOut = 1800): Promise<string> {
   const res = await fetchWithTimeout(`${config.baseUrl}/chat/completions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -144,7 +146,7 @@ export async function aiChat(config: AiConfig, messages: ChatMessage[]): Promise
   const data = await res.json().catch(() => null) as { choices?: { message?: { content?: unknown } }[] } | null
   const text = data?.choices?.[0]?.message?.content
   if (typeof text !== 'string' || !text.trim()) throw new AiError('empty')
-  return cleanOutput(text)
+  return cleanOutput(text, maxOut)
 }
 
 export interface AiModelInfo { id: string, label: string, available: boolean }
@@ -214,7 +216,7 @@ export async function runAi(
   event: H3Event,
   feature: AiFeature,
   messages: ChatMessage[],
-  opts: { perIp?: { ip: string, kind: string } } = {}
+  opts: { perIp?: { ip: string, kind: string }, maxOut?: number } = {}
 ): Promise<{ text: string, ms: number }> {
   const db = useDB(event)
   const config = await loadAiConfig(db)
@@ -235,7 +237,7 @@ export async function runAi(
   const inChars = messages.reduce((n, m) => n + m.content.length, 0)
   const started = Date.now()
   try {
-    const text = await aiChat(config, messages)
+    const text = await aiChat(config, messages, opts.maxOut)
     const ms = Date.now() - started
     await logAi(db, { feature, model: config.model, ok: true, ms, inChars, outChars: text.length })
     return { text, ms }

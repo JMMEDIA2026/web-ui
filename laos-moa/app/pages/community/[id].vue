@@ -126,6 +126,8 @@ async function moderate(type: 'post' | 'comment', id: string, action: 'hide' | '
         {{ post.body }}
       </p>
 
+      <PostTranslate :post-id="post.id" />
+
       <div class="mt-5 flex flex-wrap items-center gap-2">
         <UButton type="button" size="md" :color="data!.liked ? 'primary' : 'neutral'" :variant="data!.liked ? 'solid' : 'outline'" :aria-pressed="data!.liked" :disabled="busy" @click="like">
           <span aria-hidden="true">{{ data!.liked ? '♥' : '♡' }}</span>좋아요 {{ post.likeCount }}

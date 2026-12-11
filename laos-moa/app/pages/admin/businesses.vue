@@ -29,6 +29,31 @@ interface PartnerOption {
 }
 
 const api = useApi('admin')
+
+// AI 소개글 도우미: 결과는 초안으로만 보여 주고, "이 글로 바꾸기"를 눌러야 입력칸에 들어가요.
+const aiBusy = ref(false)
+const aiDraft = ref('')
+async function aiIntro() {
+  if (aiBusy.value) return
+  aiBusy.value = true
+  aiDraft.value = ''
+  try {
+    const hasText = !!form.description.trim()
+    const memo = hasText
+      ? form.description.trim()
+      : [form.name && `이름: ${form.name}`, form.category && `분류: ${form.category}`, form.area && `지역: ${form.area}`, form.hours && `영업시간: ${form.hours}`].filter(Boolean).join('\n')
+    const r = await api<{ draft: string }>('/ai/write', { method: 'POST', body: { kind: hasText ? 'polish' : 'intro', text: memo } })
+    aiDraft.value = r.draft
+  } catch (err) {
+    toast.add({ title: errorMessage(err), color: 'error' })
+  } finally {
+    aiBusy.value = false
+  }
+}
+function applyAiDraft() {
+  form.description = aiDraft.value
+  aiDraft.value = ''
+}
 const toast = useToast()
 
 const rows = ref<Biz[]>([])
@@ -273,6 +298,21 @@ async function create() {
         <div class="sm:col-span-2">
           <label for="b-desc" class="text-xs font-bold text-highlighted">소개 (확인된 내용만)</label>
           <UTextarea id="b-desc" v-model="form.description" :rows="3" class="mt-1 w-full" />
+          <div class="mt-2 flex flex-wrap items-center gap-2">
+            <UButton type="button" size="sm" color="neutral" variant="outline" icon="i-lucide-sparkles" :loading="aiBusy" :disabled="aiBusy || (!form.description.trim() && !form.name.trim())" @click="aiIntro">
+              {{ form.description.trim() ? 'AI로 다듬기' : 'AI로 소개글 초안' }}
+            </UButton>
+            <span class="text-xs text-muted">초안일 뿐이라 사실(가격·시간·연락처)은 직접 확인해 주세요.</span>
+          </div>
+          <div v-if="aiDraft" class="mt-2 border border-primary/30 bg-primary/5 p-3">
+            <p class="whitespace-pre-wrap break-words text-sm text-highlighted">
+              {{ aiDraft }}
+            </p>
+            <div class="mt-2 flex gap-2">
+              <UButton type="button" size="sm" label="이 글로 바꾸기" @click="applyAiDraft" />
+              <UButton type="button" size="sm" color="neutral" variant="ghost" label="닫기" @click="aiDraft = ''" />
+            </div>
+          </div>
         </div>
         <UButton type="submit" label="업체 등록" icon="i-lucide-plus" :loading="saving" :disabled="!form.id || !form.name || !form.category" class="sm:col-span-2" />
       </form>

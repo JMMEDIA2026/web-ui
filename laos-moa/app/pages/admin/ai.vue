@@ -9,7 +9,7 @@ interface AiConfig {
   timeoutSec: number
   dailyLimit: number
   perIpHourly: number
-  features: { guide_qa: boolean, admin_write: boolean }
+  features: { guide_qa: boolean, admin_write: boolean, translate: boolean }
 }
 interface Usage {
   day: { calls: number, ok: number, avgMs: number }
@@ -224,6 +224,17 @@ async function copy(text: string) {
               </p>
             </div>
             <USwitch v-model="config.features.admin_write" aria-label="글쓰기 도우미 켜기" />
+          </div>
+          <div class="mt-3 flex items-center justify-between gap-3 border border-default p-3">
+            <div>
+              <p class="text-sm font-bold text-highlighted">
+                커뮤니티 번역 (방문자)
+              </p>
+              <p class="text-xs text-muted">
+                커뮤니티 글의 "번역해서 보기" (영어·라오어). 업체 소개글 다듬기 버튼은 글쓰기 도우미를 함께 써요.
+              </p>
+            </div>
+            <USwitch v-model="config.features.translate" aria-label="커뮤니티 번역 켜기" />
           </div>
 
           <label for="ai-url" class="mt-5 block text-sm font-bold text-highlighted">AI 주소 (OpenAI 호환)</label>

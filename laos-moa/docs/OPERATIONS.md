@@ -50,7 +50,7 @@ npx wrangler d1 export laos-moa --remote --output=laos-moa-backup.sql
 
 ## 5. AI 기능 (관리자 > AI)
 
-가이드의 "AI에게 물어보기"와 관리자 글쓰기 도우미는 OpenAI 호환 외부 AI(`POST {주소}/chat/completions`)를 불러요.
+가이드의 "AI에게 물어보기", 커뮤니티 글의 "번역해서 보기"(영어·라오어), 관리자 글쓰기 도우미(업체 등록 화면의 "AI로 소개글 초안"도 이 도우미를 써요)는 OpenAI 호환 외부 AI(`POST {주소}/chat/completions`)를 불러요.
 
 - 설정(켜기/끄기, 주소, 모델, 시간 제한, 하루·1명당 한도)은 관리자 화면 `/admin/ai` 에서 바꿔요. 값은 `settings` 테이블의 `ai_config` 키(JSON)에 저장돼요. 저장된 값이 없으면 `server/utils/ai.ts` 의 `DEFAULT_AI_CONFIG` 를 써요.
 - 질문·답변 내용은 저장하지 않아요. 호출 결과(기능·모델·성공 여부·응답 시간·글자 수)만 `ai_logs` 에 30일 보관해요. 테이블은 `db/migrations/010-ai-logs.sql` 이에요(**배포 전에 운영 DB에 먼저 적용**).

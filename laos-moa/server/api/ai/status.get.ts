@@ -4,5 +4,5 @@ import { loadAiConfig } from '../../utils/ai'
 export default defineEventHandler(async (event) => {
   const config = await loadAiConfig(useDB(event))
   setHeader(event, 'Cache-Control', 'public, max-age=60')
-  return { guideQa: config.enabled && config.features.guide_qa }
+  return { guideQa: config.enabled && config.features.guide_qa, translate: config.enabled && config.features.translate }
 })
