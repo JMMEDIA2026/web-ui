@@ -102,6 +102,24 @@ useSeoMeta({
         </ul>
       </section>
 
+      <!-- 다른 가이드로 바로 가기 -->
+      <section v-for="grp in guide.linkGroups ?? []" :key="grp.title" class="card mt-3 overflow-hidden">
+        <h2 class="flex items-center gap-2 px-4 pt-4 text-[1.125rem] font-extrabold text-highlighted">
+          <span aria-hidden="true">{{ grp.emoji }}</span>{{ grp.title }}
+        </h2>
+        <ul class="mt-2 divide-y divide-default">
+          <li v-for="l in grp.items" :key="l.slug">
+            <NuxtLink :to="`/guides/${l.slug}`" class="flex min-h-14 items-center gap-3 px-4 py-2.5">
+              <span class="min-w-0 flex-1">
+                <span class="block text-[1rem] font-bold text-highlighted">{{ l.label }}</span>
+                <span v-if="l.note" class="block text-[0.875rem] text-muted">{{ l.note }}</span>
+              </span>
+              <span class="shrink-0 text-[0.875rem] font-bold text-primary" aria-hidden="true">보기</span>
+            </NuxtLink>
+          </li>
+        </ul>
+      </section>
+
       <!-- 꼭 알아 두세요 -->
       <section class="mt-3 rounded-lg bg-gold-50 p-4" aria-labelledby="warn-title">
         <h2 id="warn-title" class="flex items-center gap-2 text-[1.0625rem] font-extrabold text-gold-700">

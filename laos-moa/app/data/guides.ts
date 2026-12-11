@@ -33,6 +33,19 @@ export interface GuidePhoto {
   credit: PhotoCredit
 }
 
+export interface GuideLink {
+  /** 이동할 가이드의 slug */
+  slug: string
+  label: string
+  note?: string
+}
+
+export interface GuideLinkGroup {
+  emoji: string
+  title: string
+  items: GuideLink[]
+}
+
 export interface Guide {
   slug: string
   title: string
@@ -49,6 +62,8 @@ export interface Guide {
   gallery?: GuidePhoto[]
   /** 한눈에 보기: 가장 중요한 3가지 */
   keyPoints: string[]
+  /** 다른 가이드로 바로 가는 링크 묶음 (지역 지도 허브 등) */
+  linkGroups?: GuideLinkGroup[]
   sections: GuideSection[]
   /** 꼭 알아 두세요 */
   warning: string
