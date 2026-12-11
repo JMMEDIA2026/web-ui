@@ -22,7 +22,10 @@ if (!business) {
 }
 
 const category = categoryMap[business.category]
-const EMOJI: Record<string, string> = { food: '🍚', mart: '🛒', exchange: '💱', massage: '💆', hospital: '🏥', school: '🎓', rent: '🏠', job: '💼', members: '🔐' }
+// KTV 업체는 로그인하지 않으면 이름과 사진만 옵니다. (나머지 정보는 서버가 아예 보내지 않아요)
+const locked = business.locked === true
+const loginTo = { path: '/login', query: { next: route.fullPath, need: '1' } }
+const EMOJI: Record<string, string> = { food: '🍚', mart: '🛒', ktv: '🎤', massage: '💆', hospital: '🏥', school: '🎓', rent: '🏠', job: '💼', members: '🔐' }
 const catEmoji = EMOJI[business.category] ?? '🏷️'
 const located = hasCoords(business)
 const directions = directionsUrl(business)
@@ -70,11 +73,11 @@ async function copy(text: string) {
 useSeoMeta({
   title: `${business.name} · 라자`,
   description: business.description,
-  ...(business.category === 'members' ? { robots: 'noindex' } : {}),
+  ...(business.category === 'members' || business.category === 'ktv' ? { robots: 'noindex' } : {}),
   ...(business.photos?.length ? { ogImage: `https://laja.joybox.day/api/photos/${business.photos[0]}` } : {})
 })
 
-const actionCount = [!!directions, !!contact, true].filter(Boolean).length
+const actionCount = locked ? 1 : [!!directions, !!contact, true].filter(Boolean).length
 </script>
 
 <template>
@@ -94,7 +97,10 @@ const actionCount = [!!directions, !!contact, true].filter(Boolean).length
 
     <!-- 실제 업체 사진이 아직 없으면 업종 아이콘을 보여 줍니다. -->
     <PhotoGallery v-if="business.photos?.length" :photos="business.photos" :name="business.name" />
-    <img v-else :src="`/images/categories/${business.category}.jpg`" :alt="`${category?.label} 업종 대표 이미지`" width="1200" height="675" class="aspect-video w-full object-cover">
+    <img v-else-if="business.category !== 'ktv'" :src="`/images/categories/${business.category}.jpg`" :alt="`${category?.label} 업종 대표 이미지`" width="1200" height="675" class="aspect-video w-full object-cover">
+    <div v-else class="grid aspect-video w-full place-items-center bg-tone-sun">
+      <img :src="category?.emoji" alt="" class="size-28">
+    </div>
 
     <div class="px-4 pt-5 sm:px-5">
       <div class="flex flex-wrap items-center gap-2">
@@ -108,10 +114,32 @@ const actionCount = [!!directions, !!contact, true].filter(Boolean).length
       <h1 data-page-title tabindex="-1" class="mt-2 text-[1.75rem] font-bold leading-tight text-highlighted [text-wrap:balance]">
         {{ business.name }}
       </h1>
-      <p class="mt-1.5 flex items-center gap-1 text-[0.9375rem] text-muted">
+      <p v-if="!locked" class="mt-1.5 flex items-center gap-1 text-[0.9375rem] text-muted">
         <span aria-hidden="true">📍</span>{{ business.area || '비엔티안' }}
       </p>
 
+      <!-- KTV 업체를 로그인하지 않고 볼 때: 이름과 사진만 보이고 나머지는 로그인 안내 -->
+      <section v-if="locked" class="card mt-5 p-5 text-center" aria-labelledby="lock-title">
+        <p class="text-[2rem]" aria-hidden="true">
+          🔒
+        </p>
+        <h2 id="lock-title" class="mt-1 text-[1.25rem] font-extrabold text-highlighted">
+          회원에게만 보여 드려요
+        </h2>
+        <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">
+          주소·영업시간·연락처·소개·후기는 로그인한 회원에게만 공개돼요. 가게 이름과 사진은 누구나 볼 수 있어요.
+        </p>
+        <div class="mt-4 flex flex-wrap justify-center gap-2">
+          <UButton color="primary" variant="solid" size="lg" :to="loginTo">
+            로그인하고 정보 보기
+          </UButton>
+          <UButton color="neutral" variant="outline" size="lg" :to="{ path: '/signup' }">
+            회원가입
+          </UButton>
+        </div>
+      </section>
+
+      <template v-if="!locked">
       <section class="card mt-5 overflow-hidden" aria-labelledby="info-title">
         <h2 id="info-title" class="flex items-center gap-2 px-4 pt-4 text-[1.125rem] font-bold text-highlighted">
           <span aria-hidden="true">🧭</span>업체 정보
@@ -211,6 +239,7 @@ const actionCount = [!!directions, !!contact, true].filter(Boolean).length
         정보가 다르거나 바뀌었나요?
         <NuxtLink :to="{ path: '/advertise', query: { type: 'correction', company: business.name }, hash: '#inquiry' }" class="inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-2">정보 수정 요청하기</NuxtLink>
       </p>
+      </template>
     </div>
 
     <!-- 하단 고정 행동 바 -->
@@ -238,7 +267,11 @@ const actionCount = [!!directions, !!contact, true].filter(Boolean).length
             {{ contact.label }}
           </UButton>
         </template>
-        <UButton color="primary" variant="solid" size="lg" class="min-w-0 px-2 text-[0.9375rem]" :to="{ path: '/reserve', query: { business: business.slug } }">
+        <UButton v-if="locked" color="primary" variant="solid" size="lg" class="min-w-0 px-2 text-[0.9375rem]" :to="loginTo">
+          <span aria-hidden="true">🔒</span>
+          로그인하고 정보 보기
+        </UButton>
+        <UButton v-else color="primary" variant="solid" size="lg" class="min-w-0 px-2 text-[0.9375rem]" :to="{ path: '/reserve', query: { business: business.slug } }">
           <span aria-hidden="true">📅</span>
           예약 요청
         </UButton>

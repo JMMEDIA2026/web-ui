@@ -1,7 +1,6 @@
 import { z } from 'zod'
 import { runAi, scrubPii } from '../../utils/ai'
-import { hasMemberAccess } from '../../utils/memberOnly'
-import { MEMBERS_CATEGORY } from '../../utils/constants'
+import { hasMemberAccess, isLockedCategory } from '../../utils/memberOnly'
 
 const LANGS = {
   en: { name: '영어(English)', note: 'Natural, plain English.' },
@@ -26,7 +25,7 @@ export default defineEventHandler(async (event) => {
   }
   if (row.business_id && !(await hasMemberAccess(event))) {
     const mb = await db.prepare('SELECT category FROM businesses WHERE id = ?').bind(row.business_id).first<{ category: string }>()
-    if (mb?.category === MEMBERS_CATEGORY) throw createError({ statusCode: 404, statusMessage: '글을 찾을 수 없어요' })
+    if (isLockedCategory(mb?.category)) throw createError({ statusCode: 404, statusMessage: '글을 찾을 수 없어요' })
   }
 
   const target = LANGS[lang]

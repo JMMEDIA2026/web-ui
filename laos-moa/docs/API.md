@@ -237,7 +237,7 @@
 | `partnerId` | 연결된 협력업체 id (예약 직접 전달 가능 여부) |
 | `active` | 노출 여부 (`includeInactive=1`일 때만 비노출 업체 포함) |
 
-분류(`category`): `food` 식당 · `mart` 마트 · `exchange` 환전 · `massage` 마사지 · `hospital` 병원 · `school` 학교 · `rent` 렌트 · `job` 구인.
+분류(`category`): `food` 식당 · `mart` 마트 · `ktv` KTV(회원 전용이라 외부 API에는 나오지 않아요) · `massage` 마사지 · `hospital` 병원 · `school` 학교 · `rent` 렌트 · `job` 구인.
 사진 이미지: `https://laja.joybox.day/api/photos/{사진id}` (누구나 열림) 또는 키로 받는 `GET /photos/{사진id}` (`businesses:read`)
 
 - `GET /photos/{사진id}` — 사진 원본(최대 1280px). `?size=thumb`이면 작은 사진(480px). 사이트에 보이는 업체의 사진만 받을 수 있어요. 브라우저의 img 태그는 키 헤더를 보낼 수 없으니, 다른 사이트의 서버가 받아서 전달하세요.

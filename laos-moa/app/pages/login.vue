@@ -29,6 +29,8 @@ async function submit() {
     await $fetch('/api/members/login', { method: 'POST', body: { ...form } })
     await refresh()
     await refreshNuxtData('member')
+    // KTV 업체 정보는 로그인 상태에 따라 달라서, 받아 둔 업체 목록을 비워 다시 받게 합니다.
+    clearNuxtData('businesses')
     await navigateTo(next, { replace: true })
   } catch (e) {
     error.value = errorMessage(e)

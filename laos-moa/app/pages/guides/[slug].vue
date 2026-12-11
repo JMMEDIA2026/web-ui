@@ -14,7 +14,7 @@ if (!guide) {
 }
 
 // 관련 업체 찾기: 가이드와 이어지는 업종이 있을 때만 보여 줍니다.
-const relatedCategory: Record<string, string> = { health: 'hospital', banking: 'exchange' }
+const relatedCategory: Record<string, string> = { health: 'hospital' }
 const related = relatedCategory[guide.slug]
 
 // 사진 출처: 대표 사진과 본문 사진의 작가·라이선스를 중복 없이 모읍니다.

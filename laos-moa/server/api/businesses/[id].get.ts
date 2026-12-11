@@ -1,20 +1,23 @@
-import { notMembersOnlySql } from '../../utils/memberOnly'
+import { hasMemberAccess, notMembersCategorySql } from '../../utils/memberOnly'
 
 export default defineEventHandler(async (event) => {
   const id = getRouterParam(event, 'id') ?? ''
+  const isMember = await hasMemberAccess(event)
 
   const row = await useDB(event)
     .prepare(
       `SELECT ${BUSINESS_SELECT}
        FROM businesses b
        LEFT JOIN partners p ON p.id = b.partner_id AND p.active = 1
-       WHERE b.id = ? AND b.active = 1 AND ${notMembersOnlySql('b')}`
+       WHERE b.id = ? AND b.active = 1 AND ${notMembersCategorySql('b')}`
     )
     .bind(id)
     .first()
 
-  if (!row) {
+  const business = row ? toPublicBusiness(row) : null
+  if (!business || !isShownCategory(business.category)) {
     throw createError({ statusCode: 404, statusMessage: '업체를 찾을 수 없어요' })
   }
-  return toPublicBusiness(row)
+  setHeader(event, 'Cache-Control', 'private, no-store')
+  return forViewer(business, isMember)
 })

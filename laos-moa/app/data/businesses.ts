@@ -1,6 +1,6 @@
 import type { Tone } from './tones'
 
-export type CategoryKey = 'food' | 'mart' | 'exchange' | 'massage' | 'golf' | 'hospital' | 'school' | 'rent' | 'job' | 'members'
+export type CategoryKey = 'food' | 'mart' | 'ktv' | 'massage' | 'golf' | 'hospital' | 'school' | 'rent' | 'job' | 'members'
 
 export interface Category {
   key: CategoryKey
@@ -33,12 +33,14 @@ export interface Business {
   sponsored?: boolean
   /** 실제 업체 정보로 교체되기 전까지 true. 화면에 "예시" 배지가 표시됩니다. */
   example: boolean
+  /** true면 회원 전용 정보가 가려진 상태입니다. 이름과 사진만 보입니다. */
+  locked?: boolean
 }
 
 export const categories: Category[] = [
   { key: 'food', icon: 'i-lucide-utensils', label: '한식당', description: '한식당·카페·배달', emoji: '/emoji/food.webp', tone: 'peach' },
   { key: 'mart', icon: 'i-lucide-shopping-basket', label: '마트', description: '한인 마트·식료품', emoji: '/emoji/mart.webp', tone: 'mint' },
-  { key: 'exchange', icon: 'i-lucide-banknote', label: '환전', description: '환전소·환율', emoji: '/emoji/exchange.webp', tone: 'sun' },
+  { key: 'ktv', icon: 'i-lucide-mic-vocal', label: 'KTV', description: 'KTV·노래방 (회원 전용)', emoji: '/emoji/ktv.webp', tone: 'sun' },
   { key: 'massage', icon: 'i-lucide-flower-2', label: '마사지', description: '마사지·스파', emoji: '/emoji/massage.webp', tone: 'lilac' },
   { key: 'golf', icon: 'i-lucide-flag', label: '골프', description: '골프장·부킹·픽업', emoji: '/emoji/golf.webp', tone: 'mint' },
   { key: 'hospital', icon: 'i-lucide-stethoscope', label: '병원·약국', description: '한국어 진료·약국', emoji: '/emoji/hospital.webp', tone: 'pink' },
@@ -69,16 +71,6 @@ export const businesses: Business[] = [
     category: 'mart',
     area: '비엔티안',
     description: '한국 식품과 생활용품 취급 여부, 환전 가능 여부를 표시하는 예시입니다.',
-    hours: '영업시간 등록 예정',
-    contact: '연락처 등록 예정',
-    example: true
-  },
-  {
-    slug: 'example-exchange',
-    name: '예시 환전소 G',
-    category: 'exchange',
-    area: '비엔티안',
-    description: '원·달러·킵 환전 가능 여부와 영업시간, 위치를 안내하는 예시입니다.',
     hours: '영업시간 등록 예정',
     contact: '연락처 등록 예정',
     example: true

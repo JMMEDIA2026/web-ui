@@ -13,6 +13,7 @@ const props = defineProps<{
 const emit = defineEmits<{ select: [slug: string] }>()
 
 const toast = useToast()
+const loginTo = computed(() => ({ path: '/login', query: { next: `/businesses/${props.business.slug}`, need: '1' } }))
 const category = computed(() => categoryMap[props.business.category])
 const located = computed(() => hasCoords(props.business))
 const directions = computed(() => directionsUrl(props.business))
@@ -48,23 +49,35 @@ async function copy(text: string) {
       <!-- 실제 업체 사진이 없으면 업종 아이콘만 보여 줍니다. 다른 업체 사진으로 대체하지 않습니다. -->
       <span class="grid h-[72px] w-[128px] shrink-0 place-items-center overflow-hidden rounded-lg bg-primary/5 text-primary">
         <img v-if="business.photos?.length" :src="`/api/photos/${business.photos[0]}?size=thumb`" alt="" width="128" height="72" class="size-full object-cover" loading="lazy">
-        <img v-else :src="`/images/categories/${business.category}.jpg`" alt="" width="128" height="72" class="size-full object-cover" loading="lazy">
+        <img v-else-if="business.category !== 'ktv'" :src="`/images/categories/${business.category}.jpg`" alt="" width="128" height="72" class="size-full object-cover" loading="lazy">
+        <span v-else class="grid size-full place-items-center bg-tone-sun"><img :src="category?.emoji" alt="" class="size-12"></span>
       </span>
       <span class="min-w-0 flex-1">
         <span class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[0.8125rem] text-muted">
           <span v-if="business.sponsored" class="shrink-0 rounded-md bg-gold-50 px-1.5 py-0.5 text-[0.75rem] font-bold text-gold-700">광고</span>
-          <span class="min-w-0">{{ category?.label }} · {{ business.area || '비엔티안' }}<template v-if="distance != null"> · {{ formatDistance(distance) }}</template></span>
+          <span v-if="business.locked" class="min-w-0">{{ category?.label }} · 회원 전용</span>
+          <span v-else class="min-w-0">{{ category?.label }} · {{ business.area || '비엔티안' }}<template v-if="distance != null"> · {{ formatDistance(distance) }}</template></span>
         </span>
         <span class="mt-0.5 block break-words [overflow-wrap:anywhere] [text-wrap:balance] text-[1.0625rem] font-bold leading-snug text-highlighted">{{ business.name }}</span>
         <span v-if="business.hours" class="mt-1 block text-[0.875rem] text-highlighted">영업시간 {{ business.hours }}</span>
-        <span v-if="!located" class="mt-1 inline-flex items-center gap-1 text-[0.8125rem] font-bold text-muted">
+        <span v-if="business.locked" class="mt-1 inline-flex items-center gap-1 text-[0.8125rem] font-bold text-primary">
+          <span aria-hidden="true">🔒</span>
+          로그인하면 정보가 보여요
+        </span>
+        <span v-else-if="!located" class="mt-1 inline-flex items-center gap-1 text-[0.8125rem] font-bold text-muted">
           <AppIcon name="pin" class="size-4" />
           위치 확인 중
         </span>
       </span>
     </NuxtLink>
 
-    <div class="mt-2 grid gap-2" style="grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr))">
+    <div v-if="business.locked" class="mt-2">
+      <UButton color="primary" variant="soft" size="md" class="w-full min-w-0 px-1 text-[0.8125rem]" :to="loginTo">
+        <span aria-hidden="true">🔒</span>
+        로그인하고 정보 보기
+      </UButton>
+    </div>
+    <div v-else class="mt-2 grid gap-2" style="grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr))">
       <UButton color="neutral" variant="outline" size="md" class="min-w-0 px-1 text-[0.8125rem]" v-if="directions" :href="directions" target="_blank" rel="noopener">
         <AppIcon name="compass" class="size-4 shrink-0" />
         길찾기

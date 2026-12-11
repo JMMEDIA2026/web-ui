@@ -91,6 +91,8 @@ async function logout() {
     await $fetch('/api/members/logout', { method: 'POST' })
     await refresh()
     await refreshNuxtData('member')
+    // KTV 업체 정보는 로그인 상태에 따라 달라서, 받아 둔 업체 목록을 비워 다시 받게 합니다.
+    clearNuxtData('businesses')
     toast.add({ title: '로그아웃했어요', color: 'neutral' })
     await navigateTo('/')
   } finally {
@@ -105,6 +107,8 @@ async function leave() {
     await $fetch('/api/members/delete', { method: 'POST', body: { password: leavePw.value } })
     await refresh()
     await refreshNuxtData('member')
+    // KTV 업체 정보는 로그인 상태에 따라 달라서, 받아 둔 업체 목록을 비워 다시 받게 합니다.
+    clearNuxtData('businesses')
     leaving.value = false
     leavePw.value = ''
     toast.add({ title: '탈퇴가 완료됐어요', color: 'neutral' })

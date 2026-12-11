@@ -46,7 +46,8 @@ const listEl = ref<HTMLElement | null>(null)
 let restoring = true
 
 // ---------- 결과 계산 (지도 핀과 목록은 같은 결과를 씁니다) ----------
-const inRegion = computed(() => real.value.filter(b => regionMatch(b, region.value)))
+// 정보가 가려진 KTV 업체는 지역을 알 수 없어서, 어느 지역을 골라도 목록에 남겨 둡니다.
+const inRegion = computed(() => real.value.filter(b => b.locked || regionMatch(b, region.value)))
 
 const distanceOf = (b: { lat?: number | null, lng?: number | null }) =>
   userLoc.value && typeof b.lat === 'number' && typeof b.lng === 'number'
@@ -74,7 +75,7 @@ const selectedBusiness = computed(() => filtered.value.find(b => b.slug === sele
 
 // 업종 칩: 홈의 주요 업종 + 실제로 등록된 업종 + 현재 선택한 업종
 const chipKeys = computed(() => {
-  const keys = new Set(['food', 'mart', 'hospital', 'exchange', 'rent', 'massage'])
+  const keys = new Set(['food', 'mart', 'hospital', 'ktv', 'rent', 'massage'])
   for (const b of real.value) keys.add(b.category)
   if (category.value) keys.add(category.value)
   return categories.filter(c => keys.has(c.key))

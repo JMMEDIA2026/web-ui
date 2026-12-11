@@ -28,8 +28,13 @@ const category = computed(() => categoryMap[props.business.category])
       <div class="flex items-center gap-2">
         <UBadge :label="category.label" color="primary" variant="subtle" />
         <span class="flex items-center gap-1 text-xs text-muted">
-          <UIcon name="i-lucide-map-pin" class="size-3.5" />
-          {{ business.area }}
+          <template v-if="business.locked">
+            🔒 회원 전용
+          </template>
+          <template v-else>
+            <UIcon name="i-lucide-map-pin" class="size-3.5" />
+            {{ business.area }}
+          </template>
         </span>
       </div>
       <h3 class="text-lg font-bold text-highlighted">

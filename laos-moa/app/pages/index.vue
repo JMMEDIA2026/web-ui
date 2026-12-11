@@ -29,7 +29,7 @@ const shortcuts = computed(() => [
   { label: '한식당', emoji: '/emoji/food.webp', to: toBusinesses('food') },
   { label: '마트', emoji: '/emoji/mart.webp', to: toBusinesses('mart') },
   { label: '병원·약국', emoji: '/emoji/hospital.webp', to: toBusinesses('hospital') },
-  { label: '환전', emoji: '/emoji/exchange.webp', to: toBusinesses('exchange') },
+  { label: 'KTV', emoji: '/emoji/ktv.webp', to: toBusinesses('ktv') },
   { label: '렌트', emoji: '/emoji/house.webp', to: toBusinesses('rent') },
   { label: '마사지', emoji: '/emoji/massage.webp', to: toBusinesses('massage') },
   { label: 'VIP', emoji: '/emoji/vip.webp', to: '/businesses/vip-massage' },
@@ -107,7 +107,7 @@ function toTop() {
             type="search"
             enterkeyhint="search"
             autocomplete="off"
-            placeholder="한식당, 마사지, 환전…"
+            placeholder="한식당, 마사지, KTV…"
             class="h-12 w-full rounded-md border-2 border-primary bg-default pe-10 ps-3 text-[0.8125rem] text-highlighted placeholder:text-muted focus-visible:outline-offset-2"
           >
           <button type="submit" class="absolute end-0.5 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-md text-primary" aria-label="검색">
@@ -191,7 +191,7 @@ function toTop() {
         <span class="min-w-0 flex-1">
           <span class="block text-[0.8125rem] text-muted">오늘의 환율</span>
           <span v-if="rates" class="block text-[1.0625rem] font-extrabold text-highlighted">1,000원 = {{ fmtNum(1000 * rates.krwLak) }}킵</span>
-          <span v-else class="block text-[1.0625rem] font-extrabold text-highlighted">환율 변환·환전업체 보기</span>
+          <span v-else class="block text-[1.0625rem] font-extrabold text-highlighted">환율 변환 보기</span>
         </span>
         <span class="inline-flex shrink-0 items-center text-[0.875rem] font-bold text-primary">
           변환하기
