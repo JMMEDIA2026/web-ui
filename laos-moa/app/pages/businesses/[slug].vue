@@ -250,7 +250,7 @@ const actionCount = locked ? 1 : [!!directions, !!contact, isGoogle ? !!googleOp
             </li>
           </ul>
           <p v-else class="mt-3 text-[0.9375rem] text-muted">
-            구글에 올라온 후기 글이 아직 없어요.
+            {{ (business.googleRatingCount ?? 0) > 0 ? '지금은 후기 내용을 불러오지 못했어요. 구글 지도에서 확인해 주세요.' : '구글에 올라온 후기 글이 아직 없어요.' }}
           </p>
           <div v-if="live.hours?.length" class="mt-3">
             <p class="text-[0.8125rem] font-bold text-muted">
