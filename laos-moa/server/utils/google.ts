@@ -195,8 +195,9 @@ export async function placeLive(event: H3Event, key: string, placeId: string): P
 }
 
 /** 연결 시험용: 한 곳에 대해 구글이 어떤 항목(후기·사진·영업시간)을 실제로 보내는지 개수만 확인합니다. 내용은 저장·표시하지 않아요. */
-export async function placeProbe(event: H3Event, key: string, placeId: string): Promise<{ reviews: number, photos: number, hours: number, keys: string[] }> {
-  const data = await googleFetch(event, key, `/places/${encodeURIComponent(placeId)}?languageCode=ko&regionCode=LA`, {
+export async function placeProbe(event: H3Event, key: string, placeId: string, variant: 'ko' | 'none' | 'en' = 'ko'): Promise<{ reviews: number, photos: number, hours: number, keys: string[] }> {
+  const query = variant === 'ko' ? '?languageCode=ko&regionCode=LA' : variant === 'en' ? '?languageCode=en' : ''
+  const data = await googleFetch(event, key, `/places/${encodeURIComponent(placeId)}${query}`, {
     method: 'GET',
     fieldMask: 'id,rating,userRatingCount,regularOpeningHours.weekdayDescriptions,reviews,photos.name'
   })
