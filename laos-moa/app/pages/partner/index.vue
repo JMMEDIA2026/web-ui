@@ -60,9 +60,12 @@ async function update(id: string, patch: { status?: StatusKey, partnerMemo?: str
 
 <template>
   <UContainer class="py-8">
-    <h1 class="text-2xl font-extrabold text-highlighted">
-      {{ me?.name ?? '' }} 예약 확인
-    </h1>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h1 class="text-2xl font-extrabold text-highlighted">
+        {{ me?.name ?? '' }} 예약 확인
+      </h1>
+      <UButton to="/partner/business" label="내 업체 정보·사진" color="neutral" variant="outline" size="sm" icon="i-lucide-store" />
+    </div>
     <p class="mt-1 text-sm text-muted">
       들어온 예약을 확인하고 확정하거나 거절해 주세요. 확정하면 고객에게 연락해 주세요.
     </p>
