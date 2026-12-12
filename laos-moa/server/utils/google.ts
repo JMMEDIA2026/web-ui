@@ -78,7 +78,7 @@ async function googleFetch(event: H3Event, key: string, path: string, init: { me
     if (res.status === 400) throw new GoogleError(status, `구글이 요청을 받아들이지 않았어요 (${status}). 검색어나 설정을 확인해 주세요`)
     if (res.status === 401 || res.status === 403) throw new GoogleError(status, 'API 키가 올바르지 않거나, Google Cloud에서 "Places API (New)"가 켜져 있지 않거나 키 제한에 막혔어요')
     if (res.status === 404) throw new GoogleError(status, '구글에서 이 장소를 찾지 못했어요')
-    if (res.status === 429) throw new GoogleError(status, '구글 요청 한도를 넘었어요. 잠시 후 다시 시도해 주세요')
+    if (res.status === 429) throw new GoogleError(status, '구글(Google Cloud)이 요청 한도를 막았어요. 라자의 하루 한도와는 별개예요. Google Cloud 콘솔 > Places API (New) > 할당량에서 하루·분당 한도를 확인하거나, 잠시 뒤 다시 시도해 주세요')
     throw new GoogleError(status, `구글 서버가 오류를 돌려줬어요 (${status})`)
   }
   return await res.json().catch(() => ({})) as Record<string, unknown>
@@ -143,7 +143,8 @@ export async function searchText(event: H3Event, key: string, opts: { query: str
     body
   })
   const places = (Array.isArray(data.places) ? data.places : []).map(p => parsePlace(p as Record<string, unknown>)).filter((p): p is GooglePlace => !!p)
-  return { places, nextPageToken: typeof data.nextPageToken === 'string' ? data.nextPageToken : '' }
+  const rawCount = Array.isArray(data.places) ? data.places.length : 0
+  return { places, rawCount, nextPageToken: typeof data.nextPageToken === 'string' ? data.nextPageToken : '' }
 }
 
 const DETAIL_FIELDS = 'id,displayName,formattedAddress,location,rating,userRatingCount,googleMapsUri,businessStatus,internationalPhoneNumber'
@@ -191,6 +192,17 @@ export async function placeLive(event: H3Event, key: string, placeId: string): P
     hours: (Array.isArray(hours) ? hours : []).map(h => text(h, 80)).filter(Boolean).slice(0, 7),
     reviews
   }
+}
+
+/** 연결 시험용: 한 곳에 대해 구글이 어떤 항목(후기·사진·영업시간)을 실제로 보내는지 개수만 확인합니다. 내용은 저장·표시하지 않아요. */
+export async function placeProbe(event: H3Event, key: string, placeId: string): Promise<{ reviews: number, photos: number, hours: number, keys: string[] }> {
+  const data = await googleFetch(event, key, `/places/${encodeURIComponent(placeId)}?languageCode=ko&regionCode=LA`, {
+    method: 'GET',
+    fieldMask: 'id,rating,userRatingCount,regularOpeningHours.weekdayDescriptions,reviews,photos.name'
+  })
+  const count = (v: unknown) => (Array.isArray(v) ? v.length : 0)
+  const hours = (data.regularOpeningHours as { weekdayDescriptions?: unknown } | undefined)?.weekdayDescriptions
+  return { reviews: count(data.reviews), photos: count(data.photos), hours: count(hours), keys: Object.keys(data).filter(k => /^[A-Za-z]{1,40}$/.test(k)).slice(0, 12) }
 }
 
 // ---- 사진 ----
