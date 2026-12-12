@@ -143,8 +143,9 @@ export async function searchText(event: H3Event, key: string, opts: { query: str
     body
   })
   const places = (Array.isArray(data.places) ? data.places : []).map(p => parsePlace(p as Record<string, unknown>)).filter((p): p is GooglePlace => !!p)
+  const rawIds = (Array.isArray(data.places) ? data.places : []).map(p => text((p as { id?: unknown }).id, 200)).filter(id => /^[\w-]+$/.test(id))
   const rawCount = Array.isArray(data.places) ? data.places.length : 0
-  return { places, rawCount, nextPageToken: typeof data.nextPageToken === 'string' ? data.nextPageToken : '' }
+  return { places, rawCount, rawIds, nextPageToken: typeof data.nextPageToken === 'string' ? data.nextPageToken : '' }
 }
 
 const DETAIL_FIELDS = 'id,displayName,formattedAddress,location,rating,userRatingCount,googleMapsUri,businessStatus,internationalPhoneNumber'
