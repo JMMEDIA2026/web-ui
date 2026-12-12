@@ -325,6 +325,26 @@ async function loadBusinesses() {
 }
 onMounted(loadBusinesses)
 
+// 구글 업체를 우리 업체(비공개 초안)로 등록하고 연결 → 업체 관리에서 사진·소개를 채웁니다.
+async function promote(p: Place) {
+  if (busy.value) return
+  if (!confirm(
+    `"${p.name}"을(를) 라자 업체로 등록할까요?\n\n`
+    + '- 이름·분류·지역·주소·전화번호로 비공개 초안 업체를 만들고 이 구글 업체를 연결해요.\n'
+    + '- 평점·후기는 연결로 이어지고, 구글 사진·좌표는 복사하지 않아요.\n'
+    + '- 만든 뒤 업체 관리에서 정보를 직접 확인해 고치고, 사진·소개를 채워 공개해 주세요.'
+  )) return
+  busy.value = true
+  try {
+    const r = await api<{ businessId: string }>(`/google/places/${p.id}/promote`, { method: 'POST' })
+    toast.add({ title: '업체 초안을 만들었어요. 업체 관리에서 사진·소개를 채워 공개해 주세요', color: 'success' })
+    await navigateTo(`/admin/businesses?biz=${encodeURIComponent(r.businessId)}`)
+  } catch (e) {
+    toast.add({ title: errorMessage(e), color: 'error' })
+    busy.value = false
+  }
+}
+
 async function linkBusiness(p: Place, businessId: string) {
   busy.value = true
   try {
@@ -762,6 +782,10 @@ const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', 
                       <option v-if="p.businessId && !myBusinesses.some(b => b.id === p.businessId)" :value="p.businessId">{{ p.businessName || p.businessId }}</option>
                     </select>
                   </label>
+                  <p class="mt-1 text-xs">
+                    <NuxtLink v-if="p.businessId" :to="`/admin/businesses?biz=${encodeURIComponent(p.businessId)}`" class="font-bold text-primary underline underline-offset-2">연결된 업체 관리 열기</NuxtLink>
+                    <button v-else type="button" class="font-bold text-primary underline underline-offset-2 disabled:opacity-50" :disabled="busy" @click="promote(p)">우리 업체로 등록</button>
+                  </p>
                 </td>
                 <td class="p-3">
                   <select class="field w-auto" :value="p.category" :aria-label="`${p.name} 분류`" :disabled="busy" @change="patch(p, { category: ($event.target as HTMLSelectElement).value })">

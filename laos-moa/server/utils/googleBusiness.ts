@@ -10,6 +10,10 @@ import { LOCKED_CATEGORIES } from './constants'
 
 const COLUMNS = 'id, name, category, area, address, phone, maps_url, rating, rating_count, fetched_at'
 
+// 우리 업체에 붙여서 보여 주는 경우(공개 중인 일반 업체에 연결)만 구글 업체를 따로 내지 않습니다.
+const LOCKED_SQL = LOCKED_CATEGORIES.map(c => `'${c}'`).join(',')
+const NOT_SHOWN_AS_LINK = `(business_id = '' OR NOT EXISTS (SELECT 1 FROM businesses b WHERE b.id = google_places.business_id AND b.active = 1 AND b.category NOT IN (${LOCKED_SQL})))`
+
 export const googleCutoffIso = () => new Date(Date.now() - GOOGLE_STALE_DAYS * 86400 * 1000).toISOString()
 
 function toGoogleBusiness(r: Record<string, unknown>): PublicBusiness {
@@ -100,7 +104,7 @@ export async function attachGoogleLinks(db: D1Database, list: PublicBusiness[]):
 export async function approvedGoogleBusinesses(db: D1Database): Promise<PublicBusiness[]> {
   try {
     const { results } = await db
-      .prepare(`SELECT ${COLUMNS} FROM google_places WHERE status = 'approved' AND business_id = '' AND fetched_at >= ? ORDER BY COALESCE(rating_count, 0) DESC, name`)
+      .prepare(`SELECT ${COLUMNS} FROM google_places WHERE status = 'approved' AND ${NOT_SHOWN_AS_LINK} AND fetched_at >= ? ORDER BY COALESCE(rating_count, 0) DESC, name`)
       .bind(googleCutoffIso())
       .all<Record<string, unknown>>()
     return await withPhotos(db, results.map(toGoogleBusiness))
@@ -112,7 +116,7 @@ export async function approvedGoogleBusinesses(db: D1Database): Promise<PublicBu
 export async function approvedGoogleBusiness(db: D1Database, id: string): Promise<PublicBusiness | null> {
   try {
     const row = await db
-      .prepare(`SELECT ${COLUMNS} FROM google_places WHERE id = ? AND status = 'approved' AND business_id = '' AND fetched_at >= ?`)
+      .prepare(`SELECT ${COLUMNS} FROM google_places WHERE id = ? AND status = 'approved' AND ${NOT_SHOWN_AS_LINK} AND fetched_at >= ?`)
       .bind(id, googleCutoffIso())
       .first<Record<string, unknown>>()
     return row ? (await withPhotos(db, [toGoogleBusiness(row)]))[0]! : null
