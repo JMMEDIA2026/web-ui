@@ -18,7 +18,9 @@ const form = reactive({
   website: ''
 })
 
-const { real } = await useBusinessList()
+const { real: allBusinesses } = await useBusinessList()
+// 구글에서 가져온 업체에는 라자 후기를 달 수 없어요.
+const real = computed(() => allBusinesses.value.filter(b => b.source !== 'google'))
 const current = computed(() => boardMap[form.board as keyof typeof boardMap])
 
 const loading = ref(false)

@@ -38,6 +38,8 @@ interface CfEnv {
   MAIL_API_KEY?: string
   MAIL_FROM?: string
   MAIL_API_URL?: string
+  /** 구글 지도 API 주소. 시험용으로만 바꿉니다. 기본값은 https://places.googleapis.com/v1 */
+  GOOGLE_PLACES_BASE?: string
 }
 
 export function cfEnv(event: H3Event): CfEnv {

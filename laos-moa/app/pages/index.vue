@@ -54,7 +54,8 @@ const { data: rates } = await useFetch<{ krwLak: number }>('/api/rates', { key: 
 const fmtNum = (n: number) => n.toLocaleString('ko-KR', { maximumFractionDigits: 0 })
 
 // 실제로 등록된 업체만 보여 줍니다. 광고(추천) 업체가 앞에 옵니다.
-const { real } = await useBusinessList()
+const { real: allBusinesses } = await useBusinessList()
+const real = computed(() => allBusinesses.value.filter(b => b.source !== 'google'))
 const ordered = computed(() => [...real.value].sort((a, b) => Number(!!b.sponsored) - Number(!!a.sponsored)))
 const bizTabs = computed(() => {
   const keys = new Set(real.value.map(b => b.category))

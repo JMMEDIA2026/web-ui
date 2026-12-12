@@ -47,8 +47,30 @@ const googleOpenUrl = /^https:\/\//i.test(business.mapUrl ?? '')
       ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(business.address)}`
       : ''
 
-// 이 업체에 달린 후기 개수
-const { data: reviewData } = await useFetch<{ total: number }>('/api/community/posts', { key: `reviews-${business.slug}`, headers: useRequestHeaders(['cookie']), query: { board: 'review', business: business.slug, limit: 1 }, default: () => ({ total: 0 }) })
+// 구글 지도에서 가져온 업체: 예약을 받지 않고, 평점·후기는 구글에서 그때그때 불러옵니다.
+const isGoogle = business.source === 'google'
+interface GoogleLive {
+  available: boolean
+  message?: string
+  rating?: number | null
+  ratingCount?: number | null
+  website?: string
+  hours?: string[]
+  reviews?: { author: string, authorUrl: string, rating: number, when: string, text: string }[]
+}
+const { data: live, pending: livePending } = useFetch<GoogleLive>(`/api/google/reviews/${encodeURIComponent(business.slug)}`, {
+  key: `google-live-${business.slug}`,
+  server: false,
+  lazy: true,
+  immediate: isGoogle,
+  default: () => ({ available: false })
+})
+const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n)
+
+// 이 업체에 달린 후기 개수 (구글 업체는 라자 후기를 받지 않아요)
+const { data: reviewData } = isGoogle
+  ? { data: ref({ total: 0 }) }
+  : await useFetch<{ total: number }>('/api/community/posts', { key: `reviews-${business.slug}`, headers: useRequestHeaders(['cookie']), query: { board: 'review', business: business.slug, limit: 1 }, default: () => ({ total: 0 }) })
 const reviewCount = computed(() => reviewData.value?.total ?? 0)
 
 const checkedOn = business.updatedAt
@@ -72,12 +94,12 @@ async function copy(text: string) {
 
 useSeoMeta({
   title: `${business.name} · 라자`,
-  description: business.description,
-  ...(business.category === 'members' || business.category === 'ktv' ? { robots: 'noindex' } : {}),
+  description: business.description || `${business.name} · ${category?.label ?? ''} · ${business.area || '비엔티안'}`,
+  ...(business.category === 'members' || business.category === 'ktv' || isGoogle ? { robots: 'noindex' } : {}),
   ...(business.photos?.length ? { ogImage: `https://laja.joybox.day/api/photos/${business.photos[0]}` } : {})
 })
 
-const actionCount = locked ? 1 : [!!directions, !!contact, true].filter(Boolean).length
+const actionCount = locked ? 1 : [!!directions, !!contact, isGoogle ? !!googleOpenUrl : true].filter(Boolean).length
 </script>
 
 <template>
@@ -116,6 +138,10 @@ const actionCount = locked ? 1 : [!!directions, !!contact, true].filter(Boolean)
       </h1>
       <p v-if="!locked" class="mt-1.5 flex items-center gap-1 text-[0.9375rem] text-muted">
         <span aria-hidden="true">📍</span>{{ business.area || '비엔티안' }}
+      </p>
+      <p v-if="isGoogle && business.googleRating != null" class="mt-1 text-[1rem] font-bold text-highlighted">
+        <span aria-hidden="true">★</span> {{ business.googleRating.toFixed(1) }}
+        <span class="font-normal text-muted">· 구글 후기 {{ business.googleRatingCount ?? 0 }}개</span>
       </p>
 
       <!-- KTV 업체를 로그인하지 않고 볼 때: 이름과 사진만 보이고 나머지는 로그인 안내 -->
@@ -172,6 +198,9 @@ const actionCount = locked ? 1 : [!!directions, !!contact, true].filter(Boolean)
             </div>
           </li>
         </ul>
+        <p v-if="isGoogle" class="border-t border-default bg-muted px-4 py-3 text-[0.875rem] leading-relaxed text-muted">
+          구글 지도에서 가져온 업체예요. 라자에서는 예약을 받지 않으니 업체에 직접 연락해 주세요.
+        </p>
       </section>
 
       <!-- 연락처: 로고 아이콘만 한 줄, 누르면 아이디와 복사 버튼 -->
@@ -194,7 +223,61 @@ const actionCount = locked ? 1 : [!!directions, !!contact, true].filter(Boolean)
         </p>
       </section>
 
-      <section class="card mt-3 p-4" aria-labelledby="rv-title">
+      <!-- 구글 평점·후기 (구글이 보여 주는 최근 후기 최대 5개를 그때그때 불러옵니다) -->
+      <section v-if="isGoogle" class="card mt-3 p-4" aria-labelledby="g-title">
+        <h2 id="g-title" class="flex items-center gap-2 text-[1.125rem] font-extrabold text-highlighted">
+          <span aria-hidden="true">⭐</span>구글 평점·후기
+        </h2>
+        <p class="mt-1 text-[0.9375rem] text-muted">
+          <template v-if="business.googleRating != null">★ {{ business.googleRating.toFixed(1) }} · 후기 {{ business.googleRatingCount ?? 0 }}개 (구글 기준)</template>
+          <template v-else>구글에 등록된 평점이 아직 없어요.</template>
+        </p>
+        <p v-if="livePending" class="mt-3 text-[0.9375rem] text-muted" role="status">
+          후기를 불러오는 중이에요…
+        </p>
+        <template v-else-if="live?.available">
+          <ul v-if="live.reviews?.length" class="mt-3 divide-y divide-default">
+            <li v-for="(r, i) in live.reviews" :key="i" class="py-3">
+              <p class="flex flex-wrap items-center gap-x-2 text-[0.875rem]">
+                <a v-if="r.authorUrl" :href="r.authorUrl" target="_blank" rel="noopener noreferrer" class="font-bold text-highlighted underline underline-offset-2">{{ r.author }}</a>
+                <span v-else class="font-bold text-highlighted">{{ r.author }}</span>
+                <span class="text-gold-700" :aria-label="`별 5개 중 ${r.rating}개`">{{ stars(r.rating) }}</span>
+                <span v-if="r.when" class="text-muted">{{ r.when }}</span>
+              </p>
+              <p v-if="r.text" class="mt-1 whitespace-pre-line break-words text-[0.9375rem] leading-relaxed text-highlighted">
+                {{ r.text }}
+              </p>
+            </li>
+          </ul>
+          <p v-else class="mt-3 text-[0.9375rem] text-muted">
+            구글에 올라온 후기 글이 아직 없어요.
+          </p>
+          <div v-if="live.hours?.length" class="mt-3">
+            <p class="text-[0.8125rem] font-bold text-muted">
+              영업시간 (구글 기준)
+            </p>
+            <ul class="mt-1 text-[0.875rem] text-highlighted">
+              <li v-for="h in live.hours" :key="h">
+                {{ h }}
+              </li>
+            </ul>
+          </div>
+        </template>
+        <p v-else class="mt-3 text-[0.9375rem] text-muted">
+          {{ live?.message || '후기를 지금은 불러올 수 없어요. 구글 지도에서 확인해 주세요.' }}
+        </p>
+        <p class="mt-3 text-[0.8125rem] leading-relaxed text-muted">
+          구글이 알려 주는 최근 후기 최대 5개만 보여 드려요. 전체 후기는 구글 지도에서 볼 수 있어요. 후기와 평점은 Google 이용자가 작성한 것이며 라자와는 관계가 없어요.
+        </p>
+        <UButton v-if="googleOpenUrl" class="mt-2" color="neutral" variant="outline" size="md" :href="googleOpenUrl" target="_blank" rel="noopener">
+          <span aria-hidden="true">🔎</span>구글 지도에서 모든 후기 보기
+        </UButton>
+        <p class="mt-3 text-[0.75rem] font-bold text-muted">
+          Google 지도 제공
+        </p>
+      </section>
+
+      <section v-else class="card mt-3 p-4" aria-labelledby="rv-title">
         <h2 id="rv-title" class="flex items-center gap-2 text-[1.125rem] font-extrabold text-highlighted">
           <span aria-hidden="true">⭐</span>후기
         </h2>
@@ -235,9 +318,10 @@ const actionCount = locked ? 1 : [!!directions, !!contact, true].filter(Boolean)
 
       <!-- 정보 확인일과 수정 제안 -->
       <p class="mt-4 text-[0.8125rem] leading-relaxed text-muted">
-        <template v-if="checkedOn"><span aria-hidden="true">🗓️ </span>정보 확인일 {{ checkedOn }}. </template>
-        정보가 다르거나 바뀌었나요?
-        <NuxtLink :to="{ path: '/advertise', query: { type: 'correction', company: business.name }, hash: '#inquiry' }" class="inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-2">정보 수정 요청하기</NuxtLink>
+        <template v-if="checkedOn"><span aria-hidden="true">🗓️ </span>{{ isGoogle ? '구글에서 불러온 날' : '정보 확인일' }} {{ checkedOn }}. </template>
+        <template v-if="isGoogle">정보가 다르면 구글 지도에서 수정을 제안할 수 있어요.</template>
+        <template v-else>정보가 다르거나 바뀌었나요?</template>
+        <NuxtLink v-if="!isGoogle" :to="{ path: '/advertise', query: { type: 'correction', company: business.name }, hash: '#inquiry' }" class="inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-2">정보 수정 요청하기</NuxtLink>
       </p>
       </template>
     </div>
@@ -271,7 +355,11 @@ const actionCount = locked ? 1 : [!!directions, !!contact, true].filter(Boolean)
           <span aria-hidden="true">🔒</span>
           로그인하고 정보 보기
         </UButton>
-        <UButton v-else color="primary" variant="solid" size="lg" class="min-w-0 px-2 text-[0.9375rem]" :to="{ path: '/reserve', query: { business: business.slug } }">
+        <UButton v-else-if="isGoogle && googleOpenUrl" color="primary" variant="solid" size="lg" class="min-w-0 px-2 text-[0.9375rem]" :href="googleOpenUrl" target="_blank" rel="noopener">
+          <span aria-hidden="true">🔎</span>
+          구글 지도
+        </UButton>
+        <UButton v-else-if="!isGoogle" color="primary" variant="solid" size="lg" class="min-w-0 px-2 text-[0.9375rem]" :to="{ path: '/reserve', query: { business: business.slug } }">
           <span aria-hidden="true">📅</span>
           예약 요청
         </UButton>

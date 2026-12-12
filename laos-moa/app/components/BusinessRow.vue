@@ -16,6 +16,7 @@ const toast = useToast()
 const loginTo = computed(() => ({ path: '/login', query: { next: `/businesses/${props.business.slug}`, need: '1' } }))
 const category = computed(() => categoryMap[props.business.category])
 const located = computed(() => hasCoords(props.business))
+const isGoogle = computed(() => props.business.source === 'google')
 const directions = computed(() => directionsUrl(props.business))
 const contact = computed(() => contactAction(props.business.contact))
 
@@ -57,14 +58,20 @@ async function copy(text: string) {
           <span v-if="business.sponsored" class="shrink-0 rounded-md bg-gold-50 px-1.5 py-0.5 text-[0.75rem] font-bold text-gold-700">광고</span>
           <span v-if="business.locked" class="min-w-0">{{ category?.label }} · 회원 전용</span>
           <span v-else class="min-w-0">{{ category?.label }} · {{ business.area || '비엔티안' }}<template v-if="distance != null"> · {{ formatDistance(distance) }}</template></span>
+          <span v-if="isGoogle" class="shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-[0.75rem] font-bold text-muted">구글 지도</span>
         </span>
         <span class="mt-0.5 block break-words [overflow-wrap:anywhere] [text-wrap:balance] text-[1.0625rem] font-bold leading-snug text-highlighted">{{ business.name }}</span>
+        <span v-if="isGoogle" class="mt-1 block text-[0.875rem] text-highlighted">
+          <template v-if="business.googleRating != null"><span aria-hidden="true">★</span> {{ business.googleRating.toFixed(1) }} <span class="text-muted">· 구글 후기 {{ business.googleRatingCount ?? 0 }}개</span></template>
+          <span v-else class="text-muted">구글 평점 없음</span>
+        </span>
+        <span v-if="isGoogle && business.address" class="mt-0.5 line-clamp-1 block text-[0.8125rem] text-muted">{{ business.address }}</span>
         <span v-if="business.hours" class="mt-1 block text-[0.875rem] text-highlighted">영업시간 {{ business.hours }}</span>
         <span v-if="business.locked" class="mt-1 inline-flex items-center gap-1 text-[0.8125rem] font-bold text-primary">
           <span aria-hidden="true">🔒</span>
           로그인하면 정보가 보여요
         </span>
-        <span v-else-if="!located" class="mt-1 inline-flex items-center gap-1 text-[0.8125rem] font-bold text-muted">
+        <span v-else-if="!located && !isGoogle" class="mt-1 inline-flex items-center gap-1 text-[0.8125rem] font-bold text-muted">
           <AppIcon name="pin" class="size-4" />
           위치 확인 중
         </span>
@@ -96,7 +103,8 @@ async function copy(text: string) {
           {{ shortContactLabel }}
         </UButton>
       </template>
-      <UButton color="primary" variant="solid" size="md" class="min-w-0 px-1 text-[0.8125rem]" :to="{ path: '/reserve', query: { business: business.slug } }">
+      <!-- 구글에서 가져온 업체는 라자가 예약을 중개하지 않아서 예약 버튼이 없어요. -->
+      <UButton v-if="!isGoogle" color="primary" variant="solid" size="md" class="min-w-0 px-1 text-[0.8125rem]" :to="{ path: '/reserve', query: { business: business.slug } }">
         예약 요청
       </UButton>
     </div>

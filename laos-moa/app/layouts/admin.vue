@@ -11,6 +11,7 @@ const adminLinks = [
   { label: '대시보드', to: '/admin', icon: 'i-lucide-layout-dashboard', exact: true },
   { label: '예약', to: '/admin/reservations', icon: 'i-lucide-calendar-check' },
   { label: '업체', to: '/admin/businesses', icon: 'i-lucide-store' },
+  { label: '구글 업체', to: '/admin/google', icon: 'i-lucide-map-pinned' },
   { label: '협력업체', to: '/admin/partners', icon: 'i-lucide-handshake' },
   { label: '회원', to: '/admin/members', icon: 'i-lucide-users' },
   { label: '배너', to: '/admin/banners', icon: 'i-lucide-images' },

@@ -24,6 +24,11 @@ export default defineEventHandler(async (event) => {
     return { ok: true, code: 'R-------' }
   }
 
+  // 구글에서 가져온 업체는 라자가 예약을 중개하지 않아요.
+  if (body.businessId.startsWith('g-')) {
+    throw createError({ statusCode: 400, statusMessage: '구글에서 가져온 업체는 예약을 받지 않아요. 업체에 직접 연락해 주세요' })
+  }
+
   // 라오스 시간(UTC+7) 기준으로 어제보다 이전 날짜는 받지 않습니다.
   const laosToday = new Date(Date.now() + 7 * 3600 * 1000)
   laosToday.setUTCDate(laosToday.getUTCDate() - 1)

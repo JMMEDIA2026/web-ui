@@ -18,7 +18,9 @@ const route = useRoute()
 const toast = useToast()
 
 // 등록된 모든 업체에 예약을 요청할 수 있습니다. (협력업체와 연결되지 않은 업체는 라자가 확인해 전달)
-const { real: businesses } = await useBusinessList()
+const { real: allBusinesses } = await useBusinessList()
+// 구글에서 가져온 업체는 예약을 받지 않아요.
+const businesses = computed(() => allBusinesses.value.filter(b => b.source !== 'google'))
 const { data: partners } = await useFetch<PartnerOption[]>('/api/partners', { default: () => [] })
 
 // 업체에 연결되지 않은 협력업체도 선택지에 남깁니다.
@@ -27,7 +29,7 @@ const extraPartners = computed(() => (partners.value ?? []).filter(x => !linkedP
 const hasTargets = computed(() => businesses.value.length > 0 || extraPartners.value.length > 0)
 
 function initialTarget() {
-  if (typeof route.query.business === 'string') return `b:${route.query.business}`
+  if (typeof route.query.business === 'string' && !route.query.business.startsWith('g-')) return `b:${route.query.business}`
   if (typeof route.query.partner === 'string') {
     const linked = businesses.value.find(b => b.partnerId === route.query.partner)
     return linked ? `b:${linked.slug}` : `p:${route.query.partner}`
