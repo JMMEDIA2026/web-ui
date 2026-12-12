@@ -1,11 +1,34 @@
 import { hasMemberAccess } from '../../utils/memberOnly'
 import { MEMBERS_CATEGORY } from '../../utils/constants'
+import { googleCutoffIso } from '../../utils/googleBusiness'
 
 // 업체 사진 보여 주기. 사이트에 보이는(숨기지 않은) 업체의 사진은 누구나 볼 수 있고,
 // 숨긴 업체의 사진은 관리자만 볼 수 있습니다. (관리자 화면에서 미리 확인하고 고칠 수 있게)
 export default defineEventHandler(async (event) => {
   const id = getRouterParam(event, 'id') ?? ''
   const size = getQuery(event).size === 'thumb' ? 'thumb' : 'full'
+
+  // 구글에서 가져온 업체 사진(gp-로 시작): 공개 중이고 갱신 기한이 지나지 않은 업체의 사진만 보여 줍니다.
+  if (id.startsWith('gp-')) {
+    const g = await useDB(event)
+      .prepare(
+        `SELECT ph.b64, ph.mime FROM google_photos ph JOIN google_places p ON p.id = ph.place_id
+         WHERE ph.id = ? AND p.status = 'approved' AND p.fetched_at >= ?`
+      )
+      .bind(id, googleCutoffIso())
+      .first<{ b64: string, mime: string }>()
+      .catch(() => null)
+    const gbytes = g ? decodeBase64(g.b64) : null
+    if (!g || !gbytes) throw createError({ statusCode: 404, statusMessage: '사진을 찾을 수 없습니다' })
+    return new Response(gbytes, {
+      headers: {
+        'content-type': g.mime,
+        // 숨기거나 지우면 사라져야 해서 오래 기억하지 않습니다(1시간).
+        'cache-control': 'public, max-age=3600',
+        'x-content-type-options': 'nosniff'
+      }
+    })
+  }
 
   const row = await useDB(event)
     .prepare(

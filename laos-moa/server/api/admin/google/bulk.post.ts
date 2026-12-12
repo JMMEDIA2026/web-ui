@@ -11,6 +11,7 @@ export default defineEventHandler(async (event) => {
   const db = useDB(event)
   const marks = body.ids.map(() => '?').join(',')
   if (body.action === 'delete') {
+    await db.prepare(`DELETE FROM google_photos WHERE place_id IN (${marks})`).bind(...body.ids).run().catch(() => {})
     await db.prepare(`DELETE FROM google_places WHERE id IN (${marks})`).bind(...body.ids).run()
   } else {
     const status = body.action === 'approve' ? 'approved' : body.action === 'hide' ? 'hidden' : 'pending'

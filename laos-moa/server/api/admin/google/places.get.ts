@@ -7,7 +7,8 @@ export default defineEventHandler(async (event) => {
   try {
     rows = await useDB(event)
       .prepare(
-        `SELECT id, place_id, name, category, area, address, phone, maps_url, rating, rating_count, status, query, fetched_at, created_at
+        `SELECT id, place_id, name, category, area, address, phone, maps_url, rating, rating_count, status, query, fetched_at, created_at,
+                (SELECT COUNT(*) FROM google_photos WHERE place_id = google_places.id) AS photo_count
          FROM google_places
          ORDER BY CASE status WHEN 'pending' THEN 0 WHEN 'approved' THEN 1 ELSE 2 END, COALESCE(rating_count, 0) DESC, name
          LIMIT 1000`
@@ -30,6 +31,7 @@ export default defineEventHandler(async (event) => {
     status: r.status,
     query: r.query,
     fetchedAt: r.fetched_at,
+    photoCount: r.photo_count,
     stale: isStale(String(r.fetched_at))
   }))
 })

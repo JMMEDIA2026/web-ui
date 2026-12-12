@@ -14,6 +14,12 @@ export function decodeBase64(b64: string): Uint8Array | null {
   }
 }
 
+export function encodeBase64(bytes: Uint8Array): string {
+  let bin = ''
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
+  return btoa(bin)
+}
+
 // 파일 맨 앞의 표식으로 종류를 확인합니다. (확장자나 올린 사람의 말은 믿지 않습니다)
 export function sniffImage(bytes: Uint8Array): 'image/jpeg' | 'image/png' | 'image/webp' | null {
   if (bytes.length > 12 && bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF) return 'image/jpeg'

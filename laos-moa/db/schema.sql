@@ -231,6 +231,19 @@ CREATE TABLE IF NOT EXISTS google_places (
   query TEXT NOT NULL DEFAULT '',            -- 어떤 검색으로 찾았는지
   fetched_at TEXT NOT NULL,                  -- 구글에서 마지막으로 받아 온 시각
   created_at TEXT NOT NULL,
-  updated_at TEXT NOT NULL
+  updated_at TEXT NOT NULL,
+  photos_at TEXT NOT NULL DEFAULT ''         -- 사진을 받아 본 시각(빈 값이면 아직 안 받음)
 );
 CREATE INDEX IF NOT EXISTS idx_google_places_status ON google_places (status, category);
+
+-- 구글에서 가져온 업체 사진 (012-google-photos.sql)
+CREATE TABLE IF NOT EXISTS google_photos (
+  id TEXT PRIMARY KEY,
+  place_id TEXT NOT NULL,
+  idx INTEGER NOT NULL DEFAULT 0,
+  b64 TEXT NOT NULL,
+  mime TEXT NOT NULL DEFAULT 'image/jpeg',
+  author TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_google_photos_place ON google_photos (place_id, idx);

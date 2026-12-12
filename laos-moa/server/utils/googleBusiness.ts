@@ -36,13 +36,33 @@ function toGoogleBusiness(r: Record<string, unknown>): PublicBusiness {
   }
 }
 
+// 업체마다 받아 둔 사진(대표 사진이 맨 앞)을 붙입니다. 표가 없으면(DB 변경 전) 사진 없이 보여 줍니다.
+async function withPhotos(db: D1Database, list: PublicBusiness[]): Promise<PublicBusiness[]> {
+  if (!list.length) return list
+  try {
+    const { results } = await db
+      .prepare('SELECT id, place_id, author FROM google_photos ORDER BY place_id, idx')
+      .all<{ id: string, place_id: string, author: string }>()
+    const by = new Map<string, { id: string, author: string }[]>()
+    for (const r of results) by.set(r.place_id, [...(by.get(r.place_id) ?? []), r])
+    for (const b of list) {
+      const ps = by.get(b.slug) ?? []
+      b.photos = ps.map(p => p.id)
+      b.photoCredits = ps.map(p => p.author)
+    }
+  } catch {
+    // 사진 표가 없으면 그대로 둡니다.
+  }
+  return list
+}
+
 export async function approvedGoogleBusinesses(db: D1Database): Promise<PublicBusiness[]> {
   try {
     const { results } = await db
       .prepare(`SELECT ${COLUMNS} FROM google_places WHERE status = 'approved' AND fetched_at >= ? ORDER BY COALESCE(rating_count, 0) DESC, name`)
       .bind(googleCutoffIso())
       .all<Record<string, unknown>>()
-    return results.map(toGoogleBusiness)
+    return await withPhotos(db, results.map(toGoogleBusiness))
   } catch {
     return []
   }
@@ -54,7 +74,7 @@ export async function approvedGoogleBusiness(db: D1Database, id: string): Promis
       .prepare(`SELECT ${COLUMNS} FROM google_places WHERE id = ? AND status = 'approved' AND fetched_at >= ?`)
       .bind(id, googleCutoffIso())
       .first<Record<string, unknown>>()
-    return row ? toGoogleBusiness(row) : null
+    return row ? (await withPhotos(db, [toGoogleBusiness(row)]))[0]! : null
   } catch {
     return null
   }

@@ -25,6 +25,8 @@ export interface PublicBusiness {
   source?: 'google'
   googleRating?: number | null
   googleRatingCount?: number | null
+  /** 구글 사진을 올린 사람(출처 표기). photos와 같은 순서입니다. */
+  photoCredits?: string[]
   example: false
 }
 

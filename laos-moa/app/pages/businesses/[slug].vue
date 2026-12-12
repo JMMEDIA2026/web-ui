@@ -66,6 +66,7 @@ const { data: live, pending: livePending } = useFetch<GoogleLive>(`/api/google/r
   default: () => ({ available: false })
 })
 const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n)
+const creditNames = [...new Set((business.photoCredits ?? []).filter(Boolean))]
 
 // 이 업체에 달린 후기 개수 (구글 업체는 라자 후기를 받지 않아요)
 const { data: reviewData } = isGoogle
@@ -119,6 +120,9 @@ const actionCount = locked ? 1 : [!!directions, !!contact, isGoogle ? !!googleOp
 
     <!-- 실제 업체 사진이 아직 없으면 업종 아이콘을 보여 줍니다. -->
     <PhotoGallery v-if="business.photos?.length" :photos="business.photos" :name="business.name" />
+    <p v-if="isGoogle && business.photos?.length" class="px-4 pt-2 text-[0.75rem] leading-snug text-muted sm:px-5">
+      사진 출처: Google 지도<template v-if="creditNames.length"> · {{ creditNames.join(', ') }}</template>
+    </p>
     <img v-else-if="business.category !== 'ktv'" :src="`/images/categories/${business.category}.jpg`" :alt="`${category?.label} 업종 대표 이미지`" width="1200" height="675" class="aspect-video w-full object-cover">
     <div v-else class="grid aspect-video w-full place-items-center bg-tone-sun">
       <img :src="category?.emoji" alt="" class="size-28">

@@ -3,6 +3,8 @@ export default defineEventHandler(async (event) => {
   await requireAdmin(event)
   assertSameOrigin(event)
   const id = getRouterParam(event, 'id') ?? ''
-  await useDB(event).prepare('DELETE FROM google_places WHERE id = ?').bind(id).run()
+  const db = useDB(event)
+  await db.prepare('DELETE FROM google_photos WHERE place_id = ?').bind(id).run().catch(() => {})
+  await db.prepare('DELETE FROM google_places WHERE id = ?').bind(id).run()
   return { ok: true }
 })

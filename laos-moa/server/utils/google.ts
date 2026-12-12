@@ -56,7 +56,7 @@ export class GoogleError extends Error {
 
 const base = (event: H3Event) => (cfEnv(event) as { GOOGLE_PLACES_BASE?: string }).GOOGLE_PLACES_BASE || GOOGLE_BASE_DEFAULT
 
-async function googleFetch(event: H3Event, key: string, path: string, init: { method: 'GET' | 'POST', fieldMask: string, body?: unknown }): Promise<Record<string, unknown>> {
+async function googleFetch(event: H3Event, key: string, path: string, init: { method: 'GET' | 'POST', fieldMask?: string, body?: unknown }): Promise<Record<string, unknown>> {
   let res: Response
   try {
     res = await fetch(`${base(event)}${path}`, {
@@ -64,7 +64,7 @@ async function googleFetch(event: H3Event, key: string, path: string, init: { me
       headers: {
         'Content-Type': 'application/json',
         'X-Goog-Api-Key': key,
-        'X-Goog-FieldMask': init.fieldMask
+        ...(init.fieldMask ? { 'X-Goog-FieldMask': init.fieldMask } : {})
       },
       body: init.body ? JSON.stringify(init.body) : undefined,
       signal: AbortSignal.timeout(20000)
@@ -191,6 +191,55 @@ export async function placeLive(event: H3Event, key: string, placeId: string): P
     hours: (Array.isArray(hours) ? hours : []).map(h => text(h, 80)).filter(Boolean).slice(0, 7),
     reviews
   }
+}
+
+// ---- 사진 ----
+export interface GooglePhotoRef { name: string, author: string }
+const PHOTO_NAME_RE = /^places\/[\w-]+\/photos\/[\w-]+$/
+export const GOOGLE_PHOTOS_PER_PLACE = 3
+
+/** 업체의 사진 목록(이름과 올린 사람)을 받습니다. 사진 파일은 따로 받아요. */
+export async function placePhotoRefs(event: H3Event, key: string, placeId: string): Promise<GooglePhotoRef[]> {
+  const data = await googleFetch(event, key, `/places/${encodeURIComponent(placeId)}`, { method: 'GET', fieldMask: 'photos.name,photos.authorAttributions' })
+  return (Array.isArray(data.photos) ? data.photos : []).slice(0, GOOGLE_PHOTOS_PER_PLACE).map((p) => {
+    const x = p as { name?: unknown, authorAttributions?: { displayName?: unknown }[] }
+    return { name: text(x.name, 300), author: text(x.authorAttributions?.[0]?.displayName, 60) }
+  }).filter(p => PHOTO_NAME_RE.test(p.name))
+}
+
+// 사진 파일은 구글 이미지 서버에서만 받습니다(다른 주소로 유도되는 것을 막아요).
+function photoHostAllowed(event: H3Event, uri: string): boolean {
+  try {
+    const u = new URL(uri)
+    if (u.protocol === 'https:' && (u.hostname.endsWith('.googleusercontent.com') || u.hostname.endsWith('.ggpht.com'))) return true
+    const override = (cfEnv(event) as { GOOGLE_PLACES_BASE?: string }).GOOGLE_PLACES_BASE // 시험용 모의 서버
+    return !!override && u.host === new URL(override).host
+  } catch {
+    return false
+  }
+}
+
+const MAX_PHOTO_BYTES = 1_500_000
+
+/** 사진 한 장을 받아 옵니다(가로 640px로 줄여 달라고 구글에 요청). 실패하면 null. */
+export async function fetchPhotoBytes(event: H3Event, key: string, name: string): Promise<Uint8Array | null> {
+  if (!PHOTO_NAME_RE.test(name)) return null
+  const meta = await googleFetch(event, key, `/${name}/media?maxWidthPx=640&skipHttpRedirect=true`, { method: 'GET' })
+  const uri = typeof meta.photoUri === 'string' ? meta.photoUri : ''
+  if (!uri || !photoHostAllowed(event, uri)) return null
+  try {
+    const res = await fetch(uri, { signal: AbortSignal.timeout(20000) })
+    if (!res.ok) return null
+    const buf = new Uint8Array(await res.arrayBuffer())
+    return buf.length > 0 && buf.length <= MAX_PHOTO_BYTES ? buf : null
+  } catch {
+    return null
+  }
+}
+
+export async function photoSlug(name: string): Promise<string> {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(name))
+  return `gp-${Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('').slice(0, 16)}`
 }
 
 // ---- 사용량 보호 (24시간 안에 구글에 보낸 요청 수) ----

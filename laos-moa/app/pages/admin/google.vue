@@ -14,6 +14,7 @@ interface Summary {
   tableReady: boolean
   counts: { pending: number, approved: number, hidden: number }
   stale: number
+  photos: { saved: number, places: number, pending: number, pendingApproved: number }
 }
 interface Place {
   id: string
@@ -30,6 +31,7 @@ interface Place {
   query: string
   fetchedAt: string
   stale: boolean
+  photoCount: number
 }
 interface SearchResult { found: number, added: number, updated: number, skipped: number, pages: number, stoppedBy: string }
 
@@ -196,6 +198,61 @@ async function importCustom() {
     toast.add({ title: errorMessage(e), color: 'error' })
   } finally {
     importing.value = false
+  }
+}
+
+// ---------- 사진 ----------
+// 구글 사진을 받아 DB에 저장합니다. (구글 이용약관은 저장을 허용하지 않아요. 운영자가 위험을 알고 쓰는 기능이고, 아래 "모두 지우기"로 되돌릴 수 있어요)
+const photoRunning = ref(false)
+const photoLog = ref('')
+
+async function importPhotos() {
+  if (photoRunning.value || !summary.value) return
+  const pending = summary.value.photos.pendingApproved
+  if (!pending) {
+    toast.add({ title: '사진을 받을 공개 업체가 없어요. 먼저 업체를 공개해 주세요', color: 'warning' })
+    return
+  }
+  const room = summary.value.dailyLimit ? Math.max(0, summary.value.dailyLimit - summary.value.usedToday) : 99999
+  if (!confirm(
+    `공개 중인 ${pending}곳의 사진(업체당 최대 3장)을 구글에서 받아 DB에 저장할까요?\n`
+    + `구글 요청이 최대 ${pending * 4}번 나가요(업체당 최대 4번). 오늘 남은 한도는 ${room >= 99999 ? '제한 없음' : room + '번'}이고, 넘으면 멈춰요.\n\n`
+    + '※ 구글 이용약관은 사진 저장을 허용하지 않아요. 구글이 키나 프로젝트를 정지할 위험이 있어요.'
+  )) return
+  photoRunning.value = true
+  const total = { places: 0, photos: 0, noPhoto: 0 }
+  try {
+    for (let i = 0; i < 60; i++) {
+      const r = await api<{ places: number, photos: number, noPhoto: number, remaining: number, stoppedBy: string }>('/google/photos', { method: 'POST', body: { limit: 4, scope: 'approved' } })
+      total.places += r.places
+      total.photos += r.photos
+      total.noPhoto += r.noPhoto
+      photoLog.value = `${total.places}곳 처리 · 사진 ${total.photos}장 저장 · 사진 없는 업체 ${total.noPhoto}곳 · 남은 업체 ${r.remaining}곳`
+      if (r.stoppedBy) {
+        toast.add({ title: `멈췄어요: ${r.stoppedBy}`, color: 'warning' })
+        break
+      }
+      if (!r.remaining || !r.places) break
+    }
+    toast.add({ title: `사진 ${total.photos}장을 저장했습니다`, color: 'success' })
+  } catch (e) {
+    toast.add({ title: errorMessage(e), color: 'error' })
+  } finally {
+    photoRunning.value = false
+    await Promise.all([loadSummary(), loadPlaces()]).catch(() => {})
+  }
+}
+
+async function clearPhotos() {
+  if (!summary.value?.photos.saved) return
+  if (!confirm(`저장해 둔 구글 사진 ${summary.value.photos.saved}장을 모두 지울까요? 업체는 그대로 남고, 사진은 다시 받을 수 있어요.`)) return
+  try {
+    const r = await api<{ deleted: number }>('/google/photos', { method: 'DELETE' })
+    photoLog.value = ''
+    toast.add({ title: `사진 ${r.deleted}장을 지웠습니다`, color: 'success' })
+    await Promise.all([loadSummary(), loadPlaces()])
+  } catch (e) {
+    toast.add({ title: errorMessage(e), color: 'error' })
   }
 }
 
@@ -489,6 +546,25 @@ const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', 
             </div>
           </div>
 
+          <div class="mt-5 border-t border-default pt-4">
+            <p class="text-sm font-bold text-highlighted">
+              업체 사진
+            </p>
+            <p class="mt-1 text-xs text-muted">
+              저장됨 {{ summary.photos.saved }}장 ({{ summary.photos.places }}곳) · 공개 업체 중 아직 안 받은 곳 {{ summary.photos.pendingApproved }}곳
+            </p>
+            <p class="mt-1 text-xs text-warning">
+              구글 이용약관은 사진 저장을 허용하지 않아요. 구글이 키·프로젝트를 정지할 수 있는 위험을 알고 쓰는 기능이에요.
+            </p>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <UButton size="sm" icon="i-lucide-image-down" label="공개 업체 사진 가져와 저장" :loading="photoRunning" :disabled="!summary.configured || !summary.photos.pendingApproved" @click="importPhotos" />
+              <UButton size="sm" variant="ghost" color="error" label="구글 사진 모두 지우기" :disabled="!summary.photos.saved || photoRunning" @click="clearPhotos" />
+            </div>
+            <p v-if="photoLog" class="mt-2 text-xs text-muted" aria-live="polite">
+              {{ photoLog }}
+            </p>
+          </div>
+
           <ul v-if="importLog.length" class="mt-4 space-y-1 text-xs text-muted" aria-live="polite">
             <li v-for="(l, i) in importLog.slice(0, 12)" :key="i">
               {{ l }}
@@ -589,6 +665,7 @@ const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', 
                     {{ p.address || '주소 없음' }}
                   </p>
                   <a v-if="p.mapsUrl" :href="p.mapsUrl" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-primary underline underline-offset-2">구글 지도에서 보기</a>
+                  <span class="ms-2 text-xs text-muted">사진 {{ p.photoCount ?? 0 }}장</span>
                 </td>
                 <td class="p-3">
                   <select class="field w-auto" :value="p.category" :aria-label="`${p.name} 분류`" :disabled="busy" @change="patch(p, { category: ($event.target as HTMLSelectElement).value })">
@@ -632,6 +709,7 @@ const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', 
         <ul class="mt-2 list-disc space-y-1 ps-5">
           <li>구글은 장소마다 <b>최근 후기 최대 5개</b>만 알려 줘요. 전체 후기를 가져오는 것은 구글 정책상 불가능해요. 업체 화면에서 "구글 지도에서 모든 후기 보기" 링크로 이어 줘요.</li>
           <li>후기 내용은 저장하지 않고, 업체 화면을 열 때 구글에서 불러와 최대 1시간 기억해요. 구글 업체는 외부 API(/api/v1)로 내보내지 않아요.</li>
+          <li>구글 사진은 약관상 저장이 허용되지 않지만 운영자의 결정으로 DB에 저장해요. 사진마다 올린 사람을 "사진 출처"로 보여 주고, "구글 사진 모두 지우기"로 언제든 되돌릴 수 있어요.</li>
           <li>구글 정책에 따라 구글 정보는 {{ summary.staleDays }}일 안에 갱신해야 해요. 지나면 사이트에서 숨겨지니 한 달에 한 번 "갱신"을 눌러 주세요.</li>
           <li>구글 업체는 지도에 핀을 찍지 않고 주소와 구글 지도 링크로만 안내해요. (구글 데이터는 구글 지도가 아닌 지도에 올릴 수 없어요)</li>
           <li>공개 전에 업종이 맞는지, 폐업·성인 업소가 섞이지 않았는지 꼭 확인해 주세요. 회원전용·KTV 분류는 구글에서 가져올 수 없어요.</li>
