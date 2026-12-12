@@ -1,6 +1,7 @@
 import type { D1Database } from './db'
 import type { PublicBusiness } from './business'
 import { GOOGLE_STALE_DAYS } from './google'
+import { LOCKED_CATEGORIES } from './constants'
 
 // 관리자가 "공개"로 승인한 구글 업체를 사이트 업체 목록에 합칩니다.
 // - 구글 정책상 오래된 정보를 계속 보여 주지 않도록, 갱신 기한(GOOGLE_STALE_DAYS)이 지난 업체는 갱신될 때까지 숨깁니다.
@@ -56,10 +57,50 @@ async function withPhotos(db: D1Database, list: PublicBusiness[]): Promise<Publi
   return list
 }
 
+/** 회원전용·KTV 업체에는 구글 정보를 붙이지 않습니다(연결도 막아요). */
+export const isLinkableCategory = (category: string): boolean => !(LOCKED_CATEGORIES as readonly string[]).includes(category)
+
+/**
+ * 우리 업체에 연결된 구글 업체의 평점·후기 수·구글 ID를 붙입니다. 우리 업체에 사진이 없으면 받아 둔 구글 사진을 대신 보여 줍니다.
+ * 공개 상태이고 갱신 기한이 지나지 않은 연결만 반영해요. 표가 없으면(DB 변경 전) 그대로 돌려줍니다.
+ */
+export async function attachGoogleLinks(db: D1Database, list: PublicBusiness[]): Promise<PublicBusiness[]> {
+  if (!list.length) return list
+  try {
+    const { results } = await db
+      .prepare("SELECT id, business_id, rating, rating_count FROM google_places WHERE business_id != '' AND status = 'approved' AND fetched_at >= ?")
+      .bind(googleCutoffIso())
+      .all<{ id: string, business_id: string, rating: number | null, rating_count: number | null }>()
+    if (!results.length) return list
+    const byBusiness = new Map(results.map(r => [r.business_id, r]))
+    const linked = list.filter(b => byBusiness.has(b.slug) && isLinkableCategory(b.category))
+    if (!linked.length) return list
+
+    let photoRows: { id: string, place_id: string, author: string }[] = []
+    if (linked.some(b => !b.photos.length)) {
+      photoRows = (await db.prepare('SELECT id, place_id, author FROM google_photos ORDER BY place_id, idx').all<{ id: string, place_id: string, author: string }>()).results
+    }
+    for (const b of linked) {
+      const g = byBusiness.get(b.slug)!
+      b.googleId = g.id
+      b.googleRating = g.rating
+      b.googleRatingCount = g.rating_count
+      if (!b.photos.length) {
+        const ps = photoRows.filter(p => p.place_id === g.id)
+        b.photos = ps.map(p => p.id)
+        b.photoCredits = ps.map(p => p.author)
+      }
+    }
+  } catch {
+    // 연결 정보를 못 읽어도 업체 목록은 그대로 보여 줍니다.
+  }
+  return list
+}
+
 export async function approvedGoogleBusinesses(db: D1Database): Promise<PublicBusiness[]> {
   try {
     const { results } = await db
-      .prepare(`SELECT ${COLUMNS} FROM google_places WHERE status = 'approved' AND fetched_at >= ? ORDER BY COALESCE(rating_count, 0) DESC, name`)
+      .prepare(`SELECT ${COLUMNS} FROM google_places WHERE status = 'approved' AND business_id = '' AND fetched_at >= ? ORDER BY COALESCE(rating_count, 0) DESC, name`)
       .bind(googleCutoffIso())
       .all<Record<string, unknown>>()
     return await withPhotos(db, results.map(toGoogleBusiness))
@@ -71,7 +112,7 @@ export async function approvedGoogleBusinesses(db: D1Database): Promise<PublicBu
 export async function approvedGoogleBusiness(db: D1Database, id: string): Promise<PublicBusiness | null> {
   try {
     const row = await db
-      .prepare(`SELECT ${COLUMNS} FROM google_places WHERE id = ? AND status = 'approved' AND fetched_at >= ?`)
+      .prepare(`SELECT ${COLUMNS} FROM google_places WHERE id = ? AND status = 'approved' AND business_id = '' AND fetched_at >= ?`)
       .bind(id, googleCutoffIso())
       .first<Record<string, unknown>>()
     return row ? (await withPhotos(db, [toGoogleBusiness(row)]))[0]! : null

@@ -49,23 +49,31 @@ const googleOpenUrl = /^https:\/\//i.test(business.mapUrl ?? '')
 
 // 구글 지도에서 가져온 업체: 예약을 받지 않고, 평점·후기는 구글에서 그때그때 불러옵니다.
 const isGoogle = business.source === 'google'
+// 우리 업체에 구글 업체를 연결해 둔 경우에도 구글 평점·후기를 보여 줍니다(예약은 그대로 받아요).
+const googleId = isGoogle ? business.slug : (business.googleId ?? '')
+const hasGoogle = !!googleId
 interface GoogleLive {
   available: boolean
   message?: string
   rating?: number | null
   ratingCount?: number | null
   website?: string
+  mapsUrl?: string
   hours?: string[]
   reviews?: { author: string, authorUrl: string, rating: number, when: string, text: string }[]
 }
-const { data: live, pending: livePending } = useFetch<GoogleLive>(`/api/google/reviews/${encodeURIComponent(business.slug)}`, {
-  key: `google-live-${business.slug}`,
+const { data: live, pending: livePending } = useFetch<GoogleLive>(`/api/google/reviews/${encodeURIComponent(googleId || 'none')}`, {
+  key: `google-live-${googleId || 'none'}`,
   server: false,
   lazy: true,
-  immediate: isGoogle,
+  immediate: hasGoogle,
   default: () => ({ available: false })
 })
+// 후기는 화면이 열린 뒤에 불러오므로, 처음 그릴 때는 서버·브라우저가 같은 "불러오는 중" 문구를 보여 줍니다(하이드레이션 불일치 방지).
+const liveReady = ref(false)
+onMounted(() => { liveReady.value = true })
 const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n)
+const googleReviewsUrl = computed(() => (isGoogle ? googleOpenUrl : '') || live.value?.mapsUrl || '')
 const creditNames = [...new Set((business.photoCredits ?? []).filter(Boolean))]
 
 // 이 업체에 달린 후기 개수 (구글 업체는 라자 후기를 받지 않아요)
@@ -120,7 +128,7 @@ const actionCount = locked ? 1 : [!!directions, !!contact, isGoogle ? !!googleOp
 
     <!-- 실제 업체 사진이 아직 없으면 업종 아이콘을 보여 줍니다. -->
     <PhotoGallery v-if="business.photos?.length" :photos="business.photos" :name="business.name" />
-    <p v-if="isGoogle && business.photos?.length" class="px-4 pt-2 text-[0.75rem] leading-snug text-muted sm:px-5">
+    <p v-if="business.photoCredits?.length && business.photos?.length" class="px-4 pt-2 text-[0.75rem] leading-snug text-muted sm:px-5">
       사진 출처: Google 지도<template v-if="creditNames.length"> · {{ creditNames.join(', ') }}</template>
     </p>
     <img v-else-if="business.category !== 'ktv'" :src="`/images/categories/${business.category}.jpg`" :alt="`${category?.label} 업종 대표 이미지`" width="1200" height="675" class="aspect-video w-full object-cover">
@@ -143,7 +151,7 @@ const actionCount = locked ? 1 : [!!directions, !!contact, isGoogle ? !!googleOp
       <p v-if="!locked" class="mt-1.5 flex items-center gap-1 text-[0.9375rem] text-muted">
         <span aria-hidden="true">📍</span>{{ business.area || '비엔티안' }}
       </p>
-      <p v-if="isGoogle && business.googleRating != null" class="mt-1 text-[1rem] font-bold text-highlighted">
+      <p v-if="business.googleRating != null" class="mt-1 text-[1rem] font-bold text-highlighted">
         <span aria-hidden="true">★</span> {{ business.googleRating.toFixed(1) }}
         <span class="font-normal text-muted">· 구글 후기 {{ business.googleRatingCount ?? 0 }}개</span>
       </p>
@@ -228,7 +236,7 @@ const actionCount = locked ? 1 : [!!directions, !!contact, isGoogle ? !!googleOp
       </section>
 
       <!-- 구글 평점·후기 (구글이 보여 주는 최근 후기 최대 5개를 그때그때 불러옵니다) -->
-      <section v-if="isGoogle" class="card mt-3 p-4" aria-labelledby="g-title">
+      <section v-if="hasGoogle" class="card mt-3 p-4" aria-labelledby="g-title">
         <h2 id="g-title" class="flex items-center gap-2 text-[1.125rem] font-extrabold text-highlighted">
           <span aria-hidden="true">⭐</span>구글 평점·후기
         </h2>
@@ -236,7 +244,7 @@ const actionCount = locked ? 1 : [!!directions, !!contact, isGoogle ? !!googleOp
           <template v-if="business.googleRating != null">★ {{ business.googleRating.toFixed(1) }} · 후기 {{ business.googleRatingCount ?? 0 }}개 (구글 기준)</template>
           <template v-else>구글에 등록된 평점이 아직 없어요.</template>
         </p>
-        <p v-if="livePending" class="mt-3 text-[0.9375rem] text-muted" role="status">
+        <p v-if="!liveReady || livePending" class="mt-3 text-[0.9375rem] text-muted" role="status">
           후기를 불러오는 중이에요…
         </p>
         <template v-else-if="live?.available">
@@ -273,7 +281,7 @@ const actionCount = locked ? 1 : [!!directions, !!contact, isGoogle ? !!googleOp
         <p class="mt-3 text-[0.8125rem] leading-relaxed text-muted">
           구글이 알려 주는 최근 후기 최대 5개만 보여 드려요. 전체 후기는 구글 지도에서 볼 수 있어요. 후기와 평점은 Google 이용자가 작성한 것이며 라자와는 관계가 없어요.
         </p>
-        <UButton v-if="googleOpenUrl" class="mt-2" color="neutral" variant="outline" size="md" :href="googleOpenUrl" target="_blank" rel="noopener">
+        <UButton v-if="googleReviewsUrl" class="mt-2" color="neutral" variant="outline" size="md" :href="googleReviewsUrl" target="_blank" rel="noopener">
           <span aria-hidden="true">🔎</span>구글 지도에서 모든 후기 보기
         </UButton>
         <p class="mt-3 text-[0.75rem] font-bold text-muted">
@@ -281,7 +289,7 @@ const actionCount = locked ? 1 : [!!directions, !!contact, isGoogle ? !!googleOp
         </p>
       </section>
 
-      <section v-else class="card mt-3 p-4" aria-labelledby="rv-title">
+      <section v-if="!isGoogle" class="card mt-3 p-4" aria-labelledby="rv-title">
         <h2 id="rv-title" class="flex items-center gap-2 text-[1.125rem] font-extrabold text-highlighted">
           <span aria-hidden="true">⭐</span>후기
         </h2>

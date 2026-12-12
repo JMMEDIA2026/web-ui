@@ -41,6 +41,8 @@ export interface Business {
   googleRatingCount?: number | null
   /** 구글 사진을 올린 사람(출처 표기). photos와 같은 순서입니다. */
   photoCredits?: string[]
+  /** 이 업체와 연결된 구글 업체의 ID. 있으면 상세 화면에서 구글 평점·후기를 보여 줍니다. */
+  googleId?: string
 }
 
 export const categories: Category[] = [

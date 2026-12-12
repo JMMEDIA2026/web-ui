@@ -14,7 +14,8 @@ interface Summary {
   tableReady: boolean
   counts: { pending: number, approved: number, hidden: number }
   stale: number
-  photos: { saved: number, places: number, pending: number, pendingApproved: number }
+  photos: { saved: number, places: number, none: number, pending: number, pendingApproved: number }
+  linked: number
 }
 interface Place {
   id: string
@@ -32,6 +33,9 @@ interface Place {
   fetchedAt: string
   stale: boolean
   photoCount: number
+  photoState: 'saved' | 'none' | 'pending'
+  businessId: string
+  businessName: string
 }
 interface SearchResult { found: number, added: number, updated: number, skipped: number, pages: number, stoppedBy: string }
 
@@ -243,6 +247,33 @@ async function importPhotos() {
   }
 }
 
+// 고른 업체의 사진만 받기(이미 받은 업체는 새로 받아 바꿉니다)
+async function fetchPhotosFor() {
+  const ids = [...selected.value]
+  if (!ids.length || photoRunning.value) return
+  const redo = places.value.filter(p => selected.value.has(p.id) && p.photoState === 'saved').length
+  if (!confirm(
+    `고른 ${ids.length}곳의 사진을 구글에서 받아 저장할까요?\n구글 요청이 최대 ${ids.length * 4}번 나가요.`
+    + (redo ? `\n이미 사진을 받은 ${redo}곳은 새로 받은 사진으로 바꿔요.` : '')
+    + '\n\n※ 구글 이용약관은 사진 저장을 허용하지 않아요.'
+  )) return
+  photoRunning.value = true
+  let photos = 0
+  try {
+    for (let i = 0; i < ids.length; i += 4) {
+      const r = await api<{ photos: number, stoppedBy: string }>('/google/photos', { method: 'POST', body: { ids: ids.slice(i, i + 4) } })
+      photos += r.photos
+      if (r.stoppedBy) { toast.add({ title: `멈췄어요: ${r.stoppedBy}`, color: 'warning' }); break }
+    }
+    toast.add({ title: `사진 ${photos}장을 저장했습니다`, color: 'success' })
+  } catch (e) {
+    toast.add({ title: errorMessage(e), color: 'error' })
+  } finally {
+    photoRunning.value = false
+    await Promise.all([loadSummary(), loadPlaces()]).catch(() => {})
+  }
+}
+
 async function clearPhotos() {
   if (!summary.value?.photos.saved) return
   if (!confirm(`저장해 둔 구글 사진 ${summary.value.photos.saved}장을 모두 지울까요? 업체는 그대로 남고, 사진은 다시 받을 수 있어요.`)) return
@@ -271,16 +302,56 @@ const busy = ref(false)
 
 const statusLabel: Record<string, string> = { pending: '검토 대기', approved: '공개', hidden: '숨김' }
 
+// 사진 상태로 나눠 보기: 받아 둠 / 받아 봤지만 구글에 없음 / 아직 안 받음
+const photoTabs = [
+  { key: 'all', label: '사진 전체' },
+  { key: 'saved', label: '사진 받음' },
+  { key: 'none', label: '구글에 사진 없음' },
+  { key: 'pending', label: '아직 안 받음' }
+] as const
+const photoFilter = ref<(typeof photoTabs)[number]['key']>('all')
+const photoCountOf = (k: string) => k === 'all' ? places.value.length : places.value.filter(p => p.photoState === k).length
+const photoStateLabel: Record<string, string> = { saved: '사진 받음', none: '구글에 사진 없음', pending: '아직 안 받음' }
+
+// 우리 업체와 연결 (나중에 구글 평점·후기·사진을 우리 업체에 붙일 때 씁니다)
+const myBusinesses = ref<{ id: string, name: string, category: string }[]>([])
+async function loadBusinesses() {
+  try {
+    const rows = await api<{ id: string, name: string, category: string }[]>('/businesses')
+    myBusinesses.value = rows.filter(b => b.category !== 'ktv' && b.category !== 'members')
+  } catch {
+    myBusinesses.value = []
+  }
+}
+onMounted(loadBusinesses)
+
+async function linkBusiness(p: Place, businessId: string) {
+  busy.value = true
+  try {
+    await api(`/google/places/${p.id}`, { method: 'PATCH', body: { businessId } })
+    p.businessId = businessId
+    p.businessName = myBusinesses.value.find(b => b.id === businessId)?.name ?? ''
+    await loadSummary()
+    toast.add({ title: businessId ? `"${p.businessName}"에 연결했습니다. 사이트에서는 구글 업체가 따로 나오지 않고 이 업체에 구글 평점·후기가 붙어요` : '연결을 풀었습니다', color: 'success' })
+  } catch (e) {
+    toast.add({ title: errorMessage(e), color: 'error' })
+    await loadPlaces()
+  } finally {
+    busy.value = false
+  }
+}
+
 const filtered = computed(() => {
   const t = term.value.trim().toLowerCase()
   return places.value.filter(p =>
     (statusFilter.value === 'all' || p.status === statusFilter.value)
+    && (photoFilter.value === 'all' || p.photoState === photoFilter.value)
     && (!categoryFilter.value || p.category === categoryFilter.value)
     && (!t || `${p.name} ${p.address}`.toLowerCase().includes(t))
   )
 })
 
-watch([statusFilter, categoryFilter, term], () => { selected.value = new Set() })
+watch([statusFilter, photoFilter, categoryFilter, term], () => { selected.value = new Set() })
 
 const allChecked = computed(() => filtered.value.length > 0 && filtered.value.every(p => selected.value.has(p.id)))
 function toggleAll() {
@@ -551,7 +622,7 @@ const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', 
               업체 사진
             </p>
             <p class="mt-1 text-xs text-muted">
-              저장됨 {{ summary.photos.saved }}장 ({{ summary.photos.places }}곳) · 공개 업체 중 아직 안 받은 곳 {{ summary.photos.pendingApproved }}곳
+              받음 {{ summary.photos.places }}곳 ({{ summary.photos.saved }}장) · 구글에 사진 없음 {{ summary.photos.none }}곳 · 아직 안 받음 {{ summary.photos.pending }}곳 (공개 중 {{ summary.photos.pendingApproved }}곳)
             </p>
             <p class="mt-1 text-xs text-warning">
               구글 이용약관은 사진 저장을 허용하지 않아요. 구글이 키·프로젝트를 정지할 수 있는 위험을 알고 쓰는 기능이에요.
@@ -595,6 +666,22 @@ const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', 
             {{ t.label }}
             <span class="ms-1 text-xs font-normal">{{ t.key === 'all' ? places.length : summary.counts[t.key] }}</span>
           </button>
+        </div>
+        <div class="mt-2 flex flex-wrap items-center gap-2" role="group" aria-label="사진 상태 고르기">
+          <button
+            v-for="t in photoTabs"
+            :key="t.key"
+            type="button"
+            class="inline-flex min-h-10 items-center border px-3 text-sm font-bold"
+            :class="photoFilter === t.key ? 'border-primary bg-primary text-white' : 'border-default bg-default text-muted'"
+            :aria-pressed="photoFilter === t.key"
+            @click="photoFilter = t.key"
+          >
+            {{ t.label }}
+            <span class="ms-1 text-xs font-normal">{{ photoCountOf(t.key) }}</span>
+          </button>
+        </div>
+        <div class="mt-2 flex flex-wrap items-center gap-2">
           <select v-model="categoryFilter" class="field w-auto" aria-label="분류로 거르기">
             <option value="">
               모든 분류
@@ -612,6 +699,7 @@ const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', 
           <UButton size="sm" variant="outline" label="숨김" :loading="busy" @click="bulk('hide')" />
           <UButton size="sm" variant="outline" label="검토 대기로" :loading="busy" @click="bulk('pending')" />
           <UButton size="sm" variant="outline" label="구글에서 갱신 (20곳까지)" :loading="busy" @click="refreshSelected" />
+          <UButton size="sm" variant="outline" icon="i-lucide-image-down" label="사진 받기" :loading="photoRunning" @click="fetchPhotosFor" />
           <UButton size="sm" variant="ghost" color="error" label="목록에서 지우기" :loading="busy" @click="bulk('delete')" />
         </div>
 
@@ -665,7 +753,15 @@ const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', 
                     {{ p.address || '주소 없음' }}
                   </p>
                   <a v-if="p.mapsUrl" :href="p.mapsUrl" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-primary underline underline-offset-2">구글 지도에서 보기</a>
-                  <span class="ms-2 text-xs text-muted">사진 {{ p.photoCount ?? 0 }}장</span>
+                  <span class="ms-2 text-xs font-bold" :class="p.photoState === 'saved' ? 'text-success' : p.photoState === 'none' ? 'text-muted' : 'text-warning'">{{ photoStateLabel[p.photoState] }}<template v-if="p.photoState === 'saved'"> {{ p.photoCount }}장</template></span>
+                  <label class="mt-1.5 flex items-center gap-1 text-xs text-muted">
+                    <span class="shrink-0">연결 업체</span>
+                    <select class="field w-auto max-w-44 text-xs" :value="p.businessId" :aria-label="`${p.name} 연결 업체`" :disabled="busy" @change="linkBusiness(p, ($event.target as HTMLSelectElement).value)">
+                      <option value="">연결 안 함</option>
+                      <option v-for="b in myBusinesses" :key="b.id" :value="b.id">{{ b.name }}</option>
+                      <option v-if="p.businessId && !myBusinesses.some(b => b.id === p.businessId)" :value="p.businessId">{{ p.businessName || p.businessId }}</option>
+                    </select>
+                  </label>
                 </td>
                 <td class="p-3">
                   <select class="field w-auto" :value="p.category" :aria-label="`${p.name} 분류`" :disabled="busy" @change="patch(p, { category: ($event.target as HTMLSelectElement).value })">

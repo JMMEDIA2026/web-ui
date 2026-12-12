@@ -1,5 +1,5 @@
 import { hasMemberAccess, notMembersCategorySql } from '../../utils/memberOnly'
-import { approvedGoogleBusiness } from '../../utils/googleBusiness'
+import { approvedGoogleBusiness, attachGoogleLinks } from '../../utils/googleBusiness'
 
 export default defineEventHandler(async (event) => {
   const id = getRouterParam(event, 'id') ?? ''
@@ -29,6 +29,7 @@ export default defineEventHandler(async (event) => {
   if (!business || !isShownCategory(business.category)) {
     throw createError({ statusCode: 404, statusMessage: '업체를 찾을 수 없어요' })
   }
+  await attachGoogleLinks(useDB(event), [business])
   setHeader(event, 'Cache-Control', 'private, no-store')
   return forViewer(business, isMember)
 })

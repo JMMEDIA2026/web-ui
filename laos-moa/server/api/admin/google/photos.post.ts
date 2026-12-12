@@ -9,7 +9,9 @@ export default defineEventHandler(async (event) => {
   assertSameOrigin(event)
   const body = await parseBody(event, z.object({
     limit: z.number({ message: '한 번에 받을 업체 수는 숫자로 적어 주세요' }).int('업체 수는 정수로 적어 주세요').min(1, '한 번에 1곳 이상 받아야 해요').max(8, '한 번에 8곳까지 받을 수 있어요').default(4),
-    scope: z.enum(['approved', 'all'], { message: '범위를 골라 주세요' }).default('approved')
+    scope: z.enum(['approved', 'all'], { message: '범위를 골라 주세요' }).default('approved'),
+    // 고른 업체만 받기(이미 받은 업체는 지우고 다시 받아요). 없으면 아직 안 받은 업체부터.
+    ids: z.array(z.string().regex(/^g-[a-z0-9]{8,32}$/, '업체 ID가 올바르지 않아요')).min(1, '업체를 골라 주세요').max(8, '한 번에 8곳까지 받을 수 있어요').optional()
   }))
   const db = useDB(event)
   const config = await loadGoogleConfig(db)
@@ -17,10 +19,15 @@ export default defineEventHandler(async (event) => {
   if (!config.apiKey) throw createError({ statusCode: 400, statusMessage: '먼저 API 키를 저장해 주세요' })
 
   const where = body.scope === 'approved' ? "photos_at = '' AND status = 'approved'" : "photos_at = ''"
-  const targets = (await db
-    .prepare(`SELECT id, place_id FROM google_places WHERE ${where} ORDER BY COALESCE(rating_count, 0) DESC LIMIT ?`)
-    .bind(body.limit)
-    .all<{ id: string, place_id: string }>()).results
+  const targets = body.ids
+    ? (await db
+        .prepare(`SELECT id, place_id FROM google_places WHERE id IN (${body.ids.map(() => '?').join(',')})`)
+        .bind(...body.ids)
+        .all<{ id: string, place_id: string }>()).results
+    : (await db
+        .prepare(`SELECT id, place_id FROM google_places WHERE ${where} ORDER BY COALESCE(rating_count, 0) DESC LIMIT ?`)
+        .bind(body.limit)
+        .all<{ id: string, place_id: string }>()).results
 
   let places = 0
   let photos = 0
@@ -31,18 +38,23 @@ export default defineEventHandler(async (event) => {
     try {
       await reserveGoogleCall(db, config)
       const refs = await placePhotoRefs(event, config.apiKey, t.place_id)
-      let saved = 0
+      const fresh: { id: string, idx: number, b64: string, mime: string, author: string }[] = []
       for (const [i, ref] of refs.slice(0, GOOGLE_PHOTOS_PER_PLACE).entries()) {
         await reserveGoogleCall(db, config)
         const bytes = await fetchPhotoBytes(event, config.apiKey, ref.name)
         const mime = bytes ? sniffImage(bytes) : null
         if (!bytes || !mime) continue
+        fresh.push({ id: await photoSlug(ref.name), idx: i, b64: encodeBase64(bytes), mime, author: ref.author })
+      }
+      // 고른 업체를 다시 받는 경우: 새 사진을 하나라도 받았을 때만 옛 사진을 바꿉니다(실패하면 옛 사진을 지키려고).
+      if (body.ids && fresh.length) await db.prepare('DELETE FROM google_photos WHERE place_id = ?').bind(t.id).run()
+      for (const f of fresh) {
         await db
           .prepare('INSERT OR REPLACE INTO google_photos (id, place_id, idx, b64, mime, author, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
-          .bind(await photoSlug(ref.name), t.id, i, encodeBase64(bytes), mime, ref.author, nowIso())
+          .bind(f.id, t.id, f.idx, f.b64, f.mime, f.author, nowIso())
           .run()
-        saved++
       }
+      const saved = fresh.length
       // 사진이 없는 업체도 "받아 봤다"고 기록해서 다시 묻지 않게 합니다.
       await db.prepare('UPDATE google_places SET photos_at = ? WHERE id = ?').bind(nowIso(), t.id).run()
       places++

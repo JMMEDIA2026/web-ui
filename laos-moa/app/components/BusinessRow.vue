@@ -61,7 +61,7 @@ async function copy(text: string) {
           <span v-if="isGoogle" class="shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-[0.75rem] font-bold text-muted">구글 지도</span>
         </span>
         <span class="mt-0.5 block break-words [overflow-wrap:anywhere] [text-wrap:balance] text-[1.0625rem] font-bold leading-snug text-highlighted">{{ business.name }}</span>
-        <span v-if="isGoogle" class="mt-1 block text-[0.875rem] text-highlighted">
+        <span v-if="isGoogle || business.googleRating != null" class="mt-1 block text-[0.875rem] text-highlighted">
           <template v-if="business.googleRating != null"><span aria-hidden="true">★</span> {{ business.googleRating.toFixed(1) }} <span class="text-muted">· 구글 후기 {{ business.googleRatingCount ?? 0 }}개</span></template>
           <span v-else class="text-muted">구글 평점 없음</span>
         </span>

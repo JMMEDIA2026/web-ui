@@ -27,6 +27,8 @@ export interface PublicBusiness {
   googleRatingCount?: number | null
   /** 구글 사진을 올린 사람(출처 표기). photos와 같은 순서입니다. */
   photoCredits?: string[]
+  /** 이 업체와 연결된 구글 업체의 ID(g-...). 있으면 상세 화면에서 구글 후기를 불러옵니다. */
+  googleId?: string
   example: false
 }
 
