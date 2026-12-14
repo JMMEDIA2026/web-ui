@@ -29,7 +29,7 @@ npx wrangler d1 export laos-moa --remote --output=laos-moa-backup.sql
 |------|------|--------|
 | `SESSION_SECRET` | 로그인 쿠키·회원 토큰 서명 | 로그인 불가(503) |
 | `INQUIRY_WEBHOOK_URL` | 문의·예약·키 변경 Slack 알림 | 알림이 로그에만 남음 |
-| `MAIL_API_KEY`, `MAIL_FROM` | 이메일 발송(비밀번호 찾기, 예약 상태 안내) — Resend | 비밀번호 찾기 링크가 숨겨지고, 예약 안내 메일은 보내지 않음 |
+| `MAIL_FROM` (+ `MAIL_API_KEY`는 Resend 쓸 때만) | 이메일 발송(비밀번호 찾기, 예약 상태 안내). 기본은 Cloudflare Email Service(Worker 연결 `EMAIL`, 키 불필요) — 설정은 docs/API.md 12절 | 비밀번호 찾기 링크가 숨겨지고, 예약 안내 메일은 보내지 않음 |
 
 등록: `npx wrangler secret put 이름 --name laos-moa`
 

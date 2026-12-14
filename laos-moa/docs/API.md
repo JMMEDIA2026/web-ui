@@ -413,7 +413,7 @@ async function pullAll(path: string) {
 | v1 엔드포인트 | `server/api/v1/**` |
 | 관리자 키 관리 API | `server/api/admin/api-clients*` |
 | 관리자 화면 | `app/pages/admin/api.vue` |
-| 이메일 발송 | `server/utils/mail.ts` (Resend) |
+| 이메일 발송 | `server/utils/mail.ts` (Cloudflare Email Service 우선, Resend 보조) |
 | DB | `db/migrations/008-api-clients.sql` (운영 적용 완료), `009-password-resets.sql` (운영 배포 때 적용), `db/schema.sql` |
 
 새 엔드포인트를 만들 때는 `requireApiClient(event, '권한')`으로 시작하고, 회원 이름으로 하는 작업은 `requireApiMember(event, client)`를 더하세요. 응답에 `password_hash`·base64 이미지가 섞이지 않게 필요한 컬럼만 고르세요.
@@ -432,17 +432,29 @@ async function pullAll(path: string) {
 
 ## 12. 이메일 발송 설정 (비밀번호 찾기에 필요)
 
-비밀번호 찾기는 이메일로 코드를 보내므로 발송 서비스 설정이 먼저 필요합니다. 설정 전에는 `forgot`이 `503`을 돌려줍니다.
-라자는 [Resend](https://resend.com)(`https://api.resend.com/emails`)를 쓰도록 만들어져 있습니다.
+비밀번호 찾기는 이메일로 코드를 보내므로 발송 설정이 먼저 필요합니다. 설정 전에는 `forgot`이 `503`을 돌려줍니다.
+보내는 방식은 두 가지이고, 둘 다 설정하면 Cloudflare 방식을 먼저 씁니다. 어느 쪽이든 보내는 주소 `MAIL_FROM`이 있어야 켜집니다.
 
-1. Resend 가입 → **도메인 인증**(예: `joybox.day`의 DNS에 Resend가 알려 주는 레코드 추가) → API 키 발급
+### 방식 A. Cloudflare Email Service (권장, API 키 불필요)
+
+Worker에 발송 기능(`EMAIL`)이 이미 연결되어 있어 키를 넣을 필요가 없습니다. 아무에게나 보내려면 Cloudflare **Workers 유료 플랜**이 필요합니다(무료 플랜은 인증한 내 주소로만 발송).
+
+1. Cloudflare 대시보드 > **Compute > Email Service > Email Sending > Onboard Domain**에서 보내는 도메인을 등록합니다(DNS 인증 레코드가 자동으로 추가됩니다). 업무 메일과 섞이지 않게 `mail.joybox.day` 같은 하위 도메인을 권합니다.
+2. 보내는 주소만 Worker 값으로 넣습니다. 비밀은 아니지만 대시보드 Workers > `laos-moa` > Settings > Variables and Secrets 또는 아래 명령으로 넣습니다.
+   ```bash
+   npx wrangler secret put MAIL_FROM --name laos-moa    # 예) 라자 <noreply@mail.joybox.day>
+   ```
+3. 확인: 가입한 이메일로 `forgot`을 호출 → 메일에 8자리 코드가 오는지 확인(스팸함도 확인).
+
+### 방식 B. Resend
+
+1. Resend 가입 → **도메인 인증**(DNS에 Resend가 알려 주는 레코드 추가) → API 키 발급
 2. Worker 비밀 값 등록 (**키 값은 채팅에 붙여 넣지 말고 본인 터미널에서 직접 입력**)
    ```bash
    npx wrangler secret put MAIL_API_KEY --name laos-moa      # Resend API 키 입력
    npx wrangler secret put MAIL_FROM --name laos-moa         # 예) 라자 <noreply@joybox.day>
    ```
-3. 확인: 가입한 이메일로 `forgot`을 호출 → 메일에 8자리 코드가 오는지 확인
-4. 스팸함으로 가는지도 확인하세요. 도메인 인증(SPF·DKIM)을 해야 잘 도착합니다.
+3. 확인은 방식 A와 같습니다.
 
 `MAIL_API_URL`은 시험용(가짜 메일 서버)에만 쓰며 운영에서는 비워 둡니다.
 

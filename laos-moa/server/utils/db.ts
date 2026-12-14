@@ -34,7 +34,8 @@ interface CfEnv {
   SESSION_SECRET?: string
   /** Slack 알림 주소(Incoming Webhook). Worker 비밀 값으로 저장합니다. */
   INQUIRY_WEBHOOK_URL?: string
-  /** 이메일 발송(Resend) 설정. Worker 비밀 값으로 저장합니다. */
+  /** 이메일 발송 설정. 보내는 주소(MAIL_FROM)는 필수, 방식은 EMAIL(Cloudflare) 또는 MAIL_API_KEY(Resend) 중 하나. */
+  EMAIL?: { send(message: { to: string | string[], from: string | { email: string, name: string }, subject: string, text?: string, html?: string }): Promise<unknown> }
   MAIL_API_KEY?: string
   MAIL_FROM?: string
   MAIL_API_URL?: string

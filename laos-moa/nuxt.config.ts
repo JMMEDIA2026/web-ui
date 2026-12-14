@@ -92,7 +92,9 @@ export default defineNuxtConfig({
           { binding: 'DB', database_name: 'laos-moa', database_id: 'a3f6d5fd-2a9f-4d7f-b4bf-2338df5f580f' }
         ],
         // 사진 저장소(Cloudflare R2). Worker 번들 크기 한도를 피하려고 사진은 여기에 둡니다.
-        r2_buckets: [{ binding: 'PHOTOS', bucket_name: 'laja-photos' }]
+        r2_buckets: [{ binding: 'PHOTOS', bucket_name: 'laja-photos' }],
+        // 메일 발송(Cloudflare Email Service). 보내는 도메인을 대시보드에서 등록하고 MAIL_FROM 을 넣으면 켜집니다.
+        send_email: [{ name: 'EMAIL' }]
       }
     }
   },
