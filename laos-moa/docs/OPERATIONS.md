@@ -86,3 +86,15 @@ npx wrangler d1 export laos-moa --remote --output=laos-moa-backup.sql
 - **공개 중인 업체는 저장하는 즉시 사이트에 반영됩니다.** 사장님이 올린 글·사진은 운영자가 미리 확인하지 않으니, 가끔 업체 목록에서 확인하고 문제가 있으면 관리자 > 업체에서 고치거나 비공개로 돌리세요.
 - **구글에서 가져온 업체를 사장님에게 넘기는 순서**: ① 구글 업체 > "우리 업체로 등록"(비공개 초안) → ② 협력업체 가입 신청을 받아 계정 발급 → ③ 그 업체에 사장님 계정 연결 → ④ 사장님이 소개·사진을 채움 → ⑤ 운영자가 확인하고 공개.
 - 사진은 직접 찍었거나 올릴 권리가 있는 것만 올리도록 화면에 안내가 있습니다. SNS(Facebook 등)의 사진은 업체의 허락 없이 가져오지 않습니다.
+
+## 8. 운영진이 그림이 있는 글 올리기 (커뮤니티)
+
+커뮤니티 글에는 회원이 그림을 붙일 수 없고, 운영진이 직접 올린 글에만 그림을 붙입니다. (DB `db/migrations/014-community-image.sql` 필요)
+
+1. 그림을 WebP나 JPEG로 줄여 `photos/images/community/` 에 넣습니다(가로 1024px 안팎, 1MB 이하 권장).
+2. R2 에 올립니다. 이 한 장만 올리려면
+   `npx wrangler r2 object put laja-photos/images/community/파일이름.webp --file photos/images/community/파일이름.webp --content-type image/webp --remote`
+3. 운영진 회원 번호를 확인합니다. `SELECT id FROM members WHERE role = 'admin' LIMIT 1`
+4. 글을 넣습니다. 게시판 키는 `review/free/qna/tips/meet`, 글 번호는 `P` + 영문·숫자 8자입니다.
+   `INSERT INTO community_posts (id, board, title, body, member_id, created_at, image) VALUES ('P…', 'tips', '제목', '내용', '운영진 회원 번호', '현재 시각(ISO)', 'community/파일이름.webp');`
+5. 그림은 `community/` 아래 경로(영문·숫자·`.`·`_`·`-`, 확장자 webp/jpg/jpeg/png)만 화면에 나옵니다. 그림이 안 보여도 글 내용은 읽을 수 있게 **본문에 그림 내용을 글로도 적어 주세요**(접근성·검색용).

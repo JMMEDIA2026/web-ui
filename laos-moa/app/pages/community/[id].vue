@@ -11,7 +11,7 @@ const { member } = useMember()
 
 interface Comment { id: string, body: string, author: string, authorIsAdmin: boolean, mine: boolean, hidden: boolean, createdAt: string }
 interface Detail {
-  post: { id: string, board: Board['key'], title: string, body: string, author: string, authorIsAdmin: boolean, mine: boolean, businessId: string, businessName: string | null, rating: number, likeCount: number, commentCount: number, createdAt: string, hidden: boolean }
+  post: { id: string, board: Board['key'], title: string, body: string, author: string, authorIsAdmin: boolean, mine: boolean, businessId: string, businessName: string | null, rating: number, likeCount: number, commentCount: number, createdAt: string, hidden: boolean, image: string }
   liked: boolean
   canModerate: boolean
   comments: Comment[]
@@ -26,7 +26,11 @@ const post = computed(() => data.value!.post)
 const board = computed(() => boardMap[post.value.board])
 const canDelete = computed(() => post.value.mine || data.value!.canModerate)
 
-useSeoMeta({ title: `${post.value.title} · 라자 커뮤니티`, description: post.value.body.replace(/\s+/g, ' ').slice(0, 100) })
+useSeoMeta({
+  title: `${post.value.title} · 라자 커뮤니티`,
+  description: post.value.body.replace(/\s+/g, ' ').slice(0, 100),
+  ...(post.value.image ? { ogImage: `https://laja.joybox.day/images/${post.value.image}` } : {})
+})
 
 function back() {
   if (router.options.history.state?.back) router.back()
@@ -121,6 +125,16 @@ async function moderate(type: 'post' | 'comment', id: string, action: 'hide' | '
         <span class="font-semibold text-highlighted">{{ post.author }}</span><span v-if="post.authorIsAdmin" class="ms-1 rounded bg-primary px-1 py-px text-[0.6875rem] font-bold text-white">운영진</span>
         · {{ timeAgo(post.createdAt) }}
       </p>
+
+      <figure v-if="post.image" class="mt-4">
+        <a :href="`/images/${post.image}`" target="_blank" rel="noopener" class="block overflow-hidden rounded-2xl border border-default">
+          <img :src="`/images/${post.image}`" :alt="`그림: ${post.title}. 같은 내용을 아래 글로도 적었어요.`" width="1024" height="1536" loading="lazy" class="h-auto w-full">
+          <span class="sr-only">원본 크기로 보기 (새 창으로 열려요)</span>
+        </a>
+        <figcaption class="mt-1 text-[0.8125rem] text-muted">
+          그림을 누르면 원본 크기로 볼 수 있어요.
+        </figcaption>
+      </figure>
 
       <p class="mt-4 whitespace-pre-wrap break-words text-[1rem] leading-relaxed text-highlighted">
         {{ post.body }}

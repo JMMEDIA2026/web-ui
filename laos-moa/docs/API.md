@@ -292,7 +292,7 @@
 - `GET /community/comments?postId=글id&since=시각&limit=50&offset=0` (`community:read`) — 댓글 목록(최근 순). 숨김 처리된 댓글·글, 회원전용 업체의 글에 달린 댓글은 나오지 않아요. 항목: `id, postId, body, author, authorIsAdmin, createdAt`
 - `POST /community/posts/{id}/comments` → `201` (`community:write` + `X-Member-Token`): `{ "body": "저도요" }` (1~500자)
 
-글 항목: `id, board, title, body, author(닉네임, 탈퇴 회원은 "탈퇴한 회원"), authorIsAdmin, businessId, businessName, rating, likeCount, commentCount, createdAt`
+글 항목: `id, board, title, body, author(닉네임, 탈퇴 회원은 "탈퇴한 회원"), authorIsAdmin, businessId, businessName, rating, likeCount, commentCount, createdAt, image`(`image`는 운영진이 붙인 그림의 경로이고 없으면 빈 값이에요. 주소는 `https://laja.joybox.day/images/` 뒤에 경로를 붙이면 돼요)
 신고가 3건 쌓여 자동 숨김된 글·댓글, 운영자가 숨긴 글은 나오지 않습니다. 좋아요·신고는 이 API에 아직 없습니다.
 
 ### 6.8 가이드·환율 (`content:read`)

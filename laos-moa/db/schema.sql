@@ -136,7 +136,8 @@ CREATE TABLE IF NOT EXISTS community_posts (
   comment_count INTEGER NOT NULL DEFAULT 0,
   report_count INTEGER NOT NULL DEFAULT 0,
   hidden INTEGER NOT NULL DEFAULT 0,    -- 1이면 목록·상세에서 숨김
-  created_at TEXT NOT NULL
+  created_at TEXT NOT NULL,
+  image TEXT NOT NULL DEFAULT ''        -- 운영진이 붙인 이미지(R2 images/ 아래 경로). 회원 글은 항상 빈 값
 );
 CREATE INDEX IF NOT EXISTS idx_cposts_board ON community_posts (hidden, board, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_cposts_business ON community_posts (business_id, hidden, created_at DESC);

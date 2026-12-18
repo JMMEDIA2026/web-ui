@@ -32,11 +32,12 @@ export interface PostRow {
   comment_count: number
   hidden: number
   created_at: string
+  image: string
 }
 
 export const POST_SELECT = `
   p.id, p.board, p.title, p.body, p.member_id, m.nickname, m.role AS author_role,
-  p.business_id, b.name AS business_name, p.rating, p.like_count, p.comment_count, p.hidden, p.created_at
+  p.business_id, b.name AS business_name, p.rating, p.like_count, p.comment_count, p.hidden, p.created_at, p.image
   FROM community_posts p
   LEFT JOIN members m ON m.id = p.member_id
   LEFT JOIN businesses b ON b.id = p.business_id
@@ -58,5 +59,7 @@ export const publicPost = (r: PostRow, viewerId: string | null, withBody = true)
   rating: r.rating,
   likeCount: r.like_count,
   commentCount: r.comment_count,
-  createdAt: r.created_at
+  createdAt: r.created_at,
+  // 운영진이 붙인 이미지만 내려줍니다. 허용된 경로가 아니면 빈 값으로 처리해요.
+  image: /^community\/[A-Za-z0-9._-]+\.(?:webp|jpe?g|png)$/.test(r.image || '') ? r.image : ''
 })
