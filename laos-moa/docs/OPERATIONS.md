@@ -98,3 +98,12 @@ npx wrangler d1 export laos-moa --remote --output=laos-moa-backup.sql
 4. 글을 넣습니다. 게시판 키는 `review/free/qna/tips/meet`, 글 번호는 `P` + 영문·숫자 8자입니다.
    `INSERT INTO community_posts (id, board, title, body, member_id, created_at, image) VALUES ('P…', 'tips', '제목', '내용', '운영진 회원 번호', '현재 시각(ISO)', 'community/파일이름.webp');`
 5. 그림은 `community/` 아래 경로(영문·숫자·`.`·`_`·`-`, 확장자 webp/jpg/jpeg/png)만 화면에 나옵니다. 그림이 안 보여도 글 내용은 읽을 수 있게 **본문에 그림 내용을 글로도 적어 주세요**(접근성·검색용).
+
+## 9. 사이트맵과 검색 등록
+
+- **사이트맵 주소**: `https://laja.joybox.day/sitemap.xml` (`server/routes/sitemap.xml.ts`가 요청할 때마다 만들고 1시간 동안 기억합니다. `robots.txt`에도 적혀 있어요.)
+- **들어가는 것**: 홈·가이드·업체·커뮤니티·환율·광고 안내, 생활 가이드 전체, 공개 중인 라자 등록 업체, 숨기지 않은 커뮤니티 글
+- **빠지는 것**: 로그인·내 정보·예약·관리자·협력업체 화면, 비공개·회원전용·KTV 업체, 숨긴 글과 회원전용 업체의 후기, **구글에서 가져온 업체**(내용이 얇고 구글 정책상 오래 보관하기 어려워요)
+- **새 가이드·글은 자동으로 들어갑니다.** 새 화면(페이지)을 만들면 `STATIC_PAGES`에 직접 추가하세요.
+- **제출**(본인 계정에서): 구글 서치 콘솔 > 색인 생성 > 사이트맵에 `sitemap.xml` 입력, 네이버 서치어드바이저 > 요청 > 사이트맵 제출. 사이트 소유 확인은 각 서비스가 안내하는 DNS TXT 레코드를 Cloudflare DNS에 넣는 방식이 코드 수정 없이 가장 쉬워요.
+- 제출해도 검색 노출까지는 며칠~몇 주 걸릴 수 있습니다. 서치 콘솔의 "페이지" 보고서에서 색인된 수와 제외 이유를 확인하세요.
