@@ -2,12 +2,13 @@ import { guides } from '../../app/data/guides'
 import { notMembersOnlySql, postNotMembersOnlySql } from '../utils/memberOnly'
 
 // 검색 엔진에 알려 줄 페이지 목록(/sitemap.xml). 구글 서치 콘솔·네이버 서치어드바이저에 이 주소를 제출합니다.
-// 넣는 것: 홈·목록 페이지, 생활 가이드, 공개 중인 라자 등록 업체, 숨기지 않은 커뮤니티 글
+// 넣는 것: 홈·목록 페이지(로그인 없이 열리는 것만), 생활 가이드, 공개 중인 라자 등록 업체, 숨기지 않은 커뮤니티 글
 // 빼는 것: 로그인·내 정보·예약·관리자·협력업체 화면, 회원전용·KTV 업체, 숨긴 글, 구글에서 가져온 업체(내용이 얇고 구글 정책상 오래 두기 어려움)
 const SITE = 'https://laja.joybox.day'
 const MAX_PER_KIND = 5000 // 사이트맵 한 파일의 한도는 50,000개예요. 종류별로 넉넉히 잘라 둡니다.
 
-const STATIC_PAGES = ['/', '/guides', '/businesses', '/community', '/exchange', '/advertise']
+// 로그인해야 열리는 화면(예: /advertise)은 넣지 않습니다. 이동(302)하는 주소는 검색 등록 보고서에 오류로 나와요.
+const STATIC_PAGES = ['/', '/guides', '/businesses', '/community', '/exchange']
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
 // 2026-11-27T01:02:03.000Z → 2026-11-27 (날짜 형식이 아니면 생략)
