@@ -38,6 +38,7 @@ async function copy(text: string) {
   }
 }
 
+useCanonical()
 useSeoMeta({
   title: `${guide.title} · 라자`,
   description: guide.summary,

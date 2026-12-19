@@ -1,4 +1,5 @@
 <script setup lang="ts">
+useCanonical()
 useSeoMeta({ title: '개인정보 처리 안내 · 라자', description: '라자가 수집하는 개인정보와 이용 목적, 보관 기간 안내' })
 
 const rows = [

@@ -6,6 +6,7 @@ import type { ExplorerState } from '~/composables/useExplorerState'
 // 업체 탐색: 지역·검색·필터 → 상단 지도 → 하단 업체 목록 (laosmoa_mobile_design.md 4장)
 definePageMeta({ region: true, explorer: true })
 
+useCanonical()
 useSeoMeta({
   title: '업체 탐색 · 라자',
   description: '지도를 보며 라오스 한인 업체와 주변 업체를 찾아보세요.'

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+useCanonical()
 useSeoMeta({
   title: '환율 · 라자',
   description: '원·킵·달러 기준 환율과 환율 계산기.'

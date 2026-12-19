@@ -7,6 +7,7 @@ import type { PostListItem } from '~/data/community'
 // 위에서부터 검색 → 탭 → 배너 → 카테고리 → 환율 → 추천 업체 → 처음 오셨나요? → 바로가기
 definePageMeta({ region: true, header: false })
 
+useCanonical()
 useSeoMeta({
   title: '라자 · 라오스 자유 여행 생활 정보와 한인 업체',
   description: '라오스 한인과 방문자를 위한 생활 가이드, 환율 계산기, 주변 업체 찾기.'

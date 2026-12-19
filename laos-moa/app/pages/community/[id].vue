@@ -26,6 +26,7 @@ const post = computed(() => data.value!.post)
 const board = computed(() => boardMap[post.value.board])
 const canDelete = computed(() => post.value.mine || data.value!.canModerate)
 
+useCanonical()
 useSeoMeta({
   title: `${post.value.title} · 라자 커뮤니티`,
   description: post.value.body.replace(/\s+/g, ' ').slice(0, 100),

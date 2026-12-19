@@ -1,4 +1,5 @@
 <script setup lang="ts">
+useCanonical()
 useSeoMeta({ title: '이용약관 · 라자', description: '라자 서비스 이용약관' })
 
 const sections = [

@@ -2,6 +2,7 @@
 import type { PostListItem } from '~/data/community'
 import { boards, boardMap } from '~/data/community'
 
+useCanonical()
 useSeoMeta({
   title: '커뮤니티 · 라자',
   description: '라오스 한인 후기, 자유게시판, 질문·답변, 정보·꿀팁, 동행·모임.'

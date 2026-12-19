@@ -101,10 +101,16 @@ async function copy(text: string) {
   }
 }
 
+// 회원전용·KTV·구글에서 가져온 업체는 검색에 나가지 않습니다. (사이트맵에서도 뺍니다)
+const indexable = !(business.category === 'members' || business.category === 'ktv' || isGoogle)
+if (indexable) useCanonical()
+const jsonLd = indexable ? businessJsonLd(business) : null
+if (jsonLd) useHead({ script: [{ type: 'application/ld+json', innerHTML: jsonLdScript(jsonLd) }] })
+
 useSeoMeta({
   title: `${business.name} · 라자`,
   description: business.description || `${business.name} · ${category?.label ?? ''} · ${business.area || '비엔티안'}`,
-  ...(business.category === 'members' || business.category === 'ktv' || isGoogle ? { robots: 'noindex' } : {}),
+  ...(indexable ? {} : { robots: 'noindex' }),
   ...(business.photos?.length ? { ogImage: `https://laja.joybox.day/api/photos/${business.photos[0]}` } : {})
 })
 
