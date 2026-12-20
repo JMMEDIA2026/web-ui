@@ -13,6 +13,15 @@ export default defineEventHandler(async (event) => {
   const args: unknown[] = []
   if (board) { where.push('p.board = ?'); args.push(board) }
   if (business) { where.push('p.business_id = ?'); args.push(business) }
+  // 질문 모음 검색: 띄어쓰기로 나눈 단어(최대 4개)가 제목이나 본문에 모두 있는 글만. %와 _는 글자 그대로 찾습니다.
+  const words = typeof q.q === 'string' ? q.q.trim().slice(0, 40).split(/\s+/).filter(Boolean).slice(0, 4) : []
+  for (const w of words) {
+    const like = `%${w.replace(/[\\%_]/g, c => `\\${c}`)}%`
+    where.push(`(p.title LIKE ? ESCAPE '\\' OR p.body LIKE ? ESCAPE '\\')`)
+    args.push(like, like)
+  }
+  // 답변(댓글)이 달린 글만
+  if (q.answered === '1') where.push('p.comment_count > 0')
 
   const db = useDB(event)
   const viewer = await readMemberId(event)

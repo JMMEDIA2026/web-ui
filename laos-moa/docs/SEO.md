@@ -205,12 +205,14 @@
 | 기본 OG 이미지 | 있음(`og.png`) | 업체·가이드별 이미지는 추후 |
 | 사이트맵(`/sitemap.xml`) | 있음 | 가이드, 업체(공개·일반 분류만), 커뮤니티 글 |
 | canonical 주소 | 있음(`useCanonical()`) | 검색에 나가는 공개 페이지는 모두 호출. 쿼리(`?category=`)와 끝의 `/`는 뺀 대표 주소. 로그인·관리자·noindex 페이지에서는 호출하지 않음 |
-| 구조화 데이터(JSON-LD) | 가이드 상세(`guideJsonLd`: `Article`)와 업체 상세(`businessJsonLd`), 둘 다 `BreadcrumbList` 포함 | 업체는 우리가 등록한 공개 업체만 `Restaurant`·`DaySpa` 등 업종별 타입. 예시·구글에서 가져온 업체, 회원전용·KTV는 만들지 않음. 평점·후기·영업시간은 넣지 않음. 가이드는 작성일을 기록하지 않아 `datePublished`를 넣지 않고, 확인일(`checkedOn`)을 `dateModified`로 씀. Q&A(`QAPage`)는 추후 |
+| 구조화 데이터(JSON-LD) | 가이드 상세(`guideJsonLd`: `Article`)와 업체 상세(`businessJsonLd`), 둘 다 `BreadcrumbList` 포함 | 업체는 우리가 등록한 공개 업체만 `Restaurant`·`DaySpa` 등 업종별 타입. 예시·구글에서 가져온 업체, 회원전용·KTV는 만들지 않음. 평점·후기·영업시간은 넣지 않음. 가이드는 작성일을 기록하지 않아 `datePublished`를 넣지 않고, 확인일(`checkedOn`)을 `dateModified`로 씀. 질문·답변 글은 답변이 1개 이상일 때만 `QAPage`(업체와 이어진 글, 숨긴 댓글은 제외) |
 | 이미지 `alt` | 일부 | 업체 사진·표지에 설명 문구 |
 | 검색 제외(`noindex`) | 로그인·가입·회원전용·관리자에 적용 | 유지. **회원전용 업체와 사진은 절대 색인 금지** |
 | 모바일 | 대응됨 | 속도 점검(이미지 크기·지연 로딩) |
 
 > **새 공개 페이지를 만들 때**: `useCanonical()`을 `useSeoMeta` 앞에서 호출하세요. 사용자 글을 구조화 데이터에 넣을 때는 반드시 `jsonLdScript()`로 직렬화합니다(`<`, `>`, `&`를 이스케이프해 `</script>`로 태그가 끊기는 것을 막습니다).
+
+> **서버에서 목록 불러오기**: 검색 엔진이 보는 목록 페이지는 첫 화면을 서버에서 그려야 합니다. `<script setup>`에서 그냥 `$fetch`를 쓰면 서버에서 실패해 "불러오지 못했어요" 화면이 나가므로, `useRequestFetch()`와 `useAsyncData()`를 함께 쓰세요. (`/community`, `/questions`가 그렇게 되어 있습니다.)
 
 > **개인정보 주의**: 회원 정보, 예약, 문의 화면은 색인되면 안 됩니다. 새 페이지를 만들 때 `noindex`가 필요한지 먼저 확인하세요.
 

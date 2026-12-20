@@ -40,10 +40,13 @@ async function load(reset: boolean) {
   }
 }
 
-const first = await $fetch<ListRes>('/api/community/posts', {
-  query: { ...(board.value !== 'all' ? { board: board.value } : {}), ...(business ? { business } : {}), limit: 20 }
-}).catch(() => null)
-if (first) { posts.value = first.posts; hasMore.value = first.hasMore; total.value = first.total } else { failed.value = true }
+// 처음 목록은 서버에서 그려서 검색 엔진도 글을 볼 수 있게 합니다. (서버에서는 useRequestFetch 로 불러야 합니다)
+const requestFetch = useRequestFetch()
+const { data: first } = await useAsyncData(`community:${board.value}:${business}`, () =>
+  requestFetch<ListRes>('/api/community/posts', {
+    query: { ...(board.value !== 'all' ? { board: board.value } : {}), ...(business ? { business } : {}), limit: 20 }
+  }).catch(() => null))
+if (first.value) { posts.value = first.value.posts; hasMore.value = first.value.hasMore; total.value = first.value.total } else { failed.value = true }
 
 function pick(key: string) {
   board.value = key
@@ -83,6 +86,11 @@ const current = computed(() => (board.value === 'all' ? null : boardMap[board.va
         <span aria-hidden="true" class="me-1">{{ b.emoji }}</span>{{ b.label }}
       </button>
     </div>
+
+    <NuxtLink to="/questions" class="mt-3 flex min-h-11 items-center justify-between rounded-2xl bg-primary/5 px-3 text-[0.9375rem] font-bold text-primary active:bg-primary/10">
+      <span><span aria-hidden="true">🙋</span> 질문 모음에서 검색하기</span>
+      <span aria-hidden="true">›</span>
+    </NuxtLink>
 
     <p v-if="business" class="mt-3 rounded-2xl bg-primary/5 px-3 py-2 text-[0.875rem] font-semibold text-primary">
       한 업체의 후기만 보고 있어요.

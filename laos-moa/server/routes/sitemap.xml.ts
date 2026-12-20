@@ -8,7 +8,7 @@ const SITE = 'https://laja.joybox.day'
 const MAX_PER_KIND = 5000 // 사이트맵 한 파일의 한도는 50,000개예요. 종류별로 넉넉히 잘라 둡니다.
 
 // 로그인해야 열리는 화면(예: /advertise)은 넣지 않습니다. 이동(302)하는 주소는 검색 등록 보고서에 오류로 나와요.
-const STATIC_PAGES = ['/', '/guides', '/businesses', '/community', '/exchange']
+const STATIC_PAGES = ['/', '/guides', '/businesses', '/community', '/questions', '/exchange']
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
 // 2026-11-27T01:02:03.000Z → 2026-11-27 (날짜 형식이 아니면 생략)

@@ -97,3 +97,35 @@ export function guideJsonLd(g: Guide): Record<string, unknown> {
     'publisher': { '@type': 'Organization', 'name': '라자', 'url': SITE_URL }
   }
 }
+
+/**
+ * 질문·답변 게시판의 글 한 개를 QAPage 로 만듭니다. 답변(댓글)이 하나도 없으면 만들지 않습니다.
+ * 채택 답변 기능이 없어서 모든 답변을 suggestedAnswer 로 둡니다. 작성자는 화면에 이미 보이는 별명만 씁니다.
+ */
+export function qaPageJsonLd(
+  post: { id: string, title: string, body: string, author: string, createdAt: string },
+  answers: Array<{ body: string, author: string, createdAt: string }>
+): Record<string, unknown> | null {
+  if (!answers.length) return null
+  const url = canonicalUrl(`/community/${encodeURIComponent(post.id)}`)
+  const person = (name: string) => ({ '@type': 'Person', name })
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'QAPage',
+    'mainEntity': {
+      '@type': 'Question',
+      'name': post.title,
+      'text': post.body.slice(0, 1000),
+      'answerCount': answers.length,
+      'dateCreated': post.createdAt,
+      'author': person(post.author),
+      'suggestedAnswer': answers.slice(0, 10).map(a => ({
+        '@type': 'Answer',
+        'text': a.body.slice(0, 1000),
+        'dateCreated': a.createdAt,
+        'author': person(a.author),
+        'url': url
+      }))
+    }
+  }
+}

@@ -27,6 +27,11 @@ const board = computed(() => boardMap[post.value.board])
 const canDelete = computed(() => post.value.mine || data.value!.canModerate)
 
 useCanonical()
+// 질문·답변 글에 답변이 달려 있으면 QAPage 구조화 데이터를 넣습니다. (업체와 이어진 글은 제외)
+const qaLd = post.value.board === 'qna' && !post.value.businessId
+  ? qaPageJsonLd(post.value, data.value!.comments.filter(c => !c.hidden))
+  : null
+if (qaLd) useHead({ script: [{ type: 'application/ld+json', innerHTML: jsonLdScript(qaLd) }] })
 useSeoMeta({
   title: `${post.value.title} · 라자 커뮤니티`,
   description: post.value.body.replace(/\s+/g, ' ').slice(0, 100),
