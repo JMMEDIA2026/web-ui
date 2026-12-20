@@ -39,6 +39,12 @@ async function copy(text: string) {
 }
 
 useCanonical()
+useHead({
+  script: [
+    { type: 'application/ld+json', innerHTML: jsonLdScript(guideJsonLd(guide)) },
+    { type: 'application/ld+json', innerHTML: jsonLdScript(breadcrumbJsonLd([['라자', '/'], ['생활 가이드', '/guides'], [guide.title, `/guides/${guide.slug}`]])) }
+  ]
+})
 useSeoMeta({
   title: `${guide.title} · 라자`,
   description: guide.summary,

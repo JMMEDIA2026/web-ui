@@ -1,5 +1,6 @@
 // 검색 엔진용 주소(대표 주소, canonical)와 구조화 데이터(JSON-LD)를 만드는 공통 코드.
 import type { Business, CategoryKey } from '~/data/businesses'
+import type { Guide } from '~/data/guides'
 import { parseContacts } from '../../shared/utils/contact'
 import { hasCoords } from './business'
 
@@ -64,4 +65,35 @@ export function jsonLdScript(data: unknown): string {
     .replace(/&/g, '\\u0026')
     .replace(/\u2028/g, '\\u2028')
     .replace(/\u2029/g, '\\u2029')
+}
+
+/** 빵부스러기(경로) 구조화 데이터. items 는 위에서부터 [이름, 경로] 순서이고, 마지막이 현재 페이지입니다. */
+export function breadcrumbJsonLd(items: Array<[name: string, path: string]>): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': items.map(([name, path], i) => ({ '@type': 'ListItem', 'position': i + 1, name, 'item': canonicalUrl(path) }))
+  }
+}
+
+/**
+ * 가이드 상세의 구조화 데이터(Article).
+ * 작성일은 따로 기록하지 않으므로 넣지 않고, "내용을 마지막으로 확인한 날"만 수정일(dateModified)로 씁니다.
+ */
+export function guideJsonLd(g: Guide): Record<string, unknown> {
+  const url = canonicalUrl(`/guides/${encodeURIComponent(g.slug)}`)
+  const image = /^https?:\/\//i.test(g.cover) ? g.cover : `${SITE_URL}${g.cover.startsWith('/') ? '' : '/'}${g.cover}`
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    'headline': g.title.slice(0, 110),
+    'description': g.summary,
+    'image': [image],
+    'dateModified': g.checkedOn,
+    'inLanguage': 'ko',
+    'mainEntityOfPage': url,
+    'author': { '@type': 'Organization', 'name': '라자', 'url': SITE_URL },
+    'publisher': { '@type': 'Organization', 'name': '라자', 'url': SITE_URL }
+  }
 }

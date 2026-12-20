@@ -105,7 +105,14 @@ async function copy(text: string) {
 const indexable = !(business.category === 'members' || business.category === 'ktv' || isGoogle)
 if (indexable) useCanonical()
 const jsonLd = indexable ? businessJsonLd(business) : null
-if (jsonLd) useHead({ script: [{ type: 'application/ld+json', innerHTML: jsonLdScript(jsonLd) }] })
+if (jsonLd) {
+  useHead({
+    script: [
+      { type: 'application/ld+json', innerHTML: jsonLdScript(jsonLd) },
+      { type: 'application/ld+json', innerHTML: jsonLdScript(breadcrumbJsonLd([['라자', '/'], ['업체', '/businesses'], [business.name, `/businesses/${business.slug}`]])) }
+    ]
+  })
+}
 
 useSeoMeta({
   title: `${business.name} · 라자`,
