@@ -16,6 +16,7 @@ const adminLinks = [
   { label: '회원', to: '/admin/members', icon: 'i-lucide-users' },
   { label: '배너', to: '/admin/banners', icon: 'i-lucide-images' },
   { label: '커뮤니티', to: '/admin/community', icon: 'i-lucide-messages-square' },
+  { label: '질문 등록', to: '/admin/questions', icon: 'i-lucide-circle-help' },
   { label: '광고 문의', to: '/admin/inquiries', icon: 'i-lucide-inbox' },
   { label: 'AI', to: '/admin/ai', icon: 'i-lucide-sparkles' },
   { label: 'API', to: '/admin/api', icon: 'i-lucide-plug' },
