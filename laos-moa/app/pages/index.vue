@@ -38,14 +38,6 @@ const shortcuts = computed(() => [
   { label: '영화관', emoji: '/emoji/cinema.webp', to: 'https://laovod.joybox.day', external: true }
 ])
 
-// 상단 탭: 같은 사이트 안의 큰 화면으로 가는 링크입니다.
-const tabs = [
-  { label: '홈', to: '/' },
-  { label: '업체', to: '/businesses' },
-  { label: '커뮤니티', to: '/community' },
-  { label: '가이드', to: '/guides' }
-]
-
 // 관리자가 등록한 메인 배너(노출 중인 것만)
 const { data: bannerData } = await useFetch<{ id: string, title: string, linkUrl: string, v: number }[]>('/api/banners', { key: 'banners', default: () => [] })
 const banners = computed(() => bannerData.value ?? [])
@@ -118,31 +110,20 @@ function toTop() {
         </form>
       </div>
 
-      <!-- 탭: 지역 선택 + 큰 화면 바로가기 -->
-      <nav class="no-scrollbar -mx-4 mt-2 flex items-center gap-1.5 overflow-x-auto px-4" aria-label="바로가기 탭">
+      <!-- 지역 선택. 홈·업체·커뮤니티·가이드 이동은 화면 아래 탭이 맡습니다(위아래에 같은 메뉴를 두 번 두지 않아요). -->
+      <div class="mt-2">
         <button
           type="button"
-          class="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-md bg-muted pe-2 ps-3 text-[0.875rem] font-bold text-highlighted"
+          class="inline-flex min-h-11 max-w-full items-center gap-1 rounded-md bg-muted pe-2 ps-3 text-[0.875rem] font-bold text-highlighted"
           aria-haspopup="dialog"
           :aria-label="`지역 선택. 현재 ${region.label}`"
           @click="sheetOpen = true"
         >
           <span aria-hidden="true">📍</span>
-          <span class="max-w-[5.5rem] truncate">{{ region.label }}</span>
-          <AppIcon name="down" class="size-4" />
+          <span class="min-w-0 truncate">{{ region.label }}</span>
+          <AppIcon name="down" class="size-4 shrink-0" />
         </button>
-        
-        <NuxtLink
-          v-for="t in tabs"
-          :key="t.to"
-          :to="t.to"
-          class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md px-2.5 text-[0.9375rem] font-bold"
-          :class="t.to === '/' ? 'bg-inverted text-inverted' : 'text-muted'"
-          :aria-current="t.to === '/' ? 'page' : undefined"
-        >
-          {{ t.label }}
-        </NuxtLink>
-      </nav>
+      </div>
     </header>
 
     <div class="px-4 pt-3">
