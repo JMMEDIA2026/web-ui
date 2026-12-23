@@ -35,7 +35,12 @@ if (str(route.query.region)) regionKey.value = regionByKey(str(route.query.regio
 const selected = ref('')
 const sort = ref('default')
 const bounds = ref<Bounds | null>(null)
-const expanded = ref(false)
+// 처음에는 지도 없이 목록만 보여 줍니다. true = 지도 접힘.
+const expanded = ref(true)
+// 지도는 처음 열 때 한 번만 만듭니다(접어 둔 동안은 지도 코드도 지도 타일도 받지 않아요).
+const mapOpened = ref(false)
+// 지도를 접어 둔 사이 검색·업종이 바뀌었는지. 접힌 지도(높이 0)는 화면에 맞추지 못하므로, 다시 열 때 한 번 맞춥니다.
+let fitOnOpen = false
 const fitToken = ref(0)
 const moved = ref(false)
 const userLoc = ref<{ lat: number, lng: number } | null>(null)
@@ -115,6 +120,9 @@ function resetForNewResults() {
   selected.value = ''
   moved.value = false
   fitToken.value++
+  // 지도를 아직 열지 않았다면, 나중에 열 때 예전 지도 위치가 아니라 이 결과에 맞추게 합니다.
+  if (!mapOpened.value) initialView.value = null
+  else if (expanded.value) fitOnOpen = true
   if (listEl.value) listEl.value.scrollTop = 0
 }
 
@@ -185,9 +193,16 @@ function onLocated(pos: { lat: number, lng: number }) {
 }
 
 function toggleExpanded() {
+  const firstOpen = !mapOpened.value
   expanded.value = !expanded.value
+  if (!expanded.value) mapOpened.value = true
+  if (firstOpen) fitOnOpen = false // 처음 만들 때는 지도가 알아서 현재 결과에 맞춥니다
   nextTick(() => {
     mapRef.value?.invalidate()
+    if (!expanded.value && fitOnOpen && mapRef.value) {
+      fitOnOpen = false
+      fitToken.value++
+    }
     setTimeout(() => mapRef.value?.invalidate(), 260)
   })
 }
@@ -207,6 +222,7 @@ function restore(saved: ExplorerState) {
   sort.value = saved.sort === 'distance' ? 'default' : saved.sort
   bounds.value = saved.bounds
   expanded.value = saved.expanded
+  mapOpened.value = !saved.expanded
   initialView.value = saved.map
   nextTick(() => { if (listEl.value) listEl.value.scrollTop = saved.scroll })
 }
@@ -288,14 +304,16 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <!-- 상단 지도 (목록 크게 보기를 누르면 접힙니다) -->
+    <!-- 상단 지도: 평소에는 접혀 있고 "지도 보기"를 누르면 열립니다. (처음 열 때 높이가 이미 정해져 있도록 높이 애니메이션은 쓰지 않아요) -->
     <div
-      class="relative shrink-0 overflow-hidden bg-muted transition-[height] duration-200"
+      id="biz-map"
+      class="relative shrink-0 overflow-hidden bg-muted"
       :style="{ height: expanded ? '0px' : 'min(240px, 30dvh)' }"
       :inert="expanded"
     >
       <ClientOnly>
         <BusinessMap
+          v-if="mapOpened"
           ref="mapRef"
           :businesses="filtered"
           :selected="selected"
@@ -346,7 +364,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <!-- 결과 수 · 정렬 · 목록 크게 보기 -->
+    <!-- 결과 수 · 정렬 · 지도 보기/숨기기 -->
     <div class="flex shrink-0 items-center justify-between gap-2 border-y border-default bg-default px-4 py-1.5">
       <p class="text-[0.9375rem] font-bold text-highlighted" aria-live="polite">
         결과 <span class="text-primary">{{ filtered.length }}</span>곳
@@ -364,9 +382,9 @@ onBeforeUnmount(() => {
             가까운순
           </option>
         </select>
-        <UButton color="primary" variant="soft" size="md" type="button"  :aria-pressed="expanded" @click="toggleExpanded">
-          <AppIcon :name="expanded ? 'map' : 'list'" class="size-5" />
-          {{ expanded ? '지도 보기' : '목록 크게 보기' }}
+        <UButton color="primary" variant="soft" size="md" type="button"  :aria-expanded="!expanded" aria-controls="biz-map" @click="toggleExpanded">
+          <AppIcon :name="expanded ? 'map' : 'up'" class="size-5" />
+          {{ expanded ? '지도 보기' : '지도 숨기기' }}
         </UButton>
       </div>
     </div>

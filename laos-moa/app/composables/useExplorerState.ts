@@ -10,10 +10,12 @@ export interface ExplorerState {
   bounds: [number, number, number, number] | null
   map: { lat: number, lng: number, zoom: number } | null
   scroll: number
+  /** true면 지도를 접고 목록만 보여 줍니다(처음 들어오면 이 상태) */
   expanded: boolean
 }
 
-const STORAGE_KEY = 'laosmoa:explorer'
+// v2: 지도를 평소에 숨기게 되면서 예전에 저장된 "지도 열림" 상태가 남지 않게 키를 바꿨습니다.
+const STORAGE_KEY = 'laosmoa:explorer:v2'
 
 export const emptyExplorerState = (region: string): ExplorerState => ({
   q: '',
@@ -24,7 +26,7 @@ export const emptyExplorerState = (region: string): ExplorerState => ({
   bounds: null,
   map: null,
   scroll: 0,
-  expanded: false
+  expanded: true
 })
 
 export function useExplorerState() {
