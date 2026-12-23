@@ -96,12 +96,12 @@ function toTop() {
   <div>
     <!-- 상단: 로고 + 파란 테두리 검색창 -->
     <header class="sticky top-0 z-30 bg-default/95 px-4 pb-2 backdrop-blur" style="padding-top: calc(10px + env(safe-area-inset-top, 0px))">
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
         <NuxtLink to="/" class="-ml-1 inline-flex min-h-11 shrink-0 items-center px-1" aria-label="라자 홈">
           <AppLogo :size="30" color="#C2410C" text-class="text-[1.375rem] text-highlighted" />
         </NuxtLink>
         <!-- 검색: 키보드의 검색 동작과 아이콘 버튼은 같은 결과를 실행합니다. -->
-        <form class="relative min-w-0 flex-1" role="search" @submit.prevent="search">
+        <form class="relative min-w-0 flex-1 basis-[11rem]" role="search" @submit.prevent="search">
           <label for="home-search" class="sr-only">업체 검색</label>
           <input
             id="home-search"
@@ -161,10 +161,10 @@ function toTop() {
       </h1>
 
       <!-- 안내 줄: 사장님을 위한 무료 등록 -->
-      <NuxtLink to="/advertise" class="mt-3 flex min-h-12 items-center gap-3 rounded-2xl bg-muted px-3 py-2 active:bg-primary/5">
+      <NuxtLink to="/advertise" class="mt-3 flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl bg-muted px-3 py-2 active:bg-primary/5">
         <span class="shrink-0 rounded-md bg-primary px-2.5 py-1 text-[0.75rem] font-bold text-white">사장님</span>
-        <span class="min-w-0 flex-1 truncate text-[0.9375rem] font-semibold text-highlighted">업체 등록은 무료예요</span>
-        <AppIcon name="next" class="size-5 shrink-0 text-muted" />
+        <span class="min-w-[9rem] flex-1 text-[0.9375rem] font-semibold leading-snug text-highlighted">업체 등록은 무료예요</span>
+        <AppIcon name="next" class="ms-auto size-5 shrink-0 text-muted" />
       </NuxtLink>
 
       <!-- 주요 카테고리 -->

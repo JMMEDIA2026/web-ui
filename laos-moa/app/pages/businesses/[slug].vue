@@ -144,8 +144,8 @@ const actionCount = locked ? 1 : [!!directions, !!contact, isGoogle ? !!googleOp
     <p v-if="business.photoCredits?.length && business.photos?.length" class="px-4 pt-2 text-[0.75rem] leading-snug text-muted sm:px-5">
       사진 출처: Google 지도<template v-if="creditNames.length"> · {{ creditNames.join(', ') }}</template>
     </p>
-    <img v-else-if="business.category !== 'ktv'" :src="`/images/categories/${business.category}.jpg`" :alt="`${category?.label} 업종 대표 이미지`" width="1200" height="675" class="aspect-video w-full object-cover">
-    <div v-else class="grid aspect-video w-full place-items-center bg-tone-sun">
+    <img v-if="!business.photos?.length && business.category !== 'ktv'" :src="`/images/categories/${business.category}.jpg`" :alt="`${category?.label} 업종 대표 이미지`" width="1200" height="675" class="aspect-video w-full object-cover">
+    <div v-else-if="!business.photos?.length" class="grid aspect-video w-full place-items-center bg-tone-sun">
       <img :src="category?.emoji" alt="" class="size-28">
     </div>
 
