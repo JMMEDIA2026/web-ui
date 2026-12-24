@@ -901,6 +901,19 @@ const cityGuides: Guide[] = [
       "가장 큰 볼거리는 도시 남쪽 29km의 꽝시 폭포와 푸시 언덕이에요",
       "새벽 탁발은 조용히 거리를 두고 보는 것이 예절이에요"
     ],
+    "linkGroups": [
+      {
+        "emoji": "🗺️",
+        "title": "하루 코스로 둘러보기",
+        "items": [
+          {
+            "slug": "luang-prabang-day",
+            "label": "루앙프라방 하루 코스",
+            "note": "새벽 탁발부터 강변 저녁까지, 걸어서 이어지는 순서"
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "emoji": "🏯",
@@ -959,6 +972,153 @@ const cityGuides: Guide[] = [
       }
     ],
     "checkedOn": "2026-12-05"
+  },
+  {
+    "slug": "luang-prabang-day",
+    "icon": "i-lucide-castle",
+    "title": "루앙프라방 하루 코스",
+    "summary": "새벽 탁발부터 왕궁 박물관, 푸시 언덕, 강변 저녁까지 하루에 둘러보는 순서를 정리했어요.",
+    "emoji": "/emoji/luang-prabang.webp",
+    "tone": "peach",
+    "cover": "/images/places/luang-prabang-cover.jpg",
+    "coverCredit": {
+      "author": "Jakub Hałun",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20171111_Luang_Prabang_1466_DxO.jpg"
+    },
+    "gallery": [
+      {
+        "src": "/images/places/luang-prabang-2.webp",
+        "alt": "하우 파방 사원",
+        "caption": "하우 파방(Haw Pha Bang) 사원",
+        "credit": {
+          "author": "Jakub Hałun",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:20171111_Haw_Pha_Bang_Temple_Luang_Prabang_1329_DxO.jpg"
+        }
+      },
+      {
+        "src": "/images/places/luang-prabang-1.webp",
+        "alt": "꽝시 폭포의 에메랄드빛 물",
+        "caption": "꽝시 폭포",
+        "credit": {
+          "author": "Balon Greyjoy",
+          "license": "Public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/File:20191212_Kuang_Si_Falls_cascading_falls-1.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:20191212_Kuang_Si_Falls_cascading_falls-1.jpg"
+        }
+      }
+    ],
+    "keyPoints": [
+      "구시가는 길이 1.5km, 폭 500m라 하루 일정 대부분을 걸어서 이어 갈 수 있어요",
+      "새벽 탁발은 05:00~06:00에 있고, 조용히 멀리서 지켜보는 것이 예절이에요",
+      "꽝시 폭포는 시내에서 29km라 반나절이 따로 필요해요. 하루 일정에 넣을지 먼저 정하세요"
+    ],
+    "linkGroups": [
+      {
+        "emoji": "📚",
+        "title": "함께 보면 좋은 가이드",
+        "items": [
+          {
+            "slug": "luang-prabang",
+            "label": "루앙프라방 여행 정보",
+            "note": "가는 방법·교통·먹거리"
+          },
+          {
+            "slug": "north-laos",
+            "label": "북부 라오스 한눈에 보기",
+            "note": "도시 사이 이동 경로와 요금"
+          },
+          {
+            "slug": "prices",
+            "label": "물가",
+            "note": "여행 경비 가늠하기"
+          },
+          {
+            "slug": "health",
+            "label": "건강·병원",
+            "note": "아플 때 대처"
+          }
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "emoji": "🌄",
+        "title": "새벽 — 탁발 지켜보기",
+        "items": [
+          "탁발(새벽 공양)은 매일 05:00~06:00에 스님들이 거리에서 쌀 공양을 받는 의식이에요.",
+          "참여하려면 음식을 직접 준비하세요. 일부 상인이 오래되거나 상한 음식을 팔아 스님들이 아픈 적도 있다고 해요.",
+          "사진을 마구 찍거나 가까이 서서 플래시를 터뜨리지 말고, 멀리서 조용히 지켜보세요."
+        ]
+      },
+      {
+        "emoji": "🥖",
+        "title": "아침 — 시장 노점",
+        "items": [
+          "시장 노점에서 바게트, 크레페, 팬케이크를 값싸게 먹을 수 있어요.",
+          "탁발을 본 뒤라면 일찍 문 여는 노점에서 가볍게 먹고 숙소에서 잠깐 쉬었다 나오는 것도 좋아요."
+        ]
+      },
+      {
+        "emoji": "🏛️",
+        "title": "오전 — 왕궁 박물관과 사원",
+        "items": [
+          "왕궁 박물관(하우캄)은 08:00~11:30, 13:30~16:00에 열어요. 점심시간에는 닫으니 오전 안에 가는 것이 좋아요.",
+          "사진·영상 촬영과 가방, 신발은 들고 들어갈 수 없고 보관함이 있어요.",
+          "구시가는 길이 1.5km, 폭 500m라 걸어서 충분해요. 사원은 걷다가 마주치는 곳을 편하게 들러 보세요."
+        ]
+      },
+      {
+        "emoji": "⛰️",
+        "title": "오후 — 푸시 언덕",
+        "items": [
+          "푸시 언덕은 걸어서만 오를 수 있고, 올라가면 도시와 강이 한눈에 보여요.",
+          "더운 시간은 피하고, 물을 챙겨 가세요. 2월 말~4월에는 화전 농업 연기로 하늘이 뿌옇고 눈과 목이 불편할 수 있어요."
+        ]
+      },
+      {
+        "emoji": "🍽️",
+        "title": "저녁 — 강변에서 먹기",
+        "items": [
+          "큰길의 식당은 고급 여행자 위주이고, 더 현지다운 가게는 메콩강변에서 찾을 수 있어요.",
+          "가게마다 음식 값 차이가 크니 먼저 가격을 물어보세요. 맥주 라오는 큰 병 45,000낍, 작은 병 35,000낍 안팎이에요.",
+          "카이팬은 메콩강 김을 말려 참깨와 고추로 맛을 낸 간식이에요. 날것이 아니라 기름에 살짝 튀겨 먹어야 맛있어요.",
+          "어람은 허브와 향신료(사칸)를 넣은 순한 돼지고기 스튜로, 얼얼한 향이 특징이에요."
+        ]
+      },
+      {
+        "emoji": "💦",
+        "title": "하루 더 있다면 — 꽝시 폭포",
+        "items": [
+          "꽝시 폭포는 시내에서 남쪽으로 29km, 차로 약 45분이에요. 반나절은 잡으세요.",
+          "석회암 계단을 따라 물이 흘러내리고, 폭우 뒤에는 물이 갈색이 되기도 해요. 수영할 수 있는 웅덩이가 세 곳 있어요.",
+          "그린 버스는 편도 45,000낍, 왕복 90,000낍이에요(2025년 10월 기준)."
+        ]
+      },
+      {
+        "emoji": "⏱️",
+        "title": "하루 일정표 (예시)",
+        "items": [
+          "05:00~06:00: 탁발을 멀리서 지켜보기",
+          "아침: 시장 노점에서 가벼운 식사",
+          "오전: 왕궁 박물관(11:30 전에 나오기)과 구시가 산책",
+          "오후: 푸시 언덕",
+          "저녁: 메콩강변에서 식사",
+          "꽝시 폭포를 넣으려면 오전~낮을 폭포에 쓰고 푸시 언덕은 다음 날로 미루세요."
+        ]
+      }
+    ],
+    "warning": "이 글의 시간·요금은 자료 기준이라 바뀔 수 있어요. 문 닫는 날이나 행사로 시간이 달라지기도 하니 가기 전에 현지에서 확인하세요. 스쿠터 사고가 관광객 사이에서 많아요. 운전 경험이 없다면 빌리지 마세요.",
+    "sources": [
+      {
+        "label": "위키보야지 \"Luang Prabang\" (CC BY-SA 4.0)를 번역·요약한 글이에요. 같은 조건(CC BY-SA 4.0)으로 이용할 수 있어요",
+        "url": "https://en.wikivoyage.org/wiki/Luang_Prabang"
+      }
+    ],
+    "checkedOn": "2026-12-24"
   },
   {
     "slug": "vang-vieng",
