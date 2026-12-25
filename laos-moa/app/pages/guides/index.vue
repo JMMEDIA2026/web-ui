@@ -15,6 +15,22 @@ const shown = computed(() => {
   if (!term) return guides
   return guides.filter(g => `${g.title} ${g.summary} ${g.keyPoints.join(' ')} ${g.sections.map(x => `${x.title} ${x.items.join(' ')}`).join(' ')}`.toLowerCase().includes(term))
 })
+
+// '○○-day'로 끝나는 가이드는 도시별 하루 코스입니다. 검색하지 않을 때는 따로 묶어 맨 위에 보여 줍니다.
+const isCourse = (slug: string) => slug.endsWith('-day')
+
+interface Group { key: string, title: string, note: string, items: typeof guides }
+
+const groups = computed<Group[]>(() => {
+  if (q.value.trim()) return [{ key: 'result', title: '', note: '', items: shown.value }]
+  const courses = guides.filter(g => isCourse(g.slug))
+  const rest = guides.filter(g => !isCourse(g.slug))
+  if (!courses.length) return [{ key: 'all', title: '', note: '', items: rest }]
+  return [
+    { key: 'course', title: '하루 코스', note: '도시별로 하루에 둘러보는 순서예요', items: courses },
+    { key: 'all', title: '생활·지역 가이드', note: '', items: rest }
+  ]
+})
 </script>
 
 <template>
@@ -38,20 +54,32 @@ const shown = computed(() => {
       가이드 {{ shown.length }}개
     </p>
 
-    <ul v-if="shown.length" class="rows card mt-2 overflow-hidden">
-      <li v-for="g in shown" :key="g.slug">
-        <NuxtLink :to="`/guides/${g.slug}`" class="flex min-h-[72px] items-center gap-3 px-4 py-3 active:bg-primary/10">
-          <span class="grid size-12 shrink-0 place-items-center rounded-lg bg-primary/5">
-            <img :src="g.emoji" alt="" width="36" height="36" class="size-9 object-contain" loading="lazy">
-          </span>
-          <span class="min-w-0 flex-1">
-            <span class="block text-[1rem] font-bold text-highlighted">{{ g.title }}</span>
-            <span class="block text-[0.875rem] leading-snug text-muted">{{ g.summary }}</span>
-          </span>
-          <AppIcon name="next" class="size-5 shrink-0 text-muted" />
-        </NuxtLink>
-      </li>
-    </ul>
+    <template v-if="shown.length">
+      <section v-for="grp in groups" :key="grp.key" class="mt-4 first:mt-2" :aria-labelledby="grp.title ? `grp-${grp.key}` : undefined">
+        <div v-if="grp.title" class="px-1">
+          <h2 :id="`grp-${grp.key}`" class="text-[1.125rem] font-extrabold text-highlighted">
+            {{ grp.title }}
+          </h2>
+          <p v-if="grp.note" class="text-[0.875rem] text-muted">
+            {{ grp.note }}
+          </p>
+        </div>
+        <ul class="rows card overflow-hidden" :class="grp.title ? 'mt-2' : ''">
+          <li v-for="g in grp.items" :key="g.slug">
+            <NuxtLink :to="`/guides/${g.slug}`" class="flex min-h-[72px] items-center gap-3 px-4 py-3 active:bg-primary/10">
+              <span class="grid size-12 shrink-0 place-items-center rounded-lg bg-primary/5">
+                <img :src="g.emoji" alt="" width="36" height="36" class="size-9 object-contain" loading="lazy">
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-[1rem] font-bold text-highlighted">{{ g.title }}</span>
+                <span class="block text-[0.875rem] leading-snug text-muted">{{ g.summary }}</span>
+              </span>
+              <AppIcon name="next" class="size-5 shrink-0 text-muted" />
+            </NuxtLink>
+          </li>
+        </ul>
+      </section>
+    </template>
     <div v-else class="card mt-2 p-6 text-center">
       <p class="font-bold text-highlighted">
         “{{ q.trim() }}” 가이드가 없어요
