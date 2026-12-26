@@ -15,9 +15,18 @@ export default defineEventHandler(async (event) => {
     const rows = await db.prepare('SELECT status, COUNT(*) AS n FROM google_places GROUP BY status').all<{ status: keyof typeof counts, n: number }>()
     for (const r of rows.results) if (r.status in counts) counts[r.status] = r.n
     const cutoff = new Date(Date.now() - GOOGLE_STALE_DAYS * 86400 * 1000).toISOString()
-    stale = (await db.prepare("SELECT COUNT(*) AS n FROM google_places WHERE fetched_at < ? AND status != 'hidden'").bind(cutoff).first<{ n: number }>())?.n ?? 0
+    // 갱신 기한은 구글 업체에만 있어요(OSM 업체 제외). 015-osm-source.sql 을 아직 안 적용했으면 전부 구글 업체로 봅니다.
+    stale = (await db.prepare("SELECT COUNT(*) AS n FROM google_places WHERE source = 'google' AND fetched_at < ? AND status != 'hidden'").bind(cutoff).first<{ n: number }>().catch(() => null))?.n
+      ?? (await db.prepare("SELECT COUNT(*) AS n FROM google_places WHERE fetched_at < ? AND status != 'hidden'").bind(cutoff).first<{ n: number }>())?.n ?? 0
   } catch {
     tableReady = false
+  }
+  // OSM 업체를 담을 열(015-osm-source.sql)이 있는지, OSM 업체가 몇 곳인지
+  const osm = { ready: true, total: 0 }
+  try {
+    osm.total = (await db.prepare("SELECT COUNT(*) AS n FROM google_places WHERE source = 'osm'").first<{ n: number }>())?.n ?? 0
+  } catch {
+    osm.ready = false
   }
   try {
     photos.saved = (await db.prepare('SELECT COUNT(*) AS n FROM google_photos').first<{ n: number }>())?.n ?? 0
@@ -45,6 +54,7 @@ export default defineEventHandler(async (event) => {
     counts,
     stale,
     photos,
-    linked
+    linked,
+    osm
   }
 })

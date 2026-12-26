@@ -18,10 +18,10 @@ export default defineEventHandler(async (event) => {
   if (!config.enabled) throw createError({ statusCode: 503, statusMessage: '구글 연동이 꺼져 있어요' })
   if (!config.apiKey) throw createError({ statusCode: 400, statusMessage: '먼저 API 키를 저장해 주세요' })
 
-  const where = body.scope === 'approved' ? "photos_at = '' AND status = 'approved'" : "photos_at = ''"
+  const where = body.scope === 'approved' ? "source = 'google' AND photos_at = '' AND status = 'approved'" : "source = 'google' AND photos_at = ''"
   const targets = body.ids
     ? (await db
-        .prepare(`SELECT id, place_id FROM google_places WHERE id IN (${body.ids.map(() => '?').join(',')})`)
+        .prepare(`SELECT id, place_id FROM google_places WHERE source = 'google' AND id IN (${body.ids.map(() => '?').join(',')})`)
         .bind(...body.ids)
         .all<{ id: string, place_id: string }>()).results
     : (await db

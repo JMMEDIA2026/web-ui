@@ -14,8 +14,8 @@ export default defineEventHandler(async (event) => {
 
   const cutoff = new Date(Date.now() - GOOGLE_STALE_DAYS * 86400 * 1000).toISOString()
   const targets = body.ids
-    ? (await db.prepare(`SELECT id, place_id FROM google_places WHERE id IN (${body.ids.map(() => '?').join(',')})`).bind(...body.ids).all<{ id: string, place_id: string }>()).results
-    : (await db.prepare("SELECT id, place_id FROM google_places WHERE fetched_at < ? AND status != 'hidden' ORDER BY fetched_at LIMIT 20").bind(cutoff).all<{ id: string, place_id: string }>()).results
+    ? (await db.prepare(`SELECT id, place_id FROM google_places WHERE source = 'google' AND id IN (${body.ids.map(() => '?').join(',')})`).bind(...body.ids).all<{ id: string, place_id: string }>()).results
+    : (await db.prepare("SELECT id, place_id FROM google_places WHERE source = 'google' AND fetched_at < ? AND status != 'hidden' ORDER BY fetched_at LIMIT 20").bind(cutoff).all<{ id: string, place_id: string }>()).results
 
   let refreshed = 0
   let closed = 0

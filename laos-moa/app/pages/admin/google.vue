@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { categories } from '~/data/businesses'
+import { hoursKo } from '../../../shared/utils/osm'
 
 definePageMeta({ layout: 'admin', middleware: 'admin-auth' })
-useSeoMeta({ title: '구글 업체 관리 · 라자 관리자' })
+useSeoMeta({ title: '구글·OSM 업체 관리 · 라자 관리자' })
 
 interface Summary {
   configured: boolean
@@ -16,10 +17,17 @@ interface Summary {
   stale: number
   photos: { saved: number, places: number, none: number, pending: number, pendingApproved: number }
   linked: number
+  /** OpenStreetMap 업체: 015-osm-source.sql 적용 여부와 가져온 수 */
+  osm?: { ready: boolean, total: number }
 }
 interface Place {
   id: string
   placeId: string
+  /** 가져온 곳: google(구글 지도) / osm(OpenStreetMap) */
+  source: 'google' | 'osm'
+  hours: string
+  /** OSM 업체와 이름이 같은 기존 업체(중복 공개 방지용 표시) */
+  duplicateOf: { kind: 'business' | 'google', name: string } | null
   name: string
   category: string
   area: string
@@ -249,7 +257,9 @@ async function importPhotos() {
 
 // 고른 업체의 사진만 받기(이미 받은 업체는 새로 받아 바꿉니다)
 async function fetchPhotosFor() {
-  const ids = [...selected.value]
+  // 구글 업체만 사진을 받을 수 있어요(OSM 업체는 제외).
+  const ids = [...selected.value].filter(id => places.value.find(p => p.id === id)?.source !== 'osm')
+  if (selected.value.size && !ids.length) { toast.add({ title: 'OSM 업체는 구글에서 사진을 받을 수 없어요. 우리 업체로 등록한 뒤 업체 관리에서 사진을 올려 주세요', color: 'warning' }); return }
   if (!ids.length || photoRunning.value) return
   const redo = places.value.filter(p => selected.value.has(p.id) && p.photoState === 'saved').length
   if (!confirm(
@@ -295,6 +305,16 @@ const statusTabs = [
   { key: 'hidden', label: '숨김' }
 ] as const
 const statusFilter = ref<(typeof statusTabs)[number]['key']>('pending')
+// 가져온 곳으로 나눠 보기: 전체 / 구글 지도 / OpenStreetMap
+const sourceTabs = [
+  { key: 'all', label: '전체' },
+  { key: 'google', label: '구글 지도' },
+  { key: 'osm', label: 'OpenStreetMap' }
+] as const
+const sourceFilter = ref<(typeof sourceTabs)[number]['key']>('all')
+const inSource = (p: Place) => sourceFilter.value === 'all' || p.source === sourceFilter.value
+const sourceCount = (k: string) => k === 'all' ? places.value.length : places.value.filter(p => p.source === k).length
+const statusCount = (k: string) => places.value.filter(p => inSource(p) && (k === 'all' || p.status === k)).length
 const categoryFilter = ref('')
 const term = ref('')
 const selected = ref<Set<string>>(new Set())
@@ -364,14 +384,15 @@ async function linkBusiness(p: Place, businessId: string) {
 const filtered = computed(() => {
   const t = term.value.trim().toLowerCase()
   return places.value.filter(p =>
-    (statusFilter.value === 'all' || p.status === statusFilter.value)
+    inSource(p)
+    && (statusFilter.value === 'all' || p.status === statusFilter.value)
     && (photoFilter.value === 'all' || p.photoState === photoFilter.value)
     && (!categoryFilter.value || p.category === categoryFilter.value)
     && (!t || `${p.name} ${p.address}`.toLowerCase().includes(t))
   )
 })
 
-watch([statusFilter, photoFilter, categoryFilter, term], () => { selected.value = new Set() })
+watch([sourceFilter, statusFilter, photoFilter, categoryFilter, term], () => { selected.value = new Set() })
 
 const allChecked = computed(() => filtered.value.length > 0 && filtered.value.every(p => selected.value.has(p.id)))
 function toggleAll() {
@@ -456,7 +477,9 @@ async function refreshStale() {
 }
 
 async function refreshSelected() {
-  const ids = [...selected.value].slice(0, 20)
+  // 구글 업체만 구글에서 갱신할 수 있어요(OSM 업체는 "OpenStreetMap에서 가져오기"를 다시 누르면 갱신돼요).
+  const ids = [...selected.value].filter(id => places.value.find(p => p.id === id)?.source !== 'osm').slice(0, 20)
+  if (selected.value.size && !ids.length) { toast.add({ title: 'OSM 업체는 위의 "OpenStreetMap에서 가져오기"를 다시 누르면 갱신돼요', color: 'warning' }); return }
   if (!ids.length) return
   busy.value = true
   try {
@@ -470,16 +493,23 @@ async function refreshSelected() {
   }
 }
 
+// OSM 가져오기가 끝나면 방금 들어온 "검토 대기" OSM 업체가 바로 보이게 합니다.
+async function afterOsmImport() {
+  await Promise.all([loadSummary(), loadPlaces()])
+  sourceFilter.value = 'osm'
+  statusFilter.value = 'pending'
+}
+
 const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', { timeZone: 'Asia/Vientiane', month: 'numeric', day: 'numeric' }) : '-'
 </script>
 
 <template>
   <UContainer class="py-8">
     <h1 class="text-2xl font-extrabold text-highlighted">
-      구글 업체 관리
+      구글·OSM 업체 관리
     </h1>
     <p class="mt-1 text-sm text-muted">
-      구글 지도(Places API)에서 업체를 가져와 검토한 뒤 공개합니다. 구글 업체는 예약을 받지 않고, 평점과 후기는 구글 것을 그대로 보여 줘요.
+      구글 지도(Places API)와 OpenStreetMap(OSM)에서 업체를 가져와 검토한 뒤 공개합니다. OSM은 무료이고 지도에 핀이 찍혀요. 구글 업체는 예약을 받지 않고, 평점과 후기는 구글 것을 그대로 보여 줘요.
     </p>
 
     <p v-if="loading" class="mt-6 text-muted" role="status">
@@ -664,6 +694,8 @@ const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', 
         </section>
       </div>
 
+      <AdminOsmImport :ready="summary.osm?.ready ?? false" :total="summary.osm?.total ?? 0" @done="afterOsmImport" />
+
       <!-- 가져온 업체 -->
       <section class="mt-8" aria-labelledby="g-list">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -673,7 +705,21 @@ const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', 
           <UButton size="sm" variant="outline" icon="i-lucide-refresh-cw" label="갱신 기한 지난 업체 갱신" :loading="refreshing" :disabled="!summary.configured || !summary.stale" @click="refreshStale" />
         </div>
 
-        <div class="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="상태 고르기">
+        <div class="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="가져온 곳 고르기">
+          <button
+            v-for="t in sourceTabs"
+            :key="t.key"
+            type="button"
+            class="inline-flex min-h-10 items-center border px-3 text-sm font-bold"
+            :class="sourceFilter === t.key ? 'border-primary bg-primary text-white' : 'border-default bg-default text-muted'"
+            :aria-pressed="sourceFilter === t.key"
+            @click="sourceFilter = t.key"
+          >
+            {{ t.label }}
+            <span class="ms-1 text-xs font-normal">{{ sourceCount(t.key) }}</span>
+          </button>
+        </div>
+        <div class="mt-2 flex flex-wrap items-center gap-2" role="group" aria-label="상태 고르기">
           <button
             v-for="t in statusTabs"
             :key="t.key"
@@ -684,7 +730,7 @@ const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', 
             @click="statusFilter = t.key"
           >
             {{ t.label }}
-            <span class="ms-1 text-xs font-normal">{{ t.key === 'all' ? places.length : summary.counts[t.key] }}</span>
+            <span class="ms-1 text-xs font-normal">{{ statusCount(t.key) }}</span>
           </button>
         </div>
         <div class="mt-2 flex flex-wrap items-center gap-2" role="group" aria-label="사진 상태 고르기">
@@ -768,12 +814,22 @@ const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', 
                 <td class="max-w-80 p-3">
                   <p class="font-bold text-highlighted">
                     {{ p.name }}
+                    <span v-if="p.source === 'osm'" class="ms-1 rounded-md bg-muted px-1.5 py-0.5 align-middle text-[0.6875rem] font-bold text-muted">OSM</span>
                   </p>
                   <p class="mt-0.5 text-xs text-muted">
                     {{ p.address || '주소 없음' }}
                   </p>
-                  <a v-if="p.mapsUrl" :href="p.mapsUrl" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-primary underline underline-offset-2">구글 지도에서 보기</a>
-                  <span class="ms-2 text-xs font-bold" :class="p.photoState === 'saved' ? 'text-success' : p.photoState === 'none' ? 'text-muted' : 'text-warning'">{{ photoStateLabel[p.photoState] }}<template v-if="p.photoState === 'saved'"> {{ p.photoCount }}장</template></span>
+                  <p v-if="p.source === 'osm' && p.hours" class="mt-0.5 text-xs text-muted">
+                    영업시간 {{ hoursKo(p.hours) }}<template v-if="p.phone"> · {{ p.phone }}</template>
+                  </p>
+                  <p v-else-if="p.source === 'osm' && p.phone" class="mt-0.5 text-xs text-muted">
+                    {{ p.phone }}
+                  </p>
+                  <p v-if="p.duplicateOf" class="mt-1 text-xs font-bold text-warning">
+                    ⚠️ 이름이 같은 {{ p.duplicateOf.kind === 'business' ? '우리 업체' : '구글 업체' }}가 있어요: {{ p.duplicateOf.name }}
+                  </p>
+                  <a v-if="p.mapsUrl" :href="p.mapsUrl" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-primary underline underline-offset-2">{{ p.source === 'osm' ? 'OpenStreetMap에서 보기' : '구글 지도에서 보기' }}</a>
+                  <span v-if="p.source !== 'osm'" class="ms-2 text-xs font-bold" :class="p.photoState === 'saved' ? 'text-success' : p.photoState === 'none' ? 'text-muted' : 'text-warning'">{{ photoStateLabel[p.photoState] }}<template v-if="p.photoState === 'saved'"> {{ p.photoCount }}장</template></span>
                   <label class="mt-1.5 flex items-center gap-1 text-xs text-muted">
                     <span class="shrink-0">연결 업체</span>
                     <select class="field w-auto max-w-44 text-xs" :value="p.businessId" :aria-label="`${p.name} 연결 업체`" :disabled="busy" @change="linkBusiness(p, ($event.target as HTMLSelectElement).value)">
@@ -832,6 +888,10 @@ const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', 
           <li>구글 사진은 약관상 저장이 허용되지 않지만 운영자의 결정으로 DB에 저장해요. 사진마다 올린 사람을 "사진 출처"로 보여 주고, "구글 사진 모두 지우기"로 언제든 되돌릴 수 있어요.</li>
           <li>구글 정책에 따라 구글 정보는 {{ summary.staleDays }}일 안에 갱신해야 해요. 지나면 사이트에서 숨겨지니 한 달에 한 번 "갱신"을 눌러 주세요.</li>
           <li>구글 업체는 지도에 핀을 찍지 않고 주소와 구글 지도 링크로만 안내해요. (구글 데이터는 구글 지도가 아닌 지도에 올릴 수 없어요)</li>
+          <li>OpenStreetMap(OSM) 업체는 <b>무료</b>이고 지도에 핀이 찍혀요. 대신 전화번호가 있는 곳이 약 20%, 영업시간이 있는 곳이 약 20%뿐이에요. 사진·평점은 없어요.</li>
+          <li>OSM 업체는 "우리 업체로 등록"하면 좌표와 영업시간도 함께 복사돼요. 그 뒤 소개글·사진을 채워 공개하면 예약도 받을 수 있어요.</li>
+          <li>OSM 자료는 출처 표기(© OpenStreetMap contributors)가 필수예요. 업체 상세 화면에 이미 적혀 있어요. OSM 업체는 검색에 나가지 않고 외부 API(/api/v1)로도 내보내지 않아요.</li>
+          <li>OSM 업체를 다시 가져오면 주소·좌표·전화·영업시간만 갱신돼요. 이름·분류·지역·공개 상태는 그대로 두니 안심하고 다시 눌러도 돼요. 이름이 같은 업체가 이미 있으면 ⚠️ 표시가 떠요.</li>
           <li>공개 전에 업종이 맞는지, 폐업·성인 업소가 섞이지 않았는지 꼭 확인해 주세요. 회원전용·KTV 분류는 구글에서 가져올 수 없어요.</li>
         </ul>
       </section>

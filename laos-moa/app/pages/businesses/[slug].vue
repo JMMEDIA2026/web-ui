@@ -33,13 +33,20 @@ const contact = contactAction(business.contact)
 const contacts = parseContacts(business.contact)
 const firstType = contacts[0]?.type ?? 'etc'
 
+// 가져온 업체: 구글 지도(google)는 평점·후기를 구글에서 불러오고, OpenStreetMap(osm)은 좌표·영업시간만 있어요. 둘 다 예약을 받지 않습니다.
+const isGoogle = business.source === 'google'
+const isOsm = business.source === 'osm'
+const isExternal = isGoogle || isOsm
+
 // 구글 지도(API 키 없이 쓰는 삽입 지도와 링크)
 const embedUrl = located
   ? `https://www.google.com/maps?q=${business.lat},${business.lng}&z=17&output=embed&hl=ko`
   : business.address
     ? `https://www.google.com/maps?q=${encodeURIComponent(business.address)}&z=16&output=embed&hl=ko`
     : ''
-const googleOpenUrl = /^https:\/\//i.test(business.mapUrl ?? '')
+// OSM 업체의 mapUrl 은 OpenStreetMap 페이지 주소라서 구글 지도 링크로는 쓰지 않고 좌표로 만듭니다.
+const osmUrl = isOsm && /^https:\/\/www\.openstreetmap\.org\//.test(business.mapUrl ?? '') ? business.mapUrl! : ''
+const googleOpenUrl = !isOsm && /^https:\/\//i.test(business.mapUrl ?? '')
   ? business.mapUrl!
   : located
     ? `https://www.google.com/maps/search/?api=1&query=${business.lat},${business.lng}`
@@ -47,8 +54,7 @@ const googleOpenUrl = /^https:\/\//i.test(business.mapUrl ?? '')
       ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(business.address)}`
       : ''
 
-// 구글 지도에서 가져온 업체: 예약을 받지 않고, 평점·후기는 구글에서 그때그때 불러옵니다.
-const isGoogle = business.source === 'google'
+// 구글 지도에서 가져온 업체: 평점·후기는 구글에서 그때그때 불러옵니다.
 // 우리 업체에 구글 업체를 연결해 둔 경우에도 구글 평점·후기를 보여 줍니다(예약은 그대로 받아요).
 const googleId = isGoogle ? business.slug : (business.googleId ?? '')
 const hasGoogle = !!googleId
@@ -76,8 +82,8 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n)
 const googleReviewsUrl = computed(() => (isGoogle ? googleOpenUrl : '') || live.value?.mapsUrl || '')
 const creditNames = [...new Set((business.photoCredits ?? []).filter(Boolean))]
 
-// 이 업체에 달린 후기 개수 (구글 업체는 라자 후기를 받지 않아요)
-const { data: reviewData } = isGoogle
+// 이 업체에 달린 후기 개수 (가져온 업체는 라자 후기를 받지 않아요)
+const { data: reviewData } = isExternal
   ? { data: ref({ total: 0 }) }
   : await useFetch<{ total: number }>('/api/community/posts', { key: `reviews-${business.slug}`, headers: useRequestHeaders(['cookie']), query: { board: 'review', business: business.slug, limit: 1 }, default: () => ({ total: 0 }) })
 const reviewCount = computed(() => reviewData.value?.total ?? 0)
@@ -101,8 +107,8 @@ async function copy(text: string) {
   }
 }
 
-// 회원전용·KTV·구글에서 가져온 업체는 검색에 나가지 않습니다. (사이트맵에서도 뺍니다)
-const indexable = !(business.category === 'members' || business.category === 'ktv' || isGoogle)
+// 회원전용·KTV·구글/OSM에서 가져온 업체는 검색에 나가지 않습니다. (사이트맵에서도 뺍니다)
+const indexable = !(business.category === 'members' || business.category === 'ktv' || isExternal)
 if (indexable) useCanonical()
 const jsonLd = indexable ? businessJsonLd(business) : null
 if (jsonLd) {
@@ -121,7 +127,7 @@ useSeoMeta({
   ...(business.photos?.length ? { ogImage: `https://laja.joybox.day/api/photos/${business.photos[0]}` } : {})
 })
 
-const actionCount = locked ? 1 : [!!directions, !!contact, isGoogle ? !!googleOpenUrl : true].filter(Boolean).length
+const actionCount = locked ? 1 : [!!directions, !!contact, isGoogle ? !!googleOpenUrl : !isOsm].filter(Boolean).length
 </script>
 
 <template>
@@ -226,6 +232,10 @@ const actionCount = locked ? 1 : [!!directions, !!contact, isGoogle ? !!googleOp
         <p v-if="isGoogle" class="border-t border-default bg-muted px-4 py-3 text-[0.875rem] leading-relaxed text-muted">
           구글 지도에서 가져온 업체예요. 라자에서는 예약을 받지 않으니 업체에 직접 연락해 주세요.
         </p>
+        <p v-else-if="isOsm" class="border-t border-default bg-muted px-4 py-3 text-[0.875rem] leading-relaxed text-muted">
+          OpenStreetMap에 올라 있는 정보로 만든 업체예요. 라자에서는 예약을 받지 않으니 업체에 직접 연락해 주세요. 전화번호와 영업시간은 오래됐을 수 있어요.
+          <span class="mt-1 block text-[0.8125rem]">자료 출처: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="font-bold text-primary underline underline-offset-2">OpenStreetMap</a> 기여자 (ODbL)</span>
+        </p>
       </section>
 
       <!-- 연락처: 로고 아이콘만 한 줄, 누르면 아이디와 복사 버튼 -->
@@ -302,7 +312,7 @@ const actionCount = locked ? 1 : [!!directions, !!contact, isGoogle ? !!googleOp
         </p>
       </section>
 
-      <section v-if="!isGoogle" class="card mt-3 p-4" aria-labelledby="rv-title">
+      <section v-if="!isExternal" class="card mt-3 p-4" aria-labelledby="rv-title">
         <h2 id="rv-title" class="flex items-center gap-2 text-[1.125rem] font-extrabold text-highlighted">
           <span aria-hidden="true">⭐</span>후기
         </h2>
@@ -335,6 +345,10 @@ const actionCount = locked ? 1 : [!!directions, !!contact, isGoogle ? !!googleOp
             <span aria-hidden="true">🔎</span>
             구글 지도에서 열기
           </a>
+          <a v-if="osmUrl" :href="osmUrl" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-1 font-bold text-primary underline underline-offset-2">
+            <span aria-hidden="true">🗺️</span>
+            OpenStreetMap에서 보기·고치기
+          </a>
           <p class="text-[0.8125rem] leading-snug text-muted">
             지도 위치는 실제와 조금 다를 수 있어요. 방문 전에 업체에 확인해 주세요.
           </p>
@@ -343,10 +357,11 @@ const actionCount = locked ? 1 : [!!directions, !!contact, isGoogle ? !!googleOp
 
       <!-- 정보 확인일과 수정 제안 -->
       <p class="mt-4 text-[0.8125rem] leading-relaxed text-muted">
-        <template v-if="checkedOn"><span aria-hidden="true">🗓️ </span>{{ isGoogle ? '구글에서 불러온 날' : '정보 확인일' }} {{ checkedOn }}. </template>
+        <template v-if="checkedOn"><span aria-hidden="true">🗓️ </span>{{ isGoogle ? '구글에서 불러온 날' : isOsm ? 'OpenStreetMap에서 불러온 날' : '정보 확인일' }} {{ checkedOn }}. </template>
         <template v-if="isGoogle">정보가 다르면 구글 지도에서 수정을 제안할 수 있어요.</template>
+        <template v-else-if="isOsm">정보가 다르면 OpenStreetMap에서 누구나 고칠 수 있어요.</template>
         <template v-else>정보가 다르거나 바뀌었나요?</template>
-        <NuxtLink v-if="!isGoogle" :to="{ path: '/advertise', query: { type: 'correction', company: business.name }, hash: '#inquiry' }" class="inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-2">정보 수정 요청하기</NuxtLink>
+        <NuxtLink v-if="!isExternal" :to="{ path: '/advertise', query: { type: 'correction', company: business.name }, hash: '#inquiry' }" class="inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-2">정보 수정 요청하기</NuxtLink>
       </p>
       </template>
     </div>
@@ -384,7 +399,7 @@ const actionCount = locked ? 1 : [!!directions, !!contact, isGoogle ? !!googleOp
           <span aria-hidden="true">🔎</span>
           구글 지도
         </UButton>
-        <UButton v-else-if="!isGoogle" color="primary" variant="solid" size="lg" class="min-w-0 px-2 text-[0.9375rem]" :to="{ path: '/reserve', query: { business: business.slug } }">
+        <UButton v-else-if="!isExternal" color="primary" variant="solid" size="lg" class="min-w-0 px-2 text-[0.9375rem]" :to="{ path: '/reserve', query: { business: business.slug } }">
           <span aria-hidden="true">📅</span>
           예약 요청
         </UButton>

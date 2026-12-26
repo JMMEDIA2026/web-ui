@@ -234,10 +234,13 @@ CREATE TABLE IF NOT EXISTS google_places (
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL,
   photos_at TEXT NOT NULL DEFAULT '',        -- 사진을 받아 본 시각(빈 값이면 아직 안 받음)
-  business_id TEXT NOT NULL DEFAULT ''       -- 연결한 우리 업체(businesses.id), 빈 값이면 연결 안 함 (013-google-link.sql)
+  business_id TEXT NOT NULL DEFAULT '',      -- 연결한 우리 업체(businesses.id), 빈 값이면 연결 안 함 (013-google-link.sql)
+  source TEXT NOT NULL DEFAULT 'google',     -- 가져온 곳: google(구글 지도) / osm(OpenStreetMap) (015-osm-source.sql)
+  hours TEXT NOT NULL DEFAULT ''             -- 영업시간 원문(OSM의 opening_hours). 구글 업체는 비어 있어요 (015-osm-source.sql)
 );
 CREATE INDEX IF NOT EXISTS idx_google_places_status ON google_places (status, category);
 CREATE INDEX IF NOT EXISTS idx_google_places_business ON google_places (business_id);
+CREATE INDEX IF NOT EXISTS idx_google_places_source ON google_places (source, status);
 
 -- 구글에서 가져온 업체 사진 (012-google-photos.sql)
 CREATE TABLE IF NOT EXISTS google_photos (

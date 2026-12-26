@@ -21,8 +21,8 @@ export interface PublicBusiness {
   photos: string[]
   /** true면 회원 전용 정보가 가려진 상태입니다(이름·사진만 있음). */
   locked?: boolean
-  /** 'google'이면 구글 지도에서 가져온 업체입니다(예약 불가, 평점·후기는 구글 것). */
-  source?: 'google'
+  /** 'google'이면 구글 지도, 'osm'이면 OpenStreetMap에서 가져온 업체입니다(둘 다 예약 불가). 평점·후기는 구글 업체만 있어요. */
+  source?: 'google' | 'osm'
   googleRating?: number | null
   googleRatingCount?: number | null
   /** 구글 사진을 올린 사람(출처 표기). photos와 같은 순서입니다. */

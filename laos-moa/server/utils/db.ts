@@ -14,6 +14,8 @@ export interface D1PreparedStatement {
 }
 export interface D1Database {
   prepare(sql: string): D1PreparedStatement
+  /** 여러 문장을 한 번에(한 번의 DB 호출로) 실행합니다. */
+  batch(statements: D1PreparedStatement[]): Promise<D1Result[]>
 }
 
 // Cloudflare R2 최소 타입 (사진 읽기에 필요한 부분만 정의)
@@ -41,6 +43,8 @@ interface CfEnv {
   MAIL_API_URL?: string
   /** 구글 지도 API 주소. 시험용으로만 바꿉니다. 기본값은 https://places.googleapis.com/v1 */
   GOOGLE_PLACES_BASE?: string
+  /** Overpass(OpenStreetMap) 서버 주소. 시험용으로만 바꿉니다. 없으면 공개 서버 여러 곳에 번갈아 연결해요. */
+  OVERPASS_BASE?: string
 }
 
 export function cfEnv(event: H3Event): CfEnv {

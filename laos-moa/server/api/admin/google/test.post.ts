@@ -13,7 +13,7 @@ export default defineEventHandler(async (event) => {
     const base = r.rawCount > 0 ? '연결됐어요. 구글에서 장소를 받아 왔어요' : '연결됐어요 (검색 결과는 없었어요)'
 
     // 공개 중인 업체가 있으면 한 곳의 후기·영업시간을 실제로 받아 봅니다(후기가 비어 오는 문제를 알아채려고).
-    const sample = await db.prepare("SELECT place_id, rating_count FROM google_places WHERE status = 'approved' ORDER BY COALESCE(rating_count, 0) DESC LIMIT 1")
+    const sample = await db.prepare("SELECT place_id, rating_count FROM google_places WHERE source = 'google' AND status = 'approved' ORDER BY COALESCE(rating_count, 0) DESC LIMIT 1")
       .first<{ place_id: string, rating_count: number | null }>().catch(() => null)
     if (!sample) return { ok: true, message: base }
     try {
@@ -28,7 +28,7 @@ export default defineEventHandler(async (event) => {
           { label: '언어 지정 없이', run: () => placeProbe(event, config.apiKey, sample.place_id, 'none') },
           { label: '영어로', run: () => placeProbe(event, config.apiKey, sample.place_id, 'en') }
         ]
-        const other = await db.prepare("SELECT place_id FROM google_places WHERE status = 'approved' AND place_id != ? ORDER BY COALESCE(rating_count, 0) DESC LIMIT 1")
+        const other = await db.prepare("SELECT place_id FROM google_places WHERE source = 'google' AND status = 'approved' AND place_id != ? ORDER BY COALESCE(rating_count, 0) DESC LIMIT 1")
           .bind(sample.place_id).first<{ place_id: string }>().catch(() => null)
         if (other) tries.push({ label: '다른 업체', run: () => placeProbe(event, config.apiKey, other.place_id, 'ko') })
         // 라오스 밖의 아주 유명한 장소도 한 곳 물어봐서, 라오스 자료만 비는 건지 이 키·프로젝트 전체가 비는 건지 가립니다.

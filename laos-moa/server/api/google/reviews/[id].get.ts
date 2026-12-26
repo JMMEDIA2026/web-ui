@@ -18,7 +18,7 @@ export default defineEventHandler(async (event): Promise<Out> => {
   }
   const db = useDB(event)
   const row = await db
-    .prepare("SELECT place_id FROM google_places WHERE id = ? AND status = 'approved'")
+    .prepare("SELECT place_id FROM google_places WHERE id = ? AND status = 'approved' AND source = 'google'")
     .bind(id)
     .first<{ place_id: string }>()
     .catch(() => null)

@@ -36,7 +36,7 @@ export interface Business {
   /** true면 회원 전용 정보가 가려진 상태입니다. 이름과 사진만 보입니다. */
   locked?: boolean
   /** 'google'이면 구글 지도에서 가져온 업체입니다. 예약을 받지 않고 평점·후기는 구글 것입니다. */
-  source?: 'google'
+  source?: 'google' | 'osm'
   googleRating?: number | null
   googleRatingCount?: number | null
   /** 구글 사진을 올린 사람(출처 표기). photos와 같은 순서입니다. */

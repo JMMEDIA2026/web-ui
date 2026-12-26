@@ -78,6 +78,7 @@
 |---|---|
 | 환율 | ExchangeRate-API (불러오지 못하면 숫자를 보여 주지 않음) |
 | 지도 | OpenStreetMap + Leaflet(목록), 구글 지도 임베드(상세) |
+| 업체 가져오기 | 구글 Places API(New)와 OpenStreetMap Overpass(키 없음, © OpenStreetMap 기여자·ODbL 표기). 둘 다 `google_places` 표에 `source`(google/osm)로 구분해 "검토 대기"로 받음 |
 | 알림 | Slack Incoming Webhook |
 | 글꼴 | Pretendard 계열 시스템 글꼴(웹폰트 끔) |
 
