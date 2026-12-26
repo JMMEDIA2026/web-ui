@@ -7,7 +7,7 @@ export default defineEventHandler(async (event) => {
   const config = await loadGoogleConfig(db)
 
   let tableReady = true
-  const counts = { pending: 0, approved: 0, hidden: 0 }
+  const counts = { pending: 0, review: 0, approved: 0, hidden: 0 }
   let stale = 0
   const photos = { saved: 0, places: 0, none: 0, pending: 0, pendingApproved: 0 }
   let linked = 0
@@ -21,10 +21,12 @@ export default defineEventHandler(async (event) => {
   } catch {
     tableReady = false
   }
-  // OSM 업체를 담을 열(015-osm-source.sql)이 있는지, OSM 업체가 몇 곳인지
+  // OSM 업체를 담을 열(015-osm-source.sql, 016-osm-review.sql)이 있는지, OSM 업체가 몇 곳인지
   const osm = { ready: true, total: 0 }
   try {
     osm.total = (await db.prepare("SELECT COUNT(*) AS n FROM google_places WHERE source = 'osm'").first<{ n: number }>())?.n ?? 0
+    // 필수 검토 이유를 담는 열(016-osm-review.sql)도 있어야 가져오기를 쓸 수 있어요.
+    await db.prepare("SELECT flag FROM google_places LIMIT 1").first()
   } catch {
     osm.ready = false
   }

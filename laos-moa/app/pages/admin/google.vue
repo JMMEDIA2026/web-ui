@@ -13,7 +13,7 @@ interface Summary {
   usedToday: number
   staleDays: number
   tableReady: boolean
-  counts: { pending: number, approved: number, hidden: number }
+  counts: { pending: number, review: number, approved: number, hidden: number }
   stale: number
   photos: { saved: number, places: number, none: number, pending: number, pendingApproved: number }
   linked: number
@@ -36,7 +36,9 @@ interface Place {
   mapsUrl: string
   rating: number | null
   ratingCount: number | null
-  status: 'pending' | 'approved' | 'hidden'
+  status: 'pending' | 'review' | 'approved' | 'hidden'
+  /** 필수 검토로 보낸 이유 */
+  flag: string
   query: string
   fetchedAt: string
   stale: boolean
@@ -300,6 +302,7 @@ async function clearPhotos() {
 // ---------- 목록 관리 ----------
 const statusTabs = [
   { key: 'all', label: '전체' },
+  { key: 'review', label: '필수 검토' },
   { key: 'pending', label: '검토 대기' },
   { key: 'approved', label: '공개' },
   { key: 'hidden', label: '숨김' }
@@ -320,7 +323,7 @@ const term = ref('')
 const selected = ref<Set<string>>(new Set())
 const busy = ref(false)
 
-const statusLabel: Record<string, string> = { pending: '검토 대기', approved: '공개', hidden: '숨김' }
+const statusLabel: Record<string, string> = { pending: '검토 대기', review: '필수 검토', approved: '공개', hidden: '숨김' }
 
 // 사진 상태로 나눠 보기: 받아 둠 / 받아 봤지만 구글에 없음 / 아직 안 받음
 const photoTabs = [
@@ -405,7 +408,7 @@ function toggle(id: string) {
   selected.value = next
 }
 
-async function bulk(action: 'approve' | 'hide' | 'pending' | 'delete') {
+async function bulk(action: 'approve' | 'hide' | 'pending' | 'review' | 'delete') {
   const ids = [...selected.value]
   if (!ids.length) return
   if (action === 'delete' && !confirm(`${ids.length}곳을 목록에서 지울까요? 구글에는 영향이 없고, 다시 가져오면 검토 대기로 돌아와요.`)) return
@@ -494,10 +497,11 @@ async function refreshSelected() {
 }
 
 // OSM 가져오기가 끝나면 방금 들어온 "검토 대기" OSM 업체가 바로 보이게 합니다.
-async function afterOsmImport() {
+async function afterOsmImport(result: { review: number } | null) {
   await Promise.all([loadSummary(), loadPlaces()])
   sourceFilter.value = 'osm'
-  statusFilter.value = 'pending'
+  // "필수 검토"로 간 곳이 있으면 그쪽부터 보여 줍니다(꼭 사람이 확인해야 하는 곳).
+  statusFilter.value = result?.review ? 'review' : 'pending'
 }
 
 const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', { timeZone: 'Asia/Vientiane', month: 'numeric', day: 'numeric' }) : '-'
@@ -522,7 +526,7 @@ const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', 
       </p>
 
       <!-- 현황 -->
-      <section class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5" aria-label="현황">
+      <section class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-6" aria-label="현황">
         <div class="box3d border border-default bg-default p-4">
           <p class="text-xs font-bold text-muted">
             오늘 구글 요청
@@ -537,6 +541,14 @@ const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', 
           </p>
           <p class="mt-1 text-2xl font-extrabold text-highlighted">
             {{ summary.counts.approved }}
+          </p>
+        </div>
+        <div class="box3d border border-default bg-default p-4">
+          <p class="text-xs font-bold text-muted">
+            필수 검토
+          </p>
+          <p class="mt-1 text-2xl font-extrabold" :class="summary.counts.review ? 'text-error' : 'text-highlighted'">
+            {{ summary.counts.review }}
           </p>
         </div>
         <div class="box3d border border-default bg-default p-4">
@@ -764,6 +776,7 @@ const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', 
           <UButton size="sm" label="공개" :loading="busy" @click="bulk('approve')" />
           <UButton size="sm" variant="outline" label="숨김" :loading="busy" @click="bulk('hide')" />
           <UButton size="sm" variant="outline" label="검토 대기로" :loading="busy" @click="bulk('pending')" />
+          <UButton size="sm" variant="outline" label="필수 검토로" :loading="busy" @click="bulk('review')" />
           <UButton size="sm" variant="outline" label="구글에서 갱신 (20곳까지)" :loading="busy" @click="refreshSelected" />
           <UButton size="sm" variant="outline" icon="i-lucide-image-down" label="사진 받기" :loading="photoRunning" @click="fetchPhotosFor" />
           <UButton size="sm" variant="ghost" color="error" label="목록에서 지우기" :loading="busy" @click="bulk('delete')" />
@@ -825,6 +838,9 @@ const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', 
                   <p v-else-if="p.source === 'osm' && p.phone" class="mt-0.5 text-xs text-muted">
                     {{ p.phone }}
                   </p>
+                  <p v-if="p.status === 'review' && p.flag" class="mt-1 text-xs font-bold text-error">
+                    🔍 필수 검토: {{ p.flag }}
+                  </p>
                   <p v-if="p.duplicateOf" class="mt-1 text-xs font-bold text-warning">
                     ⚠️ 이름이 같은 {{ p.duplicateOf.kind === 'business' ? '우리 업체' : '구글 업체' }}가 있어요: {{ p.duplicateOf.name }}
                   </p>
@@ -860,7 +876,7 @@ const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', 
                   <span v-else class="text-muted">-</span>
                 </td>
                 <td class="p-3 whitespace-nowrap">
-                  <span class="font-bold" :class="p.status === 'approved' ? 'text-success' : p.status === 'hidden' ? 'text-muted' : 'text-warning'">{{ statusLabel[p.status] }}</span>
+                  <span class="font-bold" :class="p.status === 'approved' ? 'text-success' : p.status === 'hidden' ? 'text-muted' : p.status === 'review' ? 'text-error' : 'text-warning'">{{ statusLabel[p.status] }}</span>
                   <span v-if="p.stale" class="ms-1 text-xs font-bold text-error">갱신 필요</span>
                 </td>
                 <td class="p-3 whitespace-nowrap text-muted">
@@ -892,6 +908,7 @@ const dateOf = (iso: string) => iso ? new Date(iso).toLocaleDateString('ko-KR', 
           <li>OSM 업체는 "우리 업체로 등록"하면 좌표와 영업시간도 함께 복사돼요. 그 뒤 소개글·사진을 채워 공개하면 예약도 받을 수 있어요.</li>
           <li>OSM 자료는 출처 표기(© OpenStreetMap contributors)가 필수예요. 업체 상세 화면에 이미 적혀 있어요. OSM 업체는 검색에 나가지 않고 외부 API(/api/v1)로도 내보내지 않아요.</li>
           <li>OSM 업체를 다시 가져오면 주소·좌표·전화·영업시간만 갱신돼요. 이름·분류·지역·공개 상태는 그대로 두니 안심하고 다시 눌러도 돼요. 이름이 같은 업체가 이미 있으면 ⚠️ 표시가 떠요.</li>
+          <li><b>필수 검토</b>는 이름이 이상하거나(너무 일반적·특수문자), 마사지·스파 이름이 아니거나, 성인·민감한 이름이거나, 같은 자리에 다른 이름이 있는 업체예요. 이름만 보고 어림짐작한 것이라 틀릴 수 있으니 꼭 눈으로 확인한 뒤 "공개" 또는 "숨김"으로 정해 주세요. 이미 있는 업체와 이름이 같거나 한쪽이 다른 쪽에 들어 있으면 아예 새로 가져오지 않아요.</li>
           <li>공개 전에 업종이 맞는지, 폐업·성인 업소가 섞이지 않았는지 꼭 확인해 주세요. 회원전용·KTV 분류는 구글에서 가져올 수 없어요.</li>
         </ul>
       </section>

@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
   assertSameOrigin(event)
   const id = getRouterParam(event, 'id') ?? ''
   const body = await parseBody(event, z.object({
-    status: z.enum(['pending', 'approved', 'hidden']).optional(),
+    status: z.enum(['pending', 'review', 'approved', 'hidden']).optional(),
     category: z.enum(GOOGLE_CATEGORIES, { message: '분류를 골라 주세요' }).optional(),
     name: z.string().trim().min(1, '이름을 적어 주세요').max(120, '이름이 너무 길어요').optional(),
     area: z.string().trim().max(60, '지역 이름이 너무 길어요').optional(),

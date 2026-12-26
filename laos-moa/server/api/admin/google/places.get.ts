@@ -12,15 +12,19 @@ export default defineEventHandler(async (event) => {
                 photos_at, business_id${extra},
                 (SELECT name FROM businesses WHERE id = google_places.business_id) AS business_name
          FROM google_places
-         ORDER BY CASE status WHEN 'pending' THEN 0 WHEN 'approved' THEN 1 ELSE 2 END, COALESCE(rating_count, 0) DESC, name
+         ORDER BY CASE status WHEN 'review' THEN 0 WHEN 'pending' THEN 1 WHEN 'approved' THEN 2 ELSE 3 END, COALESCE(rating_count, 0) DESC, name
          LIMIT 3000`
   let rows
   try {
     // 015-osm-source.sql 을 적용했으면 source·hours 도 함께 읽습니다. 아직이면 구글 업체만 읽어요.
     try {
-      rows = await db.prepare(sql(', source, hours')).all<Record<string, unknown>>()
+      rows = await db.prepare(sql(', source, hours, flag')).all<Record<string, unknown>>()
     } catch {
-      rows = await db.prepare(sql('')).all<Record<string, unknown>>()
+      try {
+        rows = await db.prepare(sql(', source, hours')).all<Record<string, unknown>>()
+      } catch {
+        rows = await db.prepare(sql('')).all<Record<string, unknown>>()
+      }
     }
   } catch {
     throw createError({ statusCode: 503, statusMessage: '구글 업체 표가 아직 만들어지지 않았어요 (011-google-places.sql 적용 필요)' })
@@ -53,6 +57,8 @@ export default defineEventHandler(async (event) => {
       address: r.address,
       phone: r.phone,
       hours: String(r.hours ?? ''),
+      // 필수 검토로 보낸 이유(상태가 "필수 검토"일 때만 의미가 있어요)
+      flag: String(r.flag ?? ''),
       mapsUrl: r.maps_url,
       rating: r.rating,
       ratingCount: r.rating_count,

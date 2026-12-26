@@ -228,7 +228,7 @@ CREATE TABLE IF NOT EXISTS google_places (
   maps_url TEXT NOT NULL DEFAULT '',
   rating REAL,
   rating_count INTEGER,
-  status TEXT NOT NULL DEFAULT 'pending',    -- pending(검토 대기) / approved(공개) / hidden(숨김)
+  status TEXT NOT NULL DEFAULT 'pending',    -- pending(검토 대기) / review(필수 검토: 이름이 이상하거나 겹침 의심) / approved(공개) / hidden(숨김)
   query TEXT NOT NULL DEFAULT '',            -- 어떤 검색으로 찾았는지
   fetched_at TEXT NOT NULL,                  -- 구글에서 마지막으로 받아 온 시각
   created_at TEXT NOT NULL,
@@ -236,7 +236,8 @@ CREATE TABLE IF NOT EXISTS google_places (
   photos_at TEXT NOT NULL DEFAULT '',        -- 사진을 받아 본 시각(빈 값이면 아직 안 받음)
   business_id TEXT NOT NULL DEFAULT '',      -- 연결한 우리 업체(businesses.id), 빈 값이면 연결 안 함 (013-google-link.sql)
   source TEXT NOT NULL DEFAULT 'google',     -- 가져온 곳: google(구글 지도) / osm(OpenStreetMap) (015-osm-source.sql)
-  hours TEXT NOT NULL DEFAULT ''             -- 영업시간 원문(OSM의 opening_hours). 구글 업체는 비어 있어요 (015-osm-source.sql)
+  hours TEXT NOT NULL DEFAULT '',            -- 영업시간 원문(OSM의 opening_hours). 구글 업체는 비어 있어요 (015-osm-source.sql)
+  flag TEXT NOT NULL DEFAULT ''              -- 필수 검토로 보낸 이유 (016-osm-review.sql)
 );
 CREATE INDEX IF NOT EXISTS idx_google_places_status ON google_places (status, category);
 CREATE INDEX IF NOT EXISTS idx_google_places_business ON google_places (business_id);
